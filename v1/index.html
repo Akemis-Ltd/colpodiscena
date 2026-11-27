@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compagnie Colpo Di Scena — Clown de Théâtre, Spectacles & Formations</title>
+  <meta name="description" content="Compagnie Colpo Di Scena : spectacles de clown de théâtre d’après Shakespeare (Une Ombre Qui Marche, Richard 3), ateliers clown (Bègles, Capbreton, Castelginest, Saint-Jory), interventions en entreprise et en milieu de soins.">
+  <meta property="og:title" content="Compagnie Colpo Di Scena — Clown de Théâtre & Formations">
+  <meta property="og:description" content="Spectacles tout public, ateliers clown et interventions artistiques en entreprise et milieu de soins (Pays Basque, Landes, Bordeaux, Toulouse).">
+  <meta property="og:image" content="../assets/img/une-ombre-spotlight.webp">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b090c;
+      --bg-elev: #141017;
+      --bg-card: #1a151e;
+      --surface: #231c28;
+      --text: #f6f1ea;
+      --text-muted: #b7adb8;
+      --crimson: #d62839;
+      --crimson-hover: #ee3749;
+      --gold: #e5b567;
+      --gold-soft: rgba(229, 181, 103, 0.14);
+      --border: rgba(246, 241, 234, 0.11);
+      --border-gold: rgba(229, 181, 103, 0.32);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    .container {
+      width: min(1200px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Scroll-driven reveal animations (modern-web-guidance: scroll-entry-exit-effects) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes curtain-reveal {
+          from {
+            opacity: 0;
+            transform: translateY(28px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .reveal {
+          animation: curtain-reveal auto linear backwards;
+          animation-timeline: view();
+          animation-range: entry 0% entry 35%;
+        }
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 50;
+      background: rgba(11, 9, 12, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-nose {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff7b86, var(--crimson) 60%, #820e1a);
+      box-shadow: 0 0 18px rgba(214, 40, 57, 0.65);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(214, 40, 57, 0.35);
+    }
+    .btn-primary:hover { background: var(--crimson-hover); }
+    .btn-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+    .btn-gold:hover { background: rgba(229, 181, 103, 0.22); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: rgba(246, 241, 234, 0.35); }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      font-size: 1.1rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      padding: 120px 0 72px;
+      overflow: hidden;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: brightness(0.68) contrast(1.06);
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 65% 25%, rgba(229, 181, 103, 0.16), transparent 52%),
+        linear-gradient(90deg, rgba(11, 9, 12, 0.92) 0%, rgba(11, 9, 12, 0.62) 48%, rgba(11, 9, 12, 0.25) 100%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 45%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+      font-weight: 600;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.04;
+      margin: 0 0 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 1.12rem;
+      color: #ddd4cc;
+      max-width: 54ch;
+      margin: 0 0 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .spotlight-card {
+      background: rgba(20, 16, 23, 0.84);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+    .spotlight-badge {
+      display: inline-block;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .spotlight-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .spotlight-meta {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .spotlight-card p {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      margin: 0;
+    }
+    .section-desc {
+      max-width: 48ch;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Shows Grid */
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .show-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .show-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+    }
+    .show-poster {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #000;
+    }
+    .show-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.6s ease;
+    }
+    .show-card:hover .show-poster img { transform: scale(1.05); }
+    .show-status {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(11, 9, 12, 0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+    }
+    .show-status.tour {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .show-body {
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .show-format {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .show-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      margin: 0 0 0.85rem;
+    }
+    .show-body p {
+      color: var(--text-muted);
+      margin: 0 0 1.4rem;
+      font-size: 0.96rem;
+    }
+    .credits-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .credits-inline strong { color: var(--text); font-weight: 600; }
+    .show-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    /* Reviews Strip */
+    .reviews-section {
+      background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+    .stars { color: var(--gold); letter-spacing: 0.15em; font-size: 0.9rem; }
+    .review-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #eee6dc;
+      margin: 0;
+    }
+    .review-author {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+    }
+
+    /* Workshops */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-gold); }
+    .pill.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .workshops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .workshop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .workshop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .city-tag {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .dept-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+    .workshop-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.35rem;
+    }
+    .workshop-dates {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: #dfd8cf;
+    }
+    .workshop-dates ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+    }
+    .workshop-footer {
+      margin-top: auto;
+      padding-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+    .price-tag {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1.02rem;
+    }
+
+    /* Interventions Tabs */
+    .interventions-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 1.25rem 1.5rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--crimson);
+      background: rgba(214, 40, 57, 0.08);
+    }
+    .tab-panel {
+      display: none;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      padding: 2.25rem;
+      align-items: center;
+    }
+    .tab-panel.active { display: grid; }
+    .tab-panel img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 1.75rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .feature-list li {
+      position: relative;
+      padding-left: 1.4rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .feature-list li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: var(--crimson);
+      font-size: 0.65rem;
+      top: 0.35rem;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .team-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #111;
+    }
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .team-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+    .team-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin: 0;
+    }
+    .team-role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .team-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .team-quote {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      font-family: var(--font-display);
+      color: #e6dccf;
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .contact-info-list {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .contact-item {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    .contact-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    label {
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+    .form-status {
+      font-size: 0.9rem;
+      color: var(--gold);
+      min-height: 1.4em;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 5.5rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Native Modal Dialog (modern-web-guidance: light-dismiss-a-dialog) */
+    dialog {
+      width: min(860px, calc(100% - 2rem));
+      max-height: 90svh;
+      padding: 0;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop {
+      background: rgba(6, 4, 8, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-elev);
+      z-index: 2;
+    }
+    .dialog-head h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .dialog-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+    .dialog-body {
+      padding: 1.6rem;
+      overflow-y: auto;
+    }
+    .video-embed {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: #000;
+    }
+    .dialog-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+    .dialog-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Version Switcher Pill */
+    .version-switcher {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem;
+      border-radius: 999px;
+      background: rgba(14, 11, 18, 0.92);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .version-switcher a {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+    }
+    .version-switcher a:hover { color: var(--text); }
+    .version-switcher a.current {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    @media (max-width: 960px) {
+      .hero-content, .shows-grid, .tab-panel, .contact-grid { grid-template-columns: 1fr; }
+      .reviews-grid, .workshops-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        inset-inline: 0;
+        background: var(--bg-elev);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1.25rem;
+      }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: inline-flex; }
+      .reviews-grid, .workshops-grid, .team-grid, .form-row, .dialog-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-nose" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Colpo Di Scena</span>
+          <span class="brand-sub">Clown · Théâtre · Formations</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#spectacles">Spectacles</a>
+        <a href="#ateliers">Ateliers</a>
+        <a href="#interventions">Entreprise &amp; Soins</a>
+        <a href="#equipe">La Compagnie</a>
+        <a href="#contact" class="btn btn-primary" style="padding:0.55rem 1.15rem">Contact</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="../assets/img/une-ombre-spotlight.webp" alt="Sylvain Legardeur en Flack dans Une Ombre Qui Marche, sous les projecteurs" fetchpriority="high" width="1920" height="1280">
+      </div>
+      <div class="container hero-content">
+        <div>
+          <span class="eyebrow">Compagnie de Théâtre &amp; Clown · Sud-Ouest</span>
+          <h1>Le plus petit masque du monde, <em>en pleine lumière.</em></h1>
+          <p class="hero-lead">
+            À la croisée de Shakespeare et du clown contemporain, la Compagnie Colpo Di Scena crée des spectacles tout public, anime des ateliers en Nouvelle-Aquitaine et Occitanie, et intervient en entreprise comme en milieu de soins.
+          </p>
+          <div class="hero-actions">
+            <a href="#spectacles" class="btn btn-primary">Découvrir nos spectacles</a>
+            <button type="button" class="btn btn-gold" id="openTeaserBtn">▶ Voir le teaser vidéo</button>
+            <a href="#ateliers" class="btn btn-ghost">Calendrier des ateliers</a>
+          </div>
+        </div>
+        <aside class="spotlight-card" aria-label="Prochaine date de représentation">
+          <span class="spotlight-badge">Prochaine date</span>
+          <h2>Une Ombre Qui Marche</h2>
+          <div class="spotlight-meta">1er Mai 2026 · Boulogne-sur-Gesse</div>
+          <p>Solo de clown d’après <em>Macbeth</em> de William Shakespeare — par Sylvain Legardeur, mise en scène Maria Aguirre.</p>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" data-show-modal="une-ombre-qui-marche">Fiche spectacle</button>
+            <a href="../assets/docs/dossier-presse-une-ombre-qui-marche.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Dossier de presse (PDF)</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Spectacles -->
+    <section id="spectacles">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Sur scène</span>
+            <h2 class="section-title">Nos Spectacles</h2>
+          </div>
+          <p class="section-desc">Deux créations clownesques inspirées des chefs-d’œuvre de William Shakespeare, entre poésie, vertige du pouvoir et rires francs.</p>
+        </div>
+        <div class="shows-grid" id="showsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="reviews-section" id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Paroles de spectateurs</span>
+            <h2 class="section-title">Ils ont ri, pleuré de rire, applaudi</h2>
+          </div>
+          <a href="#contact" class="btn btn-gold">Laisser votre avis →</a>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Ateliers -->
+    <section id="ateliers">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Saison 2026–2027</span>
+            <h2 class="section-title">Ateliers &amp; Stages Clown</h2>
+          </div>
+          <p class="section-desc">Révéler son clown intérieur, apprivoiser le lâcher-prise et explorer le duo dans un cadre bienveillant et exigeant.</p>
+        </div>
+        <div class="filter-pills" id="cityFilters" role="tablist" aria-label="Filtrer par ville"></div>
+        <div class="workshops-grid" id="workshopsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interventions -->
+    <section id="interventions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Hors les murs</span>
+            <h2 class="section-title">Interventions Sur-Mesure</h2>
+          </div>
+          <p class="section-desc">Le jeu clownesque comme levier de cohésion en entreprise et parenthèse d’humanité en milieu hospitalier et EHPAD.</p>
+        </div>
+
+        <div class="interventions-shell reveal">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="entreprise">Intervention en Entreprise</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="soins">Intervention en Milieu de Soins</button>
+          </div>
+
+          <div class="tab-panel active" id="panel-entreprise" role="tabpanel">
+            <img src="../assets/img/entreprise-duo.webp" alt="Duo de clowns en intervention entreprise" loading="lazy" width="1000" height="750">
+            <div>
+              <span class="eyebrow">Team Building · Éloquence · Jeux de rôle</span>
+              <h3 style="font-family:var(--font-display);font-size:1.85rem;margin:0 0 0.8rem">Cohésion d’équipe &amp; prise de parole par le jeu</h3>
+              <p style="color:var(--text-muted);margin:0">Nous concevons une ingénierie pédagogique sur-mesure (modules de 6h à 12h en inter ou intra, 6 à 12 participants, sans prérequis) pour libérer la parole et prévenir les risques psychosociaux.</p>
+              <ul class="feature-list">
+                <li><strong>Atelier Improvisation-Clown (12h) :</strong> posture, présence, écoute active et accompagnement au changement.</li>
+                <li><strong>Atelier Jeux de Rôle (6h) :</strong> changer son regard sur l’autre, gérer les conflits avec recul et créativité face à l’imprévu.</li>
+                <li><strong>Spectacle sur-mesure :</strong> restitution humoristique et sensible de vos enjeux d’entreprise.</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary">Demander un devis entreprise</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-soins" role="tabpanel">
+            <img src="../assets/img/soins-duo.webp" alt="Duo de clowns en milieu de soins" loading="lazy" width="1000" height="750">
+            <div>
+              <span class="eyebrow">Hôpital · EHPAD · Maison Senior</span>
+              <h3 style="font-family:var(--font-display);font-size:1.85rem;margin:0 0 0.8rem">Des visites artistiques, pas de simples animations</h3>
+              <p style="color:var(--text-muted);margin:0">En lien étroit avec les équipes médico-soignantes (briefing avant visite, débriefing après), nos duos de clowns certifiés créent une relation d’improvisation authentique où chaque patient devient acteur de l’instant.</p>
+              <ul class="feature-list">
+                <li>Offrir des moments de relation privilégiée et alléger les souffrances par le jeu et l’imaginaire.</li>
+                <li>Créer des repères joyeux partagés entre patients, résidents, familles et soignants.</li>
+                <li>Protocole d’intervention sur-mesure établi avec la direction et l’équipe de soins.</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary">Établir un projet d’intervention</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Équipe -->
+    <section id="equipe">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Qui sommes-nous ?</span>
+            <h2 class="section-title">L’Équipe Artistique</h2>
+          </div>
+          <p class="section-desc">Plus de vingt ans de scène, de pédagogie et d’accompagnement humain au service d’un clown sensible, drôle et profondément vivant.</p>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div>
+            <span class="eyebrow">Échangeons</span>
+            <h2 class="section-title" style="margin-bottom:1rem">Nous Contacter</h2>
+            <p style="color:var(--text-muted);margin:0">Programmation de spectacle, inscription à un atelier, demande de devis entreprise ou milieu de soins : écrivez-nous ou appelez-nous directement.</p>
+            <div class="contact-info-list">
+              <div class="contact-item">
+                <span>Téléphone</span>
+                <a href="tel:+33756818304"><strong>07 56 81 83 04</strong></a>
+              </div>
+              <div class="contact-item">
+                <span>Courriel</span>
+                <a href="mailto:colpodiscena.pro@gmail.com"><strong>colpodiscena.pro@gmail.com</strong></a>
+              </div>
+              <div class="contact-item">
+                <span>Zone d’intervention</span>
+                Pays Basque (64) · Landes (40) · Bordeaux (33) · Toulouse / Occitanie (31)
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              <a href="https://www.instagram.com/colpo.discena/" target="_blank" rel="noopener" class="btn btn-ghost">Instagram</a>
+              <a href="https://www.facebook.com/profile.php?id=61565151415742" target="_blank" rel="noopener" class="btn btn-ghost">Facebook</a>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <label>Nom &amp; Prénom
+                <input type="text" name="name" required placeholder="Votre nom">
+              </label>
+              <label>Adresse Email
+                <input type="email" name="email" required placeholder="vous@exemple.fr">
+              </label>
+            </div>
+            <label>Objet de votre demande
+              <select name="subject" id="contactSubject">
+                <option value="Programmation / Diffusion spectacle">Programmation / Diffusion spectacle</option>
+                <option value="Inscription Atelier Clown">Inscription Atelier Clown</option>
+                <option value="Devis Intervention Entreprise">Devis Intervention Entreprise</option>
+                <option value="Projet Intervention Milieu de Soins">Projet Intervention Milieu de Soins</option>
+                <option value="Laisser un avis spectateur">Laisser un avis spectateur</option>
+              </select>
+            </label>
+            <label>Message
+              <textarea name="message" rows="4" required placeholder="Précisez votre ville, vos dates souhaitées ou votre projet…"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" style="justify-self:start">Préparer l’envoi par e-mail →</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Association Compagnie Colpo Di Scena — 37 Chemin de Lestanquet, 64100 Bayonne.</div>
+      <div>Proposition V1 — « Rideau de Velours » · <a href="../index.html" style="color:var(--gold);text-decoration:underline">Retour au comparateur</a></div>
+    </div>
+  </footer>
+
+  <!-- Show Detail Dialog -->
+  <dialog id="showDialog" closedby="any" aria-labelledby="showDialogTitle">
+    <div class="dialog-head">
+      <h3 id="showDialogTitle">Détails du spectacle</h3>
+      <button type="button" class="dialog-close" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <div class="dialog-body" id="showDialogBody"></div>
+  </dialog>
+
+  <!-- Video Teaser Dialog -->
+  <dialog id="videoDialog" closedby="any" aria-labelledby="videoDialogTitle">
+    <div class="dialog-head">
+      <h3 id="videoDialogTitle">Teaser — Une Ombre Qui Marche</h3>
+      <button type="button" class="dialog-close" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <div class="dialog-body">
+      <iframe class="video-embed" id="teaserFrame" data-src="https://www.youtube.com/embed/3hCh3oIrPfQ?autoplay=1&rel=0" title="Teaser Une Ombre Qui Marche" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </dialog>
+
+  <!-- Floating Version Switcher -->
+  <nav class="version-switcher" aria-label="Changer de version">
+    <a href="../index.html">Hub</a>
+    <a href="../v1/index.html" class="current">V1 Velours</a>
+    <a href="../v2/index.html">V2 Éditorial</a>
+    <a href="../v3/index.html">V3 Scène</a>
+  </nav>
+
+  <script type="module">
+    import { SITE_DATA } from '../assets/js/site-data.js';
+    import { enhanceDialogs, bindDialogVideoReset } from '../assets/js/dialog-fallback.js';
+
+    enhanceDialogs();
+    const videoDialog = document.getElementById('videoDialog');
+    const showDialog = document.getElementById('showDialog');
+    bindDialogVideoReset(videoDialog);
+    bindDialogVideoReset(showDialog);
+
+    // Mobile Nav
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // Render Shows
+    const showsGrid = document.getElementById('showsGrid');
+    showsGrid.innerHTML = SITE_DATA.shows.map((s) => `
+      <article class="show-card reveal">
+        <div class="show-poster">
+          <img src="${s.heroImage}" alt="${s.title}" loading="lazy" width="900" height="560">
+          <span class="show-status ${s.status === 'En tournée' ? 'tour' : ''}">${s.status}</span>
+        </div>
+        <div class="show-body">
+          <div class="show-format">${s.format}</div>
+          <h3>${s.title}</h3>
+          <p>${s.pitch}</p>
+          <div class="credits-inline">
+            ${s.credits.map((c) => `<span><strong>${c.role} :</strong> ${c.name}</span>`).join('')}
+          </div>
+          <div class="show-actions">
+            <button type="button" class="btn btn-primary" data-show-modal="${s.id}">Découvrir &amp; Galerie</button>
+            <a href="${s.pressPdf}" target="_blank" rel="noopener" class="btn btn-gold">Dossier PDF ↗</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // Open Show Modal
+    function openShowModal(showId) {
+      const s = SITE_DATA.shows.find((item) => item.id === showId);
+      if (!s) return;
+      document.getElementById('showDialogTitle').textContent = `${s.title} — ${s.status}`;
+      document.getElementById('showDialogBody').innerHTML = `
+        <p style="color:var(--gold);text-transform:uppercase;letter-spacing:0.12em;font-size:0.8rem;margin-top:0">${s.format} · ${s.audience}</p>
+        <p>${s.pitch}</p>
+        ${s.note ? `<p style="color:var(--text-muted)">${s.note}</p>` : ''}
+        <div class="dialog-gallery">
+          ${s.gallery.map((img, i) => `<img src="${img}" alt="${s.title} photo ${i + 1}" loading="lazy" width="400" height="300">`).join('')}
+        </div>
+        ${s.teaserYoutubeId ? `
+          <h4 style="font-family:var(--font-display);margin:1.25rem 0 0.6rem">Teaser vidéo</h4>
+          <iframe class="video-embed" data-src="https://www.youtube.com/embed/${s.teaserYoutubeId}?rel=0" src="https://www.youtube.com/embed/${s.teaserYoutubeId}?rel=0" title="Teaser ${s.title}" allowfullscreen></iframe>
+        ` : ''}
+        <h4 style="font-family:var(--font-display);margin:1.4rem 0 0.6rem">Parcours &amp; Résidences</h4>
+        <ul class="feature-list">
+          ${s.history.map((h) => `<li><strong>${h.date}</strong> — ${h.place} (${h.detail})</li>`).join('')}
+        </ul>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.2rem">
+          <a href="${s.pressPdf}" target="_blank" rel="noopener" class="btn btn-primary">Télécharger le dossier (PDF)</a>
+          <a href="#contact" class="btn btn-ghost" onclick="document.getElementById('showDialog').close()">Programmer ce spectacle</a>
+        </div>
+      `;
+      showDialog.showModal();
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-show-modal]');
+      if (btn) openShowModal(btn.dataset.showModal);
+    });
+
+    document.getElementById('openTeaserBtn').addEventListener('click', () => {
+      const frame = document.getElementById('teaserFrame');
+      frame.src = frame.dataset.src;
+      videoDialog.showModal();
+    });
+
+    // Render Reviews
+    document.getElementById('reviewsGrid').innerHTML = SITE_DATA.reviews.map((r) => `
+      <article class="review-card reveal">
+        <div class="stars" aria-label="${r.rating} étoiles sur 5">★★★★★</div>
+        <p class="review-quote">« ${r.quote} »</p>
+        <div class="review-author"><strong>${r.author}</strong><span>${r.show}</span></div>
+      </article>
+    `).join('');
+
+    // Render Workshops with City Filter
+    const filters = ['Tous', 'Bègles', 'Capbreton / Hossegor', 'Castelginest', 'Saint-Jory', 'Bayonne'];
+    const cityFiltersEl = document.getElementById('cityFilters');
+    const workshopsGridEl = document.getElementById('workshopsGrid');
+
+    function renderWorkshops(activeCity = 'Tous') {
+      cityFiltersEl.innerHTML = filters.map((c) => `
+        <button type="button" class="pill ${c === activeCity ? 'active' : ''}" data-city="${c}">${c}</button>
+      `).join('');
+      const items = activeCity === 'Tous'
+        ? SITE_DATA.workshops
+        : SITE_DATA.workshops.filter((w) => w.city === activeCity);
+      workshopsGridEl.innerHTML = items.map((w) => `
+        <article class="workshop-card reveal">
+          <div class="workshop-top">
+            <span class="city-tag">${w.city}</span>
+            <span class="dept-badge">${w.dept} · ${w.status}</span>
+          </div>
+          <div style="font-weight:600;color:#efe8df">${w.title}</div>
+          <div class="workshop-meta">
+            <span>📍 ${w.venue}</span>
+            <span>🕒 ${w.schedule}</span>
+            <span>🎭 ${w.level}</span>
+          </div>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-muted)">${w.summary}</p>
+          <div class="workshop-dates">
+            <strong>Dates :</strong>
+            <ul>${w.dates.map((d) => `<li>${d}</li>`).join('')}</ul>
+          </div>
+          <div class="workshop-footer">
+            <span class="price-tag">${w.price}</span>
+            <a href="#contact" class="btn btn-gold" style="padding:0.45rem 0.95rem;font-size:0.82rem" data-prefill="Inscription Atelier Clown">S’inscrire</a>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderWorkshops();
+    cityFiltersEl.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-city]');
+      if (pill) renderWorkshops(pill.dataset.city);
+    });
+
+    // Interventions Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // Render Team
+    document.getElementById('teamGrid').innerHTML = SITE_DATA.team.map((t) => `
+      <article class="team-card reveal">
+        <div class="team-photo">
+          <img src="${t.image}" alt="${t.name}" loading="lazy" width="600" height="450">
+        </div>
+        <div class="team-body">
+          <span class="team-role">${t.role}</span>
+          <h3>${t.name}</h3>
+          <p>${t.bio}</p>
+          <p style="font-size:0.8rem"><strong>Formations :</strong> ${t.training}</p>
+          <div class="team-quote">${t.quote}</div>
+        </div>
+      </article>
+    `).join('');
+
+    // Prefill Contact Subject & Mailto handler
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-prefill]');
+      if (el) document.getElementById('contactSubject').value = el.dataset.prefill;
+    });
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const subject = encodeURIComponent(`[Colpo Di Scena] ${fd.get('subject')} — ${fd.get('name')}`);
+      const body = encodeURIComponent(`Nom : ${fd.get('name')}\nEmail : ${fd.get('email')}\n\n${fd.get('message')}`);
+      window.location.href = `mailto:colpodiscena.pro@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('formStatus').textContent = 'Votre client messagerie s’ouvre avec votre message pré-rempli. Vous pouvez aussi nous joindre au 07 56 81 83 04.';
+    });
+  </script>
+</body>
+</html>

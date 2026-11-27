@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colpo Di Scena — Audit &amp; Propositions de Refonte</title>
+  <meta name="description" content="Audit complet du site colpodiscena.fr et 3 propositions de refonte moderne prêtes pour GitHub Pages.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --card: #151722;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f4f3f6;
+      --muted: #a6aab8;
+      --red: #e02e3e;
+      --gold: #eab86b;
+      --green: #38c98a;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(224, 46, 62, 0.18), transparent 42%),
+        radial-gradient(circle at 80% 10%, rgba(234, 184, 107, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1220px, calc(100% - 2.4rem)); margin-inline: auto; }
+
+    header {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(234, 184, 107, 0.12);
+      border: 1px solid rgba(234, 184, 107, 0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.7rem);
+      line-height: 1.08;
+      margin: 0 0 0.9rem;
+    }
+    h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
+    .lead { color: var(--muted); max-width: 68ch; font-size: 1.05rem; margin: 0; }
+
+    .section { padding: 3.5rem 0; }
+    .section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin: 0 0 0.5rem;
+    }
+    .versions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      margin-top: 2rem;
+    }
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .v-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(234, 184, 107, 0.45);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+    }
+    .v-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #000;
+    }
+    .v-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .v-num {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      background: rgba(12, 13, 18, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .v-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      flex: 1;
+    }
+    .v-body h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    .swatches {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .v-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .v-list li { margin-bottom: 0.35rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--red);
+      color: #fff;
+      margin-top: auto;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: #f33e4f; }
+
+    /* Audit grid */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    .audit-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+    }
+    .audit-box h3 { margin: 0 0 1rem; font-size: 1.12rem; }
+    .audit-box ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+    .audit-box li { margin-bottom: 0.55rem; }
+    .audit-box strong { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .versions-grid, .audit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">● Refonte GitHub Pages · Akemis-Ltd/colpodiscena</span>
+      <h1>Compagnie Colpo Di Scena — <em>3 propositions de refonte</em></h1>
+      <p class="lead">
+        Toutes les ressources du site actuel <strong>colpodiscena.fr</strong> (24 pages, 55 médias, photographies de scène, vidéos YouTube et dossiers de presse PDF) ont été extraites, auditées et réorganisées dans 3 directions artistiques distinctes, statiques et ultra-rapides pour GitHub Pages.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Choisir une direction artistique</h2>
+      <p style="color:var(--muted);margin:0">Chaque version intègre l’intégralité des contenus réels, un sélecteur de version flottant en bas à droite et fonctionne sans serveur WordPress.</p>
+
+      <div class="versions-grid">
+        <article class="v-card">
+          <div class="v-thumb">
+            <img src="./assets/img/une-ombre-spotlight.webp" alt="Aperçu Version 1 Rideau de Velours" fetchpriority="high" width="800" height="500">
+            <span class="v-num">Version 1</span>
+          </div>
+          <div class="v-body">
+            <h3>« Rideau de Velours »</h3>
+            <div class="swatches" aria-label="Palette V1">
+              <span class="swatch" style="background:#0b090c" title="Obsidienne"></span>
+              <span class="swatch" style="background:#d62839" title="Velours cramoisi"></span>
+              <span class="swatch" style="background:#e5b567" title="Or projecteur"></span>
+              <span style="font-size:0.78rem;color:var(--muted);margin-left:0.35rem">Nocturne · Théâtral · Prestige</span>
+            </div>
+            <ul class="v-list">
+              <li>Ambiance salle de spectacle sombre qui sublime les photographies de scène.</li>
+              <li>Modales natives pour fiches spectacles, galeries et teasers YouTube.</li>
+              <li>Filtre interactif des ateliers par ville + onglets Entreprise / Milieu de soins.</li>
+            </ul>
+            <a href="./v1/index.html" class="btn">Ouvrir la Version 1 →</a>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-thumb">
+            <img src="./assets/img/une-ombre-bw.jpg" alt="Aperçu Version 2 L’Atelier Lumineux" width="800" height="500">
+            <span class="v-num">Version 2</span>
+          </div>
+          <div class="v-body">
+            <h3>« L’Atelier Lumineux »</h3>
+            <div class="swatches" aria-label="Palette V2">
+              <span class="swatch" style="background:#faf6f0" title="Papier galerie"></span>
+              <span class="swatch" style="background:#191614" title="Encre"></span>
+              <span class="swatch" style="background:#d62828" title="Vermillon nez rouge"></span>
+              <span style="font-size:0.78rem;color:var(--muted);margin-left:0.35rem">Éditorial · Affiche · Chaleureux</span>
+            </div>
+            <ul class="v-list">
+              <li>Esprit programme culturel / Festival d’Avignon sur papier chaud et filets fins.</li>
+              <li>Mises en page éditoriales pour les spectacles et accès direct aux dossiers PDF.</li>
+              <li>Accordéon ultra-lisible des ateliers 2026–2027 avec dates, lieux et tarifs.</li>
+            </ul>
+            <a href="./v2/index.html" class="btn">Ouvrir la Version 2 →</a>
+          </div>
+        </article>
+
+        <article class="v-card">
+          <div class="v-thumb">
+            <img src="./assets/img/une-ombre-stage.webp" alt="Aperçu Version 3 Coup de Théâtre" width="800" height="500">
+            <span class="v-num">Version 3</span>
+          </div>
+          <div class="v-body">
+            <h3>« Coup de Théâtre ! »</h3>
+            <div class="swatches" aria-label="Palette V3">
+              <span class="swatch" style="background:#0f1123" title="Indigo scène"></span>
+              <span class="swatch" style="background:#ff2e44" title="Corail vif"></span>
+              <span class="swatch" style="background:#3c5bff" title="Bleu gélatine"></span>
+              <span class="swatch" style="background:#ffb020" title="Ambre"></span>
+              <span style="font-size:0.78rem;color:var(--muted);margin-left:0.35rem">Audacieux · Vibrant · Bento</span>
+            </div>
+            <ul class="v-list">
+              <li>Sélecteur d’acte interactif dans le hero (<em>Une Ombre Qui Marche</em> / <em>Richard 3</em>).</li>
+              <li>Bandeau défilant d’avis 5★, grille Bento des 5 pôles et galerie photo Lightbox.</li>
+              <li>Modale de réservation / devis instantanée accessible partout sur le site.</li>
+            </ul>
+            <a href="./v3/index.html" class="btn">Ouvrir la Version 3 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <h2>Audit du site actuel (colpodiscena.fr)</h2>
+      <div class="audit-grid">
+        <div class="audit-box">
+          <h3 style="color:#ff7b86">Problèmes détectés &amp; corrigés</h3>
+          <ul>
+            <li><strong>Traces de gabarit Divi :</strong> liens <code>mailto:hello@divi.com</code>, image 404 cassée (<code>home-goods-15b-1.jpg</code>) et page WordPress <code>/page-d-exemple/</code> encore publiée.</li>
+            <li><strong>Mentions légales erronées :</strong> texte copié-collé mentionnant <em>« Les Graines Contemplatives »</em>, <code>contact@labaleinebasque.fr</code> et un logo d’une autre compagnie dans les médias.</li>
+            <li><strong>SEO &amp; orthographe :</strong> balise <code>&lt;title&gt;</code> incomplète (<code>Colpodiscena |</code>), coquilles corrigées (<em>Mîme</em>, <em>Intinérance</em>, <em>choréagraphique</em>, <em>appronfondie</em>, <em>orsque</em>).</li>
+            <li><strong>Architecture &amp; performance :</strong> lourdeur WordPress/Divi + formulaires PHP incompatibles statique + navigation fragmentée entre les villes d’ateliers.</li>
+          </ul>
+        </div>
+        <div class="audit-box">
+          <h3 style="color:var(--green)">Atouts valorisés dans la refonte</h3>
+          <ul>
+            <li><strong>Photographies de scène exceptionnelles :</strong> clair-obscur d’<em>Une Ombre Qui Marche</em> et duo expressif de <em>Richard 3</em> mis en plein format haute priorité (LCP optimisé).</li>
+            <li><strong>Preuve sociale forte :</strong> les 6 avis spectateurs 5★ et les vidéos YouTube (teaser + interview) sont mis en avant dès la page d’accueil.</li>
+            <li><strong>Parcours clair pour chaque cible :</strong> programmateurs (dossiers PDF en 1 clic), élèves (dates/tarifs 2026–2027 par ville), entreprises &amp; établissements de soins.</li>
+            <li><strong>100 % statique &amp; moderne :</strong> zéro dépendance lourde, <code>&lt;dialog closedby="any"&gt;</code>, animations CSS scroll-driven et hébergement gratuit sur GitHub Pages.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Archive complète du site d’origine conservée dans <code>/original-site</code>.</span>
+    <span>Dépôt GitHub : <a href="https://github.com/Akemis-Ltd/colpodiscena" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">Akemis-Ltd/colpodiscena</a></span>
+  </footer>
+</body>
+</html>

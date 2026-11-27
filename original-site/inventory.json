@@ -1,0 +1,5273 @@
+{
+  "base_url": "https://colpodiscena.fr",
+  "pages_count": 24,
+  "assets_downloaded": 182,
+  "assets_failed": 1,
+  "pages": [
+    {
+      "url": "https://colpodiscena.fr/",
+      "local_html": "pages/index.html",
+      "title": "Colpodiscena |",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Compagnie Colpo Di Scena"
+        },
+        {
+          "tag": "h2",
+          "text": "Clown / Théâtre / Formations"
+        },
+        {
+          "tag": "h2",
+          "text": "NOS DATES à venir"
+        },
+        {
+          "tag": "h2",
+          "text": "NOS Spectacles"
+        },
+        {
+          "tag": "h2",
+          "text": "En création"
+        },
+        {
+          "tag": "h2",
+          "text": "En tournée"
+        },
+        {
+          "tag": "h2",
+          "text": "En création"
+        },
+        {
+          "tag": "h4",
+          "text": "Richard 3"
+        },
+        {
+          "tag": "h5",
+          "text": "Duo Clownesque."
+        },
+        {
+          "tag": "h5",
+          "text": "Spectacle tout public."
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence écriture."
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir +"
+        },
+        {
+          "tag": "h2",
+          "text": "En Tournée"
+        },
+        {
+          "tag": "h4",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "h5",
+          "text": "Solo de Clown.D’après W. Shakespeare."
+        },
+        {
+          "tag": "h5",
+          "text": "Spectacle tout public."
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir +"
+        },
+        {
+          "tag": "h2",
+          "text": "En Vidéo"
+        },
+        {
+          "tag": "h2",
+          "text": "Laisser un avis →"
+        },
+        {
+          "tag": "h2",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "h4",
+          "text": "HebdomadaireOu week-ends"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "STAGE"
+        },
+        {
+          "tag": "h4",
+          "text": "Découvrez nos stages à venir."
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "INTERVENTION EN ENTREPRISE"
+        },
+        {
+          "tag": "h4",
+          "text": "Team building / Éloquence / Spectacle sur mesure"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "INTERVENTIONEn milieu de soins"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "NOUS CONTACTER"
+        },
+        {
+          "tag": "h4",
+          "text": "Téléphone : 07 56 81 83 04"
+        },
+        {
+          "tag": "h4",
+          "text": "Courriel : colpodiscena.pro@gmail.com"
+        },
+        {
+          "tag": "h2",
+          "text": "QUI SOMMES-NOUS ?"
+        },
+        {
+          "tag": "h4",
+          "text": "Notre pédagogie."
+        },
+        {
+          "tag": "h2",
+          "text": "NOUS ÉCRIRE"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Nom et Prénom"
+        },
+        {
+          "tag": "p",
+          "text": "Adresse Email"
+        },
+        {
+          "tag": "p",
+          "text": "Message"
+        },
+        {
+          "tag": "p",
+          "text": "Je souhaite m'inscrire à la newsletter Je souhaite m'inscrire à la newsletter Oui Non"
+        },
+        {
+          "tag": "p",
+          "text": "1 + 12 ="
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:colpodiscena.pro@gmail.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/clown-voix/",
+      "local_html": "pages/clown-voix/index.html",
+      "title": "Clown et Voix | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Clown et Voix"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/les-fondamentaux-du-clown/",
+      "local_html": "pages/les-fondamentaux-du-clown/index.html",
+      "title": "Les Fondamentaux du Clown | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Les Fondamentaux du Clown"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/page-d-exemple/",
+      "local_html": "pages/page-d-exemple/index.html",
+      "title": "Page d’exemple | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Compagnie Colpo Di Scena"
+        },
+        {
+          "tag": "h2",
+          "text": "Clown / Théâtre / Formations"
+        },
+        {
+          "tag": "h2",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "h4",
+          "text": "HebdomadaireOu week-ends"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "STAGE"
+        },
+        {
+          "tag": "h4",
+          "text": "Du 8 au 11 Novembre 2025.Au Théâtre du Fard."
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "SPECTACLE"
+        },
+        {
+          "tag": "h4",
+          "text": "Création de la compagnie"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "INTERVENTION EN ENTREPRISE"
+        },
+        {
+          "tag": "h4",
+          "text": "Team building / Éloquence / Spectacle sur mesure"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        },
+        {
+          "tag": "h2",
+          "text": "INTERVENTIONEn milieu de soin"
+        },
+        {
+          "tag": "h4",
+          "text": "Sur plusieurs jours"
+        },
+        {
+          "tag": "h5",
+          "text": "En savoir plus."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/politique-de-confidentialite/",
+      "local_html": "pages/politique-de-confidentialite/index.html",
+      "title": "Politique de confidentialité | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "MENTIONS LÉGALES"
+        },
+        {
+          "tag": "h3",
+          "text": "1 – Éditeur du site"
+        },
+        {
+          "tag": "h3",
+          "text": "2 – Hébergement du site"
+        },
+        {
+          "tag": "h3",
+          "text": "3 – Informatique et libertés"
+        },
+        {
+          "tag": "h3",
+          "text": "4 – Collecte et utilisation des données personnelles."
+        },
+        {
+          "tag": "h4",
+          "text": "Cookies"
+        },
+        {
+          "tag": "h4",
+          "text": "Données collectées"
+        },
+        {
+          "tag": "h3",
+          "text": "5 – Informations concernant votre navigateur internet."
+        },
+        {
+          "tag": "h4",
+          "text": "Liens Hypertextes"
+        },
+        {
+          "tag": "h3",
+          "text": "6 – Sécurité."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Le site est hebergé par : O2 SWITCH – Chemin des Pardiaux – 63000 CLERMONT FERRAND – SIRET du siège social 510 909 807 00032 – Activité principale (NAF/APE) Traitement de données, hébergement et activités connexes – Code NAF/APE 63.11Z"
+        },
+        {
+          "tag": "p",
+          "text": "En France, les données personnelles sont notamment protégées par la loi n° 78-87 du 6 janvier 1978, la loi n° 2004-801 du 6 août 2004, l’article L. 226-13 du Code pénal et la Directive Européenne du 24 octobre 1995. A l’occasion de l’utilisation du site https://colpodiscena.fr/, peuvent êtres recueillies : l’URL des liens par l’intermédiaire desquels l’utilisateur a accédé au site https://colpodiscena.fr/, le fournisseur d’accès de l’utilisateur, l’adresse de protocole Internet (IP) de l’utilisateur.En tout état de cause les Graines Contemplatives ne collecte des informations personnelles relatives à l’utilisateur que pour le besoin de certains services proposés par le site https://colpodiscena.fr/. L’utilisateur fournit ces informations en toute connaissance de cause, notamment lorsqu’il procède par lui-même à leur saisie. Il est alors précisé à l’utilisateur du site https://colpodiscena.fr/ l’obligation ou non de fournir ces informations."
+        },
+        {
+          "tag": "p",
+          "text": "Conformément aux dispositions des articles 38 et suivants de la loi 78-17 du 6 janvier 1978 relative à l’informatique, aux fichiers et aux libertés, tout utilisateur dispose d’un droit d’accès, de rectification et d’opposition aux données personnelles le concernant, en effectuant sa demande écrite et signée, accompagnée d’une copie du titre d’identité avec signature du titulaire de la pièce, en précisant l’adresse à laquelle la réponse doit être envoyée."
+        },
+        {
+          "tag": "p",
+          "text": "Pour exercer vos droits, nous vous prions de bien vouloir adresser par courrier votre demande, accompagnée d’une copie d’un titre d’identité signé, à l’adresse suivante : Association Colpo Di Scena – ENTREE 1 RESIDENCE EGOA 37 CHEMIN DE LESTANQUET 64100 BAYONNE.Aucune information personnelle de l’utilisateur du site https://colpodiscena.fr/ n’est publiée à l’insu de l’utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers."
+        },
+        {
+          "tag": "p",
+          "text": "Les bases de données sont protégées par les dispositions de la loi du 1er juillet 1998 transposant la directive 96/9 du 11 mars 1996 relative à la protection juridique des bases de données."
+        },
+        {
+          "tag": "p",
+          "text": "Depuis le 25 mai 2018, le RGPD, le Règlement Général sur la Protection des Données, s’applique à tous les traitements de données personnelles des individus issus de l’Union Européenne. Le site https://colpodiscena.fr/ récolte et utilise des données personnelles. Les paragraphes ci-dessous détaillent le type de données collectées, les moyens utilisés pour les collecter, et la manière dont ces données sont traitées."
+        },
+        {
+          "tag": "p",
+          "text": "La navigation sur le site https://colpodiscena.fr/ est susceptible de provoquer l’installation de cookie(s) sur l’ordinateur de l’utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l’identification de l’utilisateur, mais qui enregistre des informations relatives à la navigation d’un ordinateur sur un site. Les données ainsi obtenues visent à faciliter la navigation ultérieure sur le site (remplissage de formulaire automatiquement avec vos noms et prénoms par exemple), et ont également vocation à permettre diverses mesures de fréquentation."
+        },
+        {
+          "tag": "p",
+          "text": "Les renseignements personnels collectés par https://colpodiscena.fr/ sont recueillis au travers de formulaires et grâce à l’interactivité établie entre vous et le site. https://colpodiscena.fr/ utilise également, comme indiqué dans le paragraphe précédent, des fichiers témoins pour réunir des informations vous concernant (cookies). En utilisant les différents formulaires (commentaire, contact, inscription à la newsletter) de https://colpodiscena.fr/ les renseignements suivants peuvent être collectés :"
+        },
+        {
+          "tag": "p",
+          "text": "NomPrénomAdresse électroniqueSite InternetAdresse IP"
+        },
+        {
+          "tag": "p",
+          "text": "orsque vous déposez un commentaire sur un des articles de https://colpodiscena.fr/, ou que utilisez le formulaire de contact du site, les données renseignées dans le formulaire (nom, prénom, email, site internet), mais également votre adresse IP et les informations concernant votre navigateur sont collectées afin de luter contre les commentaires indésirables. Votre adresse email, ainsi que le contenu du message reste strictement confidentiel et n’est pas communiqué à des tiers. Pour cela, https://colpodiscena.fr/ utilise le logiciel de filtrage anti-spam RECAPTCHAT de la société Automattic. Leur politique deprotection des données est consultable ici. Les renseignements sont ainsi collectés pour les finalités suivantes : vous donner des informations sur les articles, les nouvelles et les activités hors ligne concernant les auteurs et le site https://colpodiscena.fr/."
+        },
+        {
+          "tag": "p",
+          "text": "Le site https://colpodiscena.fr/ contient un certain nombre de liens hypertextes vers d’autres sites, mis en place avec l’autorisation des Graines Contemplative. Cependant, les Graines Contemplatives n’ont pas la possibilité de vérifier le contenu des sites ainsi visités, et n’assumera en conséquence aucune responsabilité de ce fait."
+        },
+        {
+          "tag": "p",
+          "text": "Les renseignements personnels collectés sont conservés dans un environnement sécurisé. Les personnes travaillant avec nous sont tenues de respecter la confidentialité de vos informations. Pour plus d’informations, vous pouvez consulter la politique de protection des données de nos partenaires techniques via les liens proposés dans les paragraphe précédents. Toutefois, comme aucun mécanisme n’offre une sécurité maximale, https://colpodiscena.fr/ s’engage à prévenir ses contacts en cas de piratage de ses données, dans les 72h suivant l’attaque."
+        },
+        {
+          "tag": "p",
+          "text": "https://colpodiscena.fr/ est le seul propriétaire des informations recueillies sur ce site."
+        },
+        {
+          "tag": "p",
+          "text": "https://colpodiscena.fr/ ne vends, n’échange et ne transfert aucune information personnelle identifiable à des tiers. Cela ne comprend pas les tierce parties de confiance qui nous aident à exploiter ce site, tant que ces parties conviennent de garder ces informations confidentielles."
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://datadome.co/fr/learning-center/politique-de-confidentialite-google-recaptcha-les-elements-essentiels-a-inclure/",
+        "https://grainescontemplatives.com/",
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:colpodiscena.pro@gmail.com",
+        "mailto:contact@labaleinebasque.fr"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/uneombrequimarche/",
+      "local_html": "pages/uneombrequimarche/index.html",
+      "title": "Une Ombre Qui Marche | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "Flack, régisseur, homme à tout faire sur le plateau. Il doit faire patienter le public avant le début de la représentation. Le spectacle va bientôt commencer, il s’agit de la célèbre pièce de théâtre :"
+        },
+        {
+          "tag": "h3",
+          "text": "« Macbeth » de William Shakespeare."
+        },
+        {
+          "tag": "h3",
+          "text": "Flack adore cette pièce. Il rêve d’être comédien, de briller, d’être sous les feux de la rampe. Et si, ce soir, son rêve devenait réalité ?"
+        },
+        {
+          "tag": "h3",
+          "text": "UNE OMBRE QUI MARCHE"
+        },
+        {
+          "tag": "h4",
+          "text": "Création Théâtre Clown."
+        },
+        {
+          "tag": "h4",
+          "text": "Jeu : Sylvain LegardeurDirection d’acteur : Stéphanie Djaudi-Guiraudon"
+        },
+        {
+          "tag": "h4",
+          "text": "Mise en scène : Maria Aguirre"
+        },
+        {
+          "tag": "h4",
+          "text": "En Tournée."
+        },
+        {
+          "tag": "h3",
+          "text": "Dossier de Presse →"
+        },
+        {
+          "tag": "h3",
+          "text": "Dossier de DIFFUSION →"
+        },
+        {
+          "tag": "h3",
+          "text": "Laisser votre avis →"
+        },
+        {
+          "tag": "h2",
+          "text": "Aimée - ★ ★ ★ ★ ★"
+        },
+        {
+          "tag": "h2",
+          "text": "Sophie - ★ ★ ★ ★ ★"
+        },
+        {
+          "tag": "h2",
+          "text": "Hélène - ★ ★ ★ ★ ★"
+        },
+        {
+          "tag": "h2",
+          "text": "Aimeline - ★ ★ ★ ★ ★"
+        },
+        {
+          "tag": "h2",
+          "text": "Valérie - ★ ★ ★ ★ ★"
+        },
+        {
+          "tag": "h2",
+          "text": "June - ★ ★ ★ ★ ★"
+        },
+        {
+          "tag": "h3",
+          "text": "Vidéos"
+        },
+        {
+          "tag": "h4",
+          "text": "Le teaser"
+        },
+        {
+          "tag": "h4",
+          "text": "L’interview"
+        },
+        {
+          "tag": "h3",
+          "text": "OÙ VOIR LE SPECTACLE ? →"
+        },
+        {
+          "tag": "h3",
+          "text": "CALENDRIER DE CRÉation/résidence"
+        },
+        {
+          "tag": "h5",
+          "text": "2018"
+        },
+        {
+          "tag": "h5",
+          "text": "Tamtam à Pau – Studio 40 à Hossegor et Bordeaux."
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence de recherche et écriture."
+        },
+        {
+          "tag": "h5",
+          "text": "2019 à 2023"
+        },
+        {
+          "tag": "h5",
+          "text": "Pause dans la création."
+        },
+        {
+          "tag": "h5",
+          "text": "Mai 2023"
+        },
+        {
+          "tag": "h5",
+          "text": "Théâtre du Fard – Saint-Jory"
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence écriture + 2 sorties de résidence."
+        },
+        {
+          "tag": "h5",
+          "text": "Été 2023"
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence plateau"
+        },
+        {
+          "tag": "h5",
+          "text": "Octobre 2023"
+        },
+        {
+          "tag": "h5",
+          "text": "Théâtre du Fard à Saint-Jory"
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence de création + 2 représentations."
+        },
+        {
+          "tag": "h5",
+          "text": "Été 2024."
+        },
+        {
+          "tag": "h5",
+          "text": "Théâtre du Fard – Saint-Jory."
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence d’écriture choréagraphique et corporel."
+        },
+        {
+          "tag": "h5",
+          "text": "Janvier 2024"
+        },
+        {
+          "tag": "h5",
+          "text": "Théâtre de Poche à Toulouse."
+        },
+        {
+          "tag": "h5",
+          "text": "2 représentations."
+        },
+        {
+          "tag": "h5",
+          "text": "Septembre 2025"
+        },
+        {
+          "tag": "h5",
+          "text": "Théâtre du Fard à Saint-Jory."
+        },
+        {
+          "tag": "h5",
+          "text": "2 représentations."
+        },
+        {
+          "tag": "h5",
+          "text": "Novembre 2025 Lit Et Mixe 1 représentation"
+        },
+        {
+          "tag": "h5",
+          "text": "Décembre 2025 Théâtre Le Fil à Plomb 3 représentations"
+        },
+        {
+          "tag": "h5",
+          "text": "Janvier 2026 l'Entracte (Hossegor) 1 représentation"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-scaled.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown2-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-3-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-5-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-7-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-6-400x284.webp",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1-1-400x284.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/ateliers/",
+      "local_html": "pages/ateliers/index.html",
+      "title": "Ateliers Clown | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "Nos ateliers"
+        },
+        {
+          "tag": "h3",
+          "text": "Hebdomadaire"
+        },
+        {
+          "tag": "h3",
+          "text": "Clown Adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "Lundi Soir19h30 / 22h30."
+        },
+        {
+          "tag": "h5",
+          "text": "Salle Convivenciaà Saint Jory (31)."
+        },
+        {
+          "tag": "h6",
+          "text": "*Renvoi vers le Théâtre du Fard."
+        },
+        {
+          "tag": "h3",
+          "text": "Week-ends"
+        },
+        {
+          "tag": "h3",
+          "text": "SAINT-JORY (31)Clown Adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "8 Week-ends."
+        },
+        {
+          "tag": "h5",
+          "text": "Salle Convivencia"
+        },
+        {
+          "tag": "h5",
+          "text": "à Saint Jory (31)."
+        },
+        {
+          "tag": "h6",
+          "text": "*Renvoi vers le Théâtre du Fard."
+        },
+        {
+          "tag": "h3",
+          "text": "CASTELGINEST (31)Clown Adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "8 dimanches."
+        },
+        {
+          "tag": "h5",
+          "text": "15 Rue du Docteur Mateo"
+        },
+        {
+          "tag": "h5",
+          "text": "à Castelginest."
+        },
+        {
+          "tag": "h3",
+          "text": "BÈGLES (33)Clown Adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "5 Week-ends."
+        },
+        {
+          "tag": "h5",
+          "text": "Complexe Langevin"
+        },
+        {
+          "tag": "h3",
+          "text": "BAYONNE (64)Clown Adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "Pas de cours en 2026-2027."
+        },
+        {
+          "tag": "h3",
+          "text": "HOSSEGOR (40)Clown Adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "2 WEEK-ENDS."
+        },
+        {
+          "tag": "h5",
+          "text": "Studio 40"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://lefard.fr/atelier/atelier-clown/",
+        "https://lefard.fr/formation-clown-1-ans/",
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/begles33/",
+      "local_html": "pages/begles33/index.html",
+      "title": "Bègles 33 – Ateliers clown week-end | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "BÈGLES (33)"
+        },
+        {
+          "tag": "h2",
+          "text": "Dans ces stages :"
+        },
+        {
+          "tag": "h4",
+          "text": "Stage Clown – 5 week-ends pour approfondir votre personnage et explorer la relation à l’autre"
+        },
+        {
+          "tag": "h4",
+          "text": "Dans cet atelier, nous affinerons la construction de votre personnage clownesque, dans sa singularité, sa folie douce et son humanité. Ce stage s’adresse à celles et ceux qui ont déjà approché l’univers du clown et souhaitent aller plus loin dans l’exploration de leur jeu, de leur présence et de leur relation à la scène et au public."
+        },
+        {
+          "tag": "h4",
+          "text": "Chaque week-end sera une étape pour nourrir votre clown :Construction du personnage : à travers improvisations, jeux corporels et travail sur l’imaginaire, vous approfondirez la couleur, les moteurs, les obsessions et le rythme propres à votre clown.Travail du solo : vous choisirez (ou découvrirez) un solo à travailler. Ce sera un terrain d’expérimentation, de mise à nu, de plaisir de jeu et de précision.Relations en jeu : une attention particulière sera portée à la relation à l’autre – sur scène comme en dehors."
+        },
+        {
+          "tag": "h4",
+          "text": "Nous explorerons notamment :– la frontière subtile entre autorité et pouvoir ;– les dynamiques de domination et soumission dans le jeu ;– la cohabitation entre deux clowns dans le travail du duo, entre complémentarité et conflit, écoute et rupture."
+        },
+        {
+          "tag": "h2",
+          "text": "Planning /Dates :"
+        },
+        {
+          "tag": "h4",
+          "text": "Liste week-ends :"
+        },
+        {
+          "tag": "h4",
+          "text": "26/27 Septembre 2026 21/22 Novembre 202616/17 Janvier 202720/21 Mars 202722/23 Mai 2027 (date à confirmer)."
+        },
+        {
+          "tag": "h4",
+          "text": "Horaire week-ends :"
+        },
+        {
+          "tag": "h4",
+          "text": "Samedi : 14H à 18H. Dimanche : 10H à 13H et 14H à 17H."
+        },
+        {
+          "tag": "h2",
+          "text": "Tarif :"
+        },
+        {
+          "tag": "h4",
+          "text": "90 € / week-end."
+        },
+        {
+          "tag": "h2",
+          "text": "Inscriptions en ligne."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/intranet/",
+      "local_html": "pages/intranet/index.html",
+      "title": "INTRANET | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Mot de passe protégé"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pour voir ce poste protégé, tapez le mot de passe ci-dessous:"
+        },
+        {
+          "tag": "p",
+          "text": "Mot de passe:"
+        },
+        {
+          "tag": "p",
+          "text": "Envoi"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/cap-breton/",
+      "local_html": "pages/cap-breton/index.html",
+      "title": "Cap Breton 40 – Ateliers clown dimanche | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "CAPBRETON (40)"
+        },
+        {
+          "tag": "h2",
+          "text": "Dans ces stages :"
+        },
+        {
+          "tag": "h4",
+          "text": "Atelier Clown – En collaboration avec l’association « Les Ateliers d’Armando » – À la découverte du jeu clownesque."
+        },
+        {
+          "tag": "h4",
+          "text": "2 week-ends avec un thème spécifique pour chaque week-end – 12h par week-end."
+        },
+        {
+          "tag": "h4",
+          "text": "Un voyage ludique, sincère et profond au cœur du jeu clownesque. Que vous soyez débutant·e, curieux·se, ou déjà initié·e au monde du clown, cet atelier vous propose un cadre bienveillant pour explorer, rencontrer et approfondir votre propre univers clownesque."
+        },
+        {
+          "tag": "h4",
+          "text": "Objectifs de l’atelier"
+        },
+        {
+          "tag": "h4",
+          "text": "Découvrir son clown : celui qui nous habite, unique et authentique."
+        },
+        {
+          "tag": "h4",
+          "text": "Expérimenter le plaisir du jeu, de l’instant présent et de la vulnérabilité joyeuse."
+        },
+        {
+          "tag": "h4",
+          "text": "Approfondir les fondamentaux du clown : écoute, regard, rythme, émotions, échec, complicité avec le public."
+        },
+        {
+          "tag": "h4",
+          "text": "Explorer le corps, la voix, le ridicule, la poésie et la puissance du clown."
+        },
+        {
+          "tag": "h4",
+          "text": "Déroulé général :"
+        },
+        {
+          "tag": "h4",
+          "text": "Samedi et dimanche – Horaires: 10H-13H et 14H-17H chaque jour."
+        },
+        {
+          "tag": "h4",
+          "text": "Chaque séance comprendra :"
+        },
+        {
+          "tag": "h4",
+          "text": "Un temps d’échauffement corporel et vocal"
+        },
+        {
+          "tag": "h4",
+          "text": "Des exercices ludiques d’improvisation et de jeu"
+        },
+        {
+          "tag": "h4",
+          "text": "Des retours bienveillants pour nourrir le processus créatif de chacun·e"
+        },
+        {
+          "tag": "h4",
+          "text": "Contenus abordés"
+        },
+        {
+          "tag": "h4",
+          "text": "Le jeu clownesque : plaisir, écoute et authenticité"
+        },
+        {
+          "tag": "h4",
+          "text": "Le nez rouge : un masque qui révèle"
+        },
+        {
+          "tag": "h4",
+          "text": "Le rapport au public et à l’instant"
+        },
+        {
+          "tag": "h4",
+          "text": "Les émotions comme moteur de jeu"
+        },
+        {
+          "tag": "h4",
+          "text": "Le corps comme source d’inspiration"
+        },
+        {
+          "tag": "h4",
+          "text": "L’art du flop : rater avec grâce"
+        },
+        {
+          "tag": "h4",
+          "text": "L’improvisation clownesque : solo, duo, trio…"
+        },
+        {
+          "tag": "h4",
+          "text": "Créer une petite forme (selon le niveau du groupe)"
+        },
+        {
+          "tag": "h4",
+          "text": "Pour qui ?"
+        },
+        {
+          "tag": "h4",
+          "text": "Adultes, adolescents (débutants ou non)."
+        },
+        {
+          "tag": "h4",
+          "text": "À prévoir :"
+        },
+        {
+          "tag": "h4",
+          "text": "Une tenue confortable, un nez de clown (si vous en avez un), votre bonne humeur (et vos maladresses !)"
+        },
+        {
+          "tag": "h4",
+          "text": "Nombre de participant·es :"
+        },
+        {
+          "tag": "h4",
+          "text": "Petit groupe (8 à 12 personnes)."
+        },
+        {
+          "tag": "h2",
+          "text": "Planning /Dates :"
+        },
+        {
+          "tag": "h4",
+          "text": "Dates week-ends :"
+        },
+        {
+          "tag": "h4",
+          "text": "12/13 décembre 2026 Thème « Clown et burlesque »"
+        },
+        {
+          "tag": "h4",
+          "text": "06/07 mars 2027 Thème « Clown et fantaisie »."
+        },
+        {
+          "tag": "h4",
+          "text": "Horaires :"
+        },
+        {
+          "tag": "h4",
+          "text": "Samedi et dimanche: 10H-13H et 14H-17H."
+        },
+        {
+          "tag": "h2",
+          "text": "Tarif :"
+        },
+        {
+          "tag": "h4",
+          "text": "100 € LE WEEK-END."
+        },
+        {
+          "tag": "h2",
+          "text": "Inscriptions en ligne."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/castelginest/",
+      "local_html": "pages/castelginest/index.html",
+      "title": "Castelginest (31) – Atelier Clown et dvlp | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "CASTELGINEST (31)"
+        },
+        {
+          "tag": "h2",
+          "text": "Dans ces stages :"
+        },
+        {
+          "tag": "h4",
+          "text": "Atelier Clown adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "8 dimanches pour révéler votre clown intérieurDurée : 6h par dimanche – Tout au long de l’année"
+        },
+        {
+          "tag": "h4",
+          "text": "Un voyage entre jeu et création."
+        },
+        {
+          "tag": "h4",
+          "text": "Le clown, loin des clichés du cirque, est un personnage authentique, sensible, drôle et profondément humain. À travers le travail du clown de théâtre, cet atelier propose une exploration de soi, à la croisée des chemins entre développement personnel et jeu scénique."
+        },
+        {
+          "tag": "h4",
+          "text": "Sur 8 dimanches répartis dans l’année, cet espace bienveillant et ludique vous invite à :"
+        },
+        {
+          "tag": "h4",
+          "text": "Vous reconnecter à votre spontanéité"
+        },
+        {
+          "tag": "h4",
+          "text": "Explorer vos émotions avec humour et tendresse"
+        },
+        {
+          "tag": "h4",
+          "text": "Libérer votre créativité à travers le masque de clown"
+        },
+        {
+          "tag": "h4",
+          "text": "Traverser vos fragilités pour en faire une force expressive"
+        },
+        {
+          "tag": "h4",
+          "text": "Objectifs de l’atelier"
+        },
+        {
+          "tag": "h4",
+          "text": "Découvrir et faire naître son clown unique et sincère"
+        },
+        {
+          "tag": "h4",
+          "text": "Apprivoiser le regard de l’autre et développer la présence scénique"
+        },
+        {
+          "tag": "h4",
+          "text": "Utiliser le jeu clownesque comme outil d’ancrage, de lâcher-prise et de transformation"
+        },
+        {
+          "tag": "h4",
+          "text": "Travailler sur le non-jugement, l’écoute de soi et l’accueil de l’instant"
+        },
+        {
+          "tag": "h4",
+          "text": "Créer un espace d’expression libre, ludique et profondément humain"
+        },
+        {
+          "tag": "h4",
+          "text": "À qui s’adresse cet atelier ?"
+        },
+        {
+          "tag": "h4",
+          "text": "À toute personne curieuse d’explorer son univers intérieur de façon ludique"
+        },
+        {
+          "tag": "h4",
+          "text": "Aucune expérience théâtrale préalable n’est requise. Ce qui compte, c’est l’envie de jouer, d’oser, de se découvrir autrement."
+        },
+        {
+          "tag": "h4",
+          "text": "Infos pratiques :"
+        },
+        {
+          "tag": "h4",
+          "text": "8 dimanches sur l’année (6h par journée, en général de 10h à 17h avec pause)"
+        },
+        {
+          "tag": "h4",
+          "text": "Lieux : Salle Testou à Castelginest (31)."
+        },
+        {
+          "tag": "h4",
+          "text": "Nombre de participants : limité à 10."
+        },
+        {
+          "tag": "h2",
+          "text": "Planning /Dates :"
+        },
+        {
+          "tag": "h4",
+          "text": "Liste dimanches :"
+        },
+        {
+          "tag": "h4",
+          "text": "18 Octobre 2026.29 Novembre 2026."
+        },
+        {
+          "tag": "h4",
+          "text": "20 Décembre 2026.31Janvier 2027.07 Février 2027..04 Avril 2027.09 Mai 2027.06 Juin 2027."
+        },
+        {
+          "tag": "h4",
+          "text": "Horaire :"
+        },
+        {
+          "tag": "h4",
+          "text": "Dimanche : 10h à 13h et 14h à 17h."
+        },
+        {
+          "tag": "h2",
+          "text": "Tarif :"
+        },
+        {
+          "tag": "h4",
+          "text": "50 € – la journée."
+        },
+        {
+          "tag": "h2",
+          "text": "Inscriptions en ligne."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/intervention-en-entreprise/",
+      "local_html": "pages/intervention-en-entreprise/index.html",
+      "title": "Intervention en entreprise | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "INTERVENTION EN ENTREPRISE"
+        },
+        {
+          "tag": "h2",
+          "text": "Team building / Éloquence / Spectacle sur mesure"
+        },
+        {
+          "tag": "h2",
+          "text": "Jeux de rôle"
+        },
+        {
+          "tag": "h5",
+          "text": "S’accepter tel que l’on est, faire de ses faiblesses une force, transformer sa vulnérabilité en authenticité"
+        },
+        {
+          "tag": "h5",
+          "text": "Changer son regard sur l’échec, acquérir de la souplesse et de la créativité face à l’imprévu et aux situations difficiles"
+        },
+        {
+          "tag": "h5",
+          "text": "Gérer les conflits avec recul, savoir écouter l’autre et dire ce qui est important pour soi"
+        },
+        {
+          "tag": "h5",
+          "text": "Mettre sa sensibilité au service de la performance en privilégiant la co-construction et la cohésion d’équipe"
+        },
+        {
+          "tag": "h2",
+          "text": "Improvisation"
+        },
+        {
+          "tag": "h5",
+          "text": "Favorise la prise de parole en public"
+        },
+        {
+          "tag": "h5",
+          "text": "Apprend à être l’écoute de soi et des autres"
+        },
+        {
+          "tag": "h5",
+          "text": "Aide à prendre conscience de l’importance du rire dans le relationnel"
+        },
+        {
+          "tag": "h5",
+          "text": "Augmente les capacités à oser, à vaincre sa timidité et affirmer sa personnalité"
+        },
+        {
+          "tag": "h5",
+          "text": "Encourage à s’engager dans l’action"
+        },
+        {
+          "tag": "h2",
+          "text": "Un dispositif souple, participatif et personnalisé."
+        },
+        {
+          "tag": "h5",
+          "text": "Nous proposons des interventions et des formations sur-mesure : nous concevons une ingénierie pédagogique spécifique, adaptée à votre problématique et à votre environnement. Vous aimeriez créer une complicité professionnelle et des échanges fluides entre les membres de votre équipe pour construire une équipe soudée, productive et créative ?"
+        },
+        {
+          "tag": "h5",
+          "text": "Que chacun de vos collaborateurs ose s’exprimer et se positionner librement ?"
+        },
+        {
+          "tag": "h5",
+          "text": "Que chacun de vos collaborateurs puisse se mettre à la place de l’autre pour mieux comprendre les enjeux et problématiques de votre entreprise ?"
+        },
+        {
+          "tag": "h2",
+          "text": "DEMANDE DE RENSEIGNEMENTS / DEVIS"
+        },
+        {
+          "tag": "h4",
+          "text": "Vous pouvez remplir ce formulaire en nous précisant le motif/souhait de votre demande. Et nous reviendrons vers vous dans les plus brefs délais (Tarif sur mesure)."
+        },
+        {
+          "tag": "h2",
+          "text": "Témoignages."
+        },
+        {
+          "tag": "h2",
+          "text": "Exemple d’ateliers / modules de formations déjà réalisées."
+        },
+        {
+          "tag": "h2",
+          "text": "Atelier Improvisation Clown"
+        },
+        {
+          "tag": "h5",
+          "text": "L’atelier Improvisation-Clown vise la cohésion d’équipe, participe à l’accompagnement au changement et favorise la résolution de situations / problèmes. Il contribue à l’amélioration de la communication interpersonnelle et la prévention des risques psychosociaux."
+        },
+        {
+          "tag": "h5",
+          "text": "Durée : 12 heures, soit 2 modules de 6 heures en présentiel.Stage en inter ou en intra, de 6 à 12 participants (aucun pré-requis)."
+        },
+        {
+          "tag": "h5",
+          "text": "OBJECTIFS :• Apprendre à être à l’écoute de soi et des autres dans un esprit de coopération et de respect• Connaître et reconnaître ses limites• Augmenter ses capacités à oser, à vaincre sa timidité et affirmer sa personnalité• Favoriser la prise de parole en public• S’engager dans l’action."
+        },
+        {
+          "tag": "h5",
+          "text": "CONTENU DE LA FORMATION :Module 1• Travail sur la posture et la présence avec des exercices deprise de conscience de leurs impacts directs sur la qualité de notre communication.• Exercices sur la dynamique de groupe, les appuis du regard, la marche et le mouvement.• Mise en scène par le jeu masqué, improvisations en solo ou en duo."
+        },
+        {
+          "tag": "h5",
+          "text": "Module 2• Improvisations solo ou duo• Feed-back et temps de parole sur la mise en jeu et les ressentis• Évaluation de la formation : questionnaire."
+        },
+        {
+          "tag": "h2",
+          "text": "Atelier jeux de rôle."
+        },
+        {
+          "tag": "h5",
+          "text": "L’atelier Jeux de Rôle vise la cohésion d’équipe, participe à la prise de conscience des difficultés de chaque profession au sein de la même entreprise. Il contribue à l’amélioration de la communication interpersonnelle et la prévention des risques psychosociaux."
+        },
+        {
+          "tag": "h5",
+          "text": "Durée : 6 heures, soit 1 module de 6 heures en présentiel.Stage en inter ou en intra, de 6 à 12 participants (aucun pré-requis)."
+        },
+        {
+          "tag": "h5",
+          "text": "OBJECTIFS :• S’accepter tel que l’on est, faire de ses faiblesses une force, transformer sa vulnérabilité en authenticité• Se mettre à la place de l’autre et mieux comprendre les difficultés de chaque profession . Changer son regard sur l’autre• Acquérir de l’aisance, de la créativité face à l’imprévu et aux situations difficiles• Gérer les conflits avec recul, savoir écouter l’autre et dire ce qui est important pour soi• Mettre sa sensibilité au service de la performance en privilégiant la co-construction et la cohésion d’équipe."
+        },
+        {
+          "tag": "h5",
+          "text": "CONTENU DE LA FORMATION• Exercices sur la dynamique de groupe, les appuis du regard, la posture et la respiration• Exercices ludiques, improvisations courtes en solo ou duo pour libérer le mouvement et la parole• Mise en situation, jeux de rôles et se mettre à la place de l’autre• Feed-back et temps de parole sur la mise en jeu et les ressentis• Évaluation de la formation : questionnaire."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Nom"
+        },
+        {
+          "tag": "p",
+          "text": "Prénom"
+        },
+        {
+          "tag": "p",
+          "text": "Fonction / Profession"
+        },
+        {
+          "tag": "p",
+          "text": "Adresse Email"
+        },
+        {
+          "tag": "p",
+          "text": "Téléphone"
+        },
+        {
+          "tag": "p",
+          "text": "Établissement / Organisme"
+        },
+        {
+          "tag": "p",
+          "text": "Détaillez-ici votre demande ou projet envisagé en collaboration avec nous."
+        },
+        {
+          "tag": "p",
+          "text": "10 + 11 ="
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/intervention-en-milieu-de-soins/",
+      "local_html": "pages/intervention-en-milieu-de-soins/index.html",
+      "title": "Intervention en milieu de soins | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "INTERVENTION EN MILIEU DE SOINS"
+        },
+        {
+          "tag": "h2",
+          "text": "Objectifs de nos interventions en Hôpital, EHPAD ou Maison Senior"
+        },
+        {
+          "tag": "h4",
+          "text": "– Favoriser les rencontres, les échanges et les liens en offrant des moments de relation privilégiée pendant lesquels toute l’attention est donnée aux patients ou résidents"
+        },
+        {
+          "tag": "h4",
+          "text": "– Par le jeu, ouvrir les portes de l’imaginaire, de la drôlerie, de la créativité, pour les patients ou résidents mais aussi pour les équipes qui les accompagnent, et ainsi créer les conditions d’un nouveau regard sur les relations humaines"
+        },
+        {
+          "tag": "h4",
+          "text": "– Offrir des parenthèses mais aussi des repères dans le quotidien d’une vie institutionnelle que partagent soignants et soignés, animateurs, aide-soignants et résidents"
+        },
+        {
+          "tag": "h4",
+          "text": "– Alléger les souffrances en apportant tout simplement du plaisir et un mieux-être"
+        },
+        {
+          "tag": "h2",
+          "text": "Protocole d’intervention"
+        },
+        {
+          "tag": "h4",
+          "text": "Il ne s’agit pas d’une proposition d’animation mais de visites régulières individualisées ou collectives. Le clown est un art et, en tant que tel, a le pouvoir de rapprocher les hommes et les femmes (enfants ou adultes)."
+        },
+        {
+          "tag": "h4",
+          "text": "Les comédiens, membres de l’association, proposent donc une intervention artistique aux bienfaits multiples."
+        },
+        {
+          "tag": "h4",
+          "text": "Nos visites sont des moments de relation privilégiée pendant lesquels toute l’attention est donnée aux résidents ou patients. Les artistes préparent leur intervention en amont avec un thème directeur pour créer une trame de jeu et des moments clés."
+        },
+        {
+          "tag": "h4",
+          "text": "Ainsi ils sont capables de créer une interaction permanente avec les résidents dans une relation « d’improvisation », c’est à dire qu’ils restent ouverts à tout ce qui peut advenir, ils rebondissent sur toute proposition de la personne. Celle-ci devient donc acteur à part entière de l’’histoire qui prendra forme et non pas un spectateur passif."
+        },
+        {
+          "tag": "h4",
+          "text": "De la même façon, toute personne présente au moment des visites (familles, enfants, visiteurs, professionnels…) est naturellement intégrée au jeu."
+        },
+        {
+          "tag": "h2",
+          "text": "Exemple"
+        },
+        {
+          "tag": "h4",
+          "text": "Un duo de clowns rend visite aux patients de l’hôpital. Ces interventions seront précédées d’une rencontre avec les équipes médico-soignantes pour connaître les enjeux, les difficultés du moment et les consignes à respecter. Ensuite, les clowns rendent visite aux patients dans chaque service pour mettre en scène et jouer un « canevas », préparé auparavant. À partir de là, il s’agira pour les clowns de s’imprégner de la situation, de s’approprier l’espace, de reformuler ce qui se dit et ce qui se joue, de laisser résonner les états pour entrer en relation avec les patients. L’accent sera mis sur l’écoute, le respect de chaque personne, le ludique (afin de mettre une distance avec la réalité) et les émotions. Après chaque intervention, un temps sera prévu et nécessaire pour échanger avec l’équipe soignante. Il s’agira d’un bilan sur l’action, ses bienfaits et son évolution au cours de l’année."
+        },
+        {
+          "tag": "h2",
+          "text": "Tarif :"
+        },
+        {
+          "tag": "h4",
+          "text": "Sur mesure. Il est essentiel de prendre contact avec nous afin de formuler vos besoins, vos souhaits et nous permettre d’établir un devis d’intervention."
+        },
+        {
+          "tag": "h2",
+          "text": "DEMANDE DE RENSEIGNEMENTS / DEVIS"
+        },
+        {
+          "tag": "h4",
+          "text": "Vous pouvez remplir ce formulaire en nous précisant le motif/souhait de votre demande. Et nous reviendrons vers vous dans les plus brefs délais."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Nom"
+        },
+        {
+          "tag": "p",
+          "text": "Prénom"
+        },
+        {
+          "tag": "p",
+          "text": "Fonction / Profession"
+        },
+        {
+          "tag": "p",
+          "text": "Adresse Email"
+        },
+        {
+          "tag": "p",
+          "text": "Téléphone"
+        },
+        {
+          "tag": "p",
+          "text": "Établissement / Organisme"
+        },
+        {
+          "tag": "p",
+          "text": "Détaillez-ici votre demande ou projet envisagé en collaboration avec nous."
+        },
+        {
+          "tag": "p",
+          "text": "6 + 3 ="
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/qui-sommes-nous/",
+      "local_html": "pages/qui-sommes-nous/index.html",
+      "title": "Qui sommes-nous ? | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "QUI SOMMES-NOUS ?"
+        },
+        {
+          "tag": "h2",
+          "text": "L’équipe artistique"
+        },
+        {
+          "tag": "h2",
+          "text": "Sylvain LEGARDEUR"
+        },
+        {
+          "tag": "h5",
+          "text": "Comédien et pédagogue, anime depuis plus de 20 ans des ateliers : théâtre, improvisation, théâtre-clown et d’expression orale et corporelle auprès de différents publics et dans différentes structures."
+        },
+        {
+          "tag": "h5",
+          "text": "« En tant que pédagogue j’aime apporter aux personnes des moments de liberté, de joie et de créativité et une capacité à développer leur autonomie dans leurs apprentissages.Mon expérience de psychologue de l’éducation nationale depuis 2001 en collège et lycée est pour moi une richesse et une aide précieuse dans cet accompagnement et cette pratique."
+        },
+        {
+          "tag": "h5",
+          "text": "Mon approche se base sur des principes simples : le mouvement est la porte de l’apprentissage, notre cerveau est conçu pour apprendre et bouger (je bouge donc je suis) et sur ce cadeau de la vie : « C’est en jouant et seulement en jouant que l’enfant ou l’adulte est capable d’être créatif et d’utiliser sa personnalité toute entière. C’est en étant créatif que l’individu découvre le soi. » Winnicott »"
+        },
+        {
+          "tag": "h2",
+          "text": "Formations"
+        },
+        {
+          "tag": "h4",
+          "text": "– Clown. Avec la Compagnie Nez à Nez (Philippe et Christel Rousseaux), Pina Blankvoort, Mario Gonzalez, Stéphanie Djaudi-Guiraudon, Pavel Mansurov, Emmanuel Sembely, Hélène Gustin, Heinzi Lorenzi et Lory Leshin."
+        },
+        {
+          "tag": "h4",
+          "text": "– Mîme corporel. Avec Thomas Leabhart et Ivan Bacciocchi."
+        },
+        {
+          "tag": "h4",
+          "text": "– Théatre du Mouvement. Claire Heggen et Yves Marc."
+        },
+        {
+          "tag": "h4",
+          "text": "– Burlesque. Jean-Claude Cotillard et Norbert Aboudarham."
+        },
+        {
+          "tag": "h4",
+          "text": "– Bouffon. Guy Lafrance, Yaël Karavan et Dominique Grandmougin."
+        },
+        {
+          "tag": "h4",
+          "text": "– Voix. Hélène Sage, Nasrin Pourhosseini et Haïm Isaacs."
+        },
+        {
+          "tag": "h2",
+          "text": "Felicia MORENO"
+        },
+        {
+          "tag": "h5",
+          "text": "Comédienne et clown en milieu de soins (certifiée par leBataclown). Elle intervient dans différentes structures (EHPAD, hôpital,maison Senior…). Elle anime des ateliers d’expression corporelle et artistique auprès de différents publics (adultes et enfants). Elle a été certifié « P’tibou Relax » avec l’école EIBE à Launaguet. L’objectif de cette certification est d’apporter aux enfants des outils afin d’apprendre à se respecter, à partager et à gérer leurs émotions dans une ambiance joyeuse et créative. Elle est coordinatrice et animatrice socio-culturelle au sein de l’association Cristal, elle propose différents ateliers de développement personnel et culturel."
+        },
+        {
+          "tag": "h2",
+          "text": "Artistes associés."
+        },
+        {
+          "tag": "h2",
+          "text": "Romain FACCINI"
+        },
+        {
+          "tag": "h4",
+          "text": "« Passionné par l’écriture, j’écris depuis mon plus jeune âge. J’ai grandi à Toulouse et y découvre le théâtre en 2015. Avec une direction d’acteur basée sur l’engagement corporel, qui sera essentiel par la suite dans mon exploration artistique. Formé à Toulouse au Clown et au théâtre contemporain de 2016 à 2019, j’intègre en même temps à Biarritz la formation de 3 ans du Théâtre des Chimères. En 2019, je participe au « Théâtre du Fard » à Saint-Jory, un espace artistique où je dirige des ateliers d’improvisation et théâtre pour adultes et adolescents. Depuis 2022 j’ai continué à me former notamment auprès du Théâtre du Mouvement et des pédagogies issues de l’académie des Arts du Mime et du Geste sur Périgueux »."
+        },
+        {
+          "tag": "h2",
+          "text": "Formations"
+        },
+        {
+          "tag": "h5",
+          "text": "– « L’Académie des Arts du Mîme et du Geste ». – Juillet 2024. Avec Jean-Claude Cotillard, Claire Heggen, Cie 3ème génération, Francine Alepin, Cie à fleur de peau, Esther Mollo, Yaël Kanavan, et Cie Moveo."
+        },
+        {
+          "tag": "h5",
+          "text": "– « Ce corps qui pense et qui s’émeut » – Par Yves Marc – Avril 2023"
+        },
+        {
+          "tag": "h5",
+          "text": "– « Théatralité et musicalité du mouvement » – Par Yves Marc – Février 2023"
+        },
+        {
+          "tag": "h5",
+          "text": "– « Animer un atelier théâtre dans un cadre éducatif & social » – Par Gérard Gallego – Juillet 2021"
+        },
+        {
+          "tag": "h5",
+          "text": "– Clown : « Le jeu clownesque » – Nathalie TARLET & Mikis PAPAZO – Octobre 2020"
+        },
+        {
+          "tag": "h5",
+          "text": "– Clown : « Duos de clowns » – Bruno KRIEF – Daki Ling à Marseille – Mai 2020"
+        },
+        {
+          "tag": "h5",
+          "text": "– Formation appronfondie en 3 ans (un week-end/mois) – Théâtre des Chimères à Biarritz"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/08/Formation.jpg.avif",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/08/IMG-20250130-WA0001.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/08/Romain-photo.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/atelier-bayonne/",
+      "local_html": "pages/atelier-bayonne/index.html",
+      "title": "Atelier Clown Bayonne | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "BAYONNE (64)"
+        },
+        {
+          "tag": "h2",
+          "text": "Ateliers Clown à la Maison du Sequé – Bayonne."
+        },
+        {
+          "tag": "h4",
+          "text": "Atelier Clown adultes"
+        },
+        {
+          "tag": "h4",
+          "text": "Le vendredi – pour révéler votre clown intérieurDurée : 4h par vendredi – Tout au long de l’année"
+        },
+        {
+          "tag": "h4",
+          "text": "Un voyage entre jeu et création."
+        },
+        {
+          "tag": "h4",
+          "text": "Le clown, loin des clichés du cirque, est un personnage authentique, sensible, drôle et profondément humain. À travers le travail du clown de théâtre, cet atelier propose une exploration de soi, à la croisée des chemins entre développement personnel et jeu scénique."
+        },
+        {
+          "tag": "h4",
+          "text": "Sur 9 vendredis répartis dans l’année, cet espace bienveillant et ludique vous invite à :"
+        },
+        {
+          "tag": "h4",
+          "text": "Vous reconnecter à votre spontanéité"
+        },
+        {
+          "tag": "h4",
+          "text": "Explorer vos émotions avec humour et tendresse"
+        },
+        {
+          "tag": "h4",
+          "text": "Libérer votre créativité à travers le masque de clown"
+        },
+        {
+          "tag": "h4",
+          "text": "Traverser vos fragilités pour en faire une force expressive"
+        },
+        {
+          "tag": "h4",
+          "text": "Objectifs de l’atelier"
+        },
+        {
+          "tag": "h4",
+          "text": "Découvrir et faire naître son clown unique et sincère"
+        },
+        {
+          "tag": "h4",
+          "text": "Apprivoiser le regard de l’autre et développer la présence scénique"
+        },
+        {
+          "tag": "h4",
+          "text": "Utiliser le jeu clownesque comme outil d’ancrage, de lâcher-prise et de transformation"
+        },
+        {
+          "tag": "h4",
+          "text": "Travailler sur le non-jugement, l’écoute de soi et l’accueil de l’instant"
+        },
+        {
+          "tag": "h4",
+          "text": "Créer un espace d’expression libre, ludique et profondément humain"
+        },
+        {
+          "tag": "h4",
+          "text": "À qui s’adresse cet atelier ?"
+        },
+        {
+          "tag": "h4",
+          "text": "À toute personne curieuse d’explorer son univers intérieur de façon ludique"
+        },
+        {
+          "tag": "h4",
+          "text": "Aucune expérience théâtrale préalable n’est requise. Ce qui compte, c’est l’envie de jouer, d’oser, de se découvrir autrement."
+        },
+        {
+          "tag": "h4",
+          "text": "Infos pratiques :"
+        },
+        {
+          "tag": "h4",
+          "text": "Le vendredi soir (4h par vendredi, en général de 18h à 22h)."
+        },
+        {
+          "tag": "h4",
+          "text": "Aucun engagement sur l’année."
+        },
+        {
+          "tag": "h4",
+          "text": "Lieux : Maison du Sequé à Bayonne (64)."
+        },
+        {
+          "tag": "h4",
+          "text": "Nombre de participants : limité à 10."
+        },
+        {
+          "tag": "h4",
+          "text": "Liste vendredis :"
+        },
+        {
+          "tag": "h4",
+          "text": "19 Septembre 2025. 3 Octobre 2025.24 Octobre 2025.19 Décembre 2025.23 Janvier 2026.13 Février 2026.20 Mars 2026.3 Avril 2026.1er Mai 2026.12 Juin 2026."
+        },
+        {
+          "tag": "h4",
+          "text": "Horaire :"
+        },
+        {
+          "tag": "h4",
+          "text": "De 18h à 22h."
+        },
+        {
+          "tag": "h2",
+          "text": "Tarif :"
+        },
+        {
+          "tag": "h4",
+          "text": "40 € – le vendredi."
+        },
+        {
+          "tag": "h2",
+          "text": "Inscriptions en ligne."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Une adhésion de 10 euros pour l’année 2025/2026 à l’association à « La ferme des Loustaounaou » est exigé via ce lien:"
+        },
+        {
+          "tag": "li",
+          "text": "https://www.helloasso.com/associations/association-la-ferme-de-loustaounaou"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.helloasso.com/associations/association-la-ferme-de-loustaounaou",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/votre-avis/",
+      "local_html": "pages/votre-avis/index.html",
+      "title": "Votre Avis ! | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "VOTRE AVIS !"
+        },
+        {
+          "tag": "p",
+          "text": "Nom/pseudo laissé sur l'avis."
+        },
+        {
+          "tag": "p",
+          "text": "Adresse e-mail (non communiqué)."
+        },
+        {
+          "tag": "p",
+          "text": "En étoile ★ ? En étoile ★ ? ★ ★ ★ ★ ★★ ★ ★ ★★ ★ ★★ ★★"
+        },
+        {
+          "tag": "p",
+          "text": "Spectacle SpectacleUne Ombre Qui Marche"
+        },
+        {
+          "tag": "p",
+          "text": "Message"
+        },
+        {
+          "tag": "p",
+          "text": "14 + 11 ="
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/richard-3/",
+      "local_html": "pages/richard-3/index.html",
+      "title": "Richard 3 | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "RICHARD 3"
+        },
+        {
+          "tag": "h3",
+          "text": "Monsieur Flack, metteur en scène autoproclamé, arrive pour présenter “son” Richard III. Il cabotine, il séduit, il ordonne. À ses côtés, Jimmy Boy, comédien sincère, formé, amoureux du texte, impatient de briller — et prêt à tout pour réussir."
+        },
+        {
+          "tag": "h3",
+          "text": "EN CRÉATION"
+        },
+        {
+          "tag": "h3",
+          "text": "La rencontre de l’oeuvre Shakespearienne et de l’univers du clown. Notre point de départ est une réflexion sur le Pouvoir. La distinction entre le pouvoir et l’autorité, les abus du pouvoir – perversion et emprise -, comment il corrompt, pervertit et détruit autant celui qui commande que celui qui obéit. Dans cette création clown-théâtre, Nous tenons à rester aussi fidèle Que possible à l’oeuvre originale."
+        },
+        {
+          "tag": "h3",
+          "text": "RICHARD 3"
+        },
+        {
+          "tag": "h4",
+          "text": "Création Théâtre Clown."
+        },
+        {
+          "tag": "h4",
+          "text": "Jeu : Sylvain Legardeur & Romain FacciniDirection d’acteur : Aurore Dinercé"
+        },
+        {
+          "tag": "h4",
+          "text": "Mise en scène : Colpo Di Scena"
+        },
+        {
+          "tag": "h3",
+          "text": "Dossier Artistique →"
+        },
+        {
+          "tag": "h3",
+          "text": "CALENDRIER DE CRÉation/résidence"
+        },
+        {
+          "tag": "h5",
+          "text": "Décembre 2025"
+        },
+        {
+          "tag": "h5",
+          "text": "Intinérance"
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence de recherche, écriture"
+        },
+        {
+          "tag": "h5",
+          "text": "Février 2026"
+        },
+        {
+          "tag": "h5",
+          "text": "La Cascade"
+        },
+        {
+          "tag": "h5",
+          "text": "Exploration et formation, matière de jeu."
+        },
+        {
+          "tag": "h5",
+          "text": "Mars / Avril 2026"
+        },
+        {
+          "tag": "h5",
+          "text": "Théâtre du Fard"
+        },
+        {
+          "tag": "h5",
+          "text": "Résidence plateau & écriture"
+        },
+        {
+          "tag": "h5",
+          "text": "2026 / 2027"
+        },
+        {
+          "tag": "h5",
+          "text": "Recherche lieu de résidence / Partenaires"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2026/03/Fight-400x284.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2026/03/Jimmy-400x284.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2026/03/Jimmy-2-400x284.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2026/03/Fight-2-400x284.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/project/stage-les-fondamentaux-du-clown/",
+      "local_html": "pages/project/stage-les-fondamentaux-du-clown/index.html",
+      "title": "Stage les fondamentaux du clown | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "Les Fondamentaux du Clown"
+        },
+        {
+          "tag": "h4",
+          "text": "Stage les 10 et 11 Mai 2025 – Au complexe Langevin à Bègles (33)"
+        },
+        {
+          "tag": "h4",
+          "text": "Contenu du stage :"
+        },
+        {
+          "tag": "h4",
+          "text": "« L’épure ou comment pointer le bout de son nez (rouge) ». Je vous propose donc le temps d’un week-end de découvrir les fondamentaux du jeu clownesque grâce à l’improvisation solo ou duo.Nous travaillerons ainsi la « page blanche » avant d’y mettre de la « couleur ». Nous insisterons sur la qualité de la présence de l’acteur, on peut parler de « densité corporelle ».Nous serons d’abord dans la neutralité, le minimalisme pour aller progressivement vers le jeu clownesque. Nous aborderons pour cela les fondamentaux du clown: le geste qui « échappe », le regard public, les « trois secondes », la suspension, la répétition, le « crescendo », l’amplification des émotions, le « bide » et « l’aveu ». Nous travaillerons aussi le masque neutre. »"
+        },
+        {
+          "tag": "h4",
+          "text": "Tarif : 110 euros."
+        },
+        {
+          "tag": "h4",
+          "text": "Vous êtes intéressé ?"
+        },
+        {
+          "tag": "h4",
+          "text": "Faites le nous savoir, nous vous recontacterons."
+        },
+        {
+          "tag": "h4",
+          "text": "FORMULAIRE DE STAGE :"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Nom et Prénom"
+        },
+        {
+          "tag": "p",
+          "text": "Adresse Email"
+        },
+        {
+          "tag": "p",
+          "text": "Téléphone"
+        },
+        {
+          "tag": "p",
+          "text": "Je souhaite me pré-inscrire au stage : Les Fondamentaux du Clown - Du 10/11 Mai 2025. Je souhaite me pré-inscrire au stage : Les Fondamentaux du Clown - Du 10/11 Mai 2025. Oui, je souhaite me pré-inscrire. ."
+        },
+        {
+          "tag": "p",
+          "text": "9 + 12 ="
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387.jpg",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/project/stage-autoritepouvoir/",
+      "local_html": "pages/project/stage-autoritepouvoir/index.html",
+      "title": "Stage Autorite et pouvoir | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "Autorité et pouvoir"
+        },
+        {
+          "tag": "h4",
+          "text": "Stage les 18 et 19 Avril 2026 – à Launaguet (31)."
+        },
+        {
+          "tag": "h4",
+          "text": "Contenu du stage :"
+        },
+        {
+          "tag": "h4",
+          "text": "Le thème du stage sera « Autorité et pouvoir ». Nous allons explorer le duo et le rapport hiérarchique entre deux personnes. Il s’agit ici de découvrir ou revisiter un classique du jeu à deux: le clown blanc et l’auguste,le chef et le serviteur, le dominant et le dominé. Ce n’est pas forcément celui qui a l’autorité qui détient le pouvoir et inversement. On explorera donc ces deux personnages, leur relation et les changements, bascules de pouvoir grâce au « plus petit masque du monde »."
+        },
+        {
+          "tag": "h4",
+          "text": "Tarif : 100 euros."
+        },
+        {
+          "tag": "h2",
+          "text": "Documents"
+        },
+        {
+          "tag": "h2",
+          "text": "Inscription"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43.jpeg",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:colpodiscena.pro@gmail.com?subject=Inscription%20%E2%80%93%20Stage%20Autorite%20et%20Pouvoir%20-%20Avril%20%202026&body=Bonjour,%0D%0A%0D%0AJe%20souhaite%20faire%20une%20demande%20d%27inscription%20pour%20le%20Stage%20Autorite%20et%20Pouvoir%20.%0D%0A%0D%0ACession%20du%2018%20/%2019%20Avril%202026%20-%20De%2010h%20à%2017h%0D%0A%0D%0ANom%20:%20%0D%0APr%C3%A9nom%20:%20%0D%0ADate%20de%20naissance%20:%20%0D%0A%0D%0AT%C3%A9l%C3%A9phone%20:%20%0D%0A%0D%0AMerci%20et%20%C3%A0%20bient%C3%B4t.",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/category/stage/",
+      "local_html": "pages/category/stage/index.html",
+      "title": "Stage | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Stage"
+        },
+        {
+          "tag": "h2",
+          "text": "Les Fondamentaux du Clown"
+        },
+        {
+          "tag": "h2",
+          "text": "Clown et Voix"
+        },
+        {
+          "tag": "h4",
+          "text": "Join Our Newsletter"
+        },
+        {
+          "tag": "h2",
+          "text": "Be The First To Know About Deals and Updates"
+        },
+        {
+          "tag": "h2",
+          "text": "Message de succès"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "par Colpodiscena | Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Les 20 et 21 Mai à Bordeaux (33)"
+        },
+        {
+          "tag": "p",
+          "text": "par Colpodiscena | Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "E-mail"
+        },
+        {
+          "tag": "p",
+          "text": "S'abonner"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-400x250.jpg",
+          "alt": "Les Fondamentaux du Clown"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-400x250.jpg",
+          "alt": "Clown et Voix"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/tag/stage-a-saint-jean-de-luz/",
+      "local_html": "pages/tag/stage-a-saint-jean-de-luz/index.html",
+      "title": "Stage à Saint-Jean de Luz | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "Clown et Voix"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "par Colpodiscena | Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-1080x675.jpg",
+          "alt": "Clown et Voix"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/tag/stage-a-begles/",
+      "local_html": "pages/tag/stage-a-begles/index.html",
+      "title": "Stage à Bègles | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "Les Fondamentaux du Clown"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "par Colpodiscena | Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-1000x675.jpg",
+          "alt": "Les Fondamentaux du Clown"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/author/colpodiscena/",
+      "local_html": "pages/author/colpodiscena/index.html",
+      "title": "Colpodiscena | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "Post by"
+        },
+        {
+          "tag": "h2",
+          "text": "Les Fondamentaux du Clown"
+        },
+        {
+          "tag": "h2",
+          "text": "Clown et Voix"
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Facebook"
+        },
+        {
+          "tag": "li",
+          "text": "X"
+        },
+        {
+          "tag": "li",
+          "text": "RSS"
+        },
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "par Colpodiscena | Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Les 20 et 21 Mai à Bordeaux (33)"
+        },
+        {
+          "tag": "p",
+          "text": "par Colpodiscena | Mar 18, 2025 | Stage"
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+          "alt": "Colpodiscena"
+        },
+        {
+          "src": "https://secure.gravatar.com/avatar/156f9027cb653e83be5dfc4776cb7c19104274b53dacb0384bb8a2d827db56e5?s=96&d=mm&r=g",
+          "alt": ""
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-400x250.jpg",
+          "alt": "Les Fondamentaux du Clown"
+        },
+        {
+          "src": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-400x250.jpg",
+          "alt": "Clown et Voix"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:hello@divi.com"
+      ]
+    },
+    {
+      "url": "https://colpodiscena.fr/politique-de-confidentialite/",
+      "local_html": "pages/politique-de-confidentialite/index.html",
+      "title": "Politique de confidentialité | Colpodiscena",
+      "meta": {
+        "robots": "max-image-preview:large",
+        "generator": "Site Kit by Google 1.192.0",
+        "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      },
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "MENTIONS LÉGALES"
+        },
+        {
+          "tag": "h3",
+          "text": "1 – Éditeur du site"
+        },
+        {
+          "tag": "h3",
+          "text": "2 – Hébergement du site"
+        },
+        {
+          "tag": "h3",
+          "text": "3 – Informatique et libertés"
+        },
+        {
+          "tag": "h3",
+          "text": "4 – Collecte et utilisation des données personnelles."
+        },
+        {
+          "tag": "h4",
+          "text": "Cookies"
+        },
+        {
+          "tag": "h4",
+          "text": "Données collectées"
+        },
+        {
+          "tag": "h3",
+          "text": "5 – Informations concernant votre navigateur internet."
+        },
+        {
+          "tag": "h4",
+          "text": "Liens Hypertextes"
+        },
+        {
+          "tag": "h3",
+          "text": "6 – Sécurité."
+        }
+      ],
+      "paragraphs": [
+        {
+          "tag": "li",
+          "text": "Accueil"
+        },
+        {
+          "tag": "li",
+          "text": "Une Ombre Qui Marche"
+        },
+        {
+          "tag": "li",
+          "text": "Richard III"
+        },
+        {
+          "tag": "li",
+          "text": "Ateliers"
+        },
+        {
+          "tag": "li",
+          "text": "En milieu de soins"
+        },
+        {
+          "tag": "li",
+          "text": "En entreprise"
+        },
+        {
+          "tag": "li",
+          "text": "Votre Avis !"
+        },
+        {
+          "tag": "li",
+          "text": "Contact"
+        },
+        {
+          "tag": "p",
+          "text": "Le site est hebergé par : O2 SWITCH – Chemin des Pardiaux – 63000 CLERMONT FERRAND – SIRET du siège social 510 909 807 00032 – Activité principale (NAF/APE) Traitement de données, hébergement et activités connexes – Code NAF/APE 63.11Z"
+        },
+        {
+          "tag": "p",
+          "text": "En France, les données personnelles sont notamment protégées par la loi n° 78-87 du 6 janvier 1978, la loi n° 2004-801 du 6 août 2004, l’article L. 226-13 du Code pénal et la Directive Européenne du 24 octobre 1995. A l’occasion de l’utilisation du site https://colpodiscena.fr/, peuvent êtres recueillies : l’URL des liens par l’intermédiaire desquels l’utilisateur a accédé au site https://colpodiscena.fr/, le fournisseur d’accès de l’utilisateur, l’adresse de protocole Internet (IP) de l’utilisateur.En tout état de cause les Graines Contemplatives ne collecte des informations personnelles relatives à l’utilisateur que pour le besoin de certains services proposés par le site https://colpodiscena.fr/. L’utilisateur fournit ces informations en toute connaissance de cause, notamment lorsqu’il procède par lui-même à leur saisie. Il est alors précisé à l’utilisateur du site https://colpodiscena.fr/ l’obligation ou non de fournir ces informations."
+        },
+        {
+          "tag": "p",
+          "text": "Conformément aux dispositions des articles 38 et suivants de la loi 78-17 du 6 janvier 1978 relative à l’informatique, aux fichiers et aux libertés, tout utilisateur dispose d’un droit d’accès, de rectification et d’opposition aux données personnelles le concernant, en effectuant sa demande écrite et signée, accompagnée d’une copie du titre d’identité avec signature du titulaire de la pièce, en précisant l’adresse à laquelle la réponse doit être envoyée."
+        },
+        {
+          "tag": "p",
+          "text": "Pour exercer vos droits, nous vous prions de bien vouloir adresser par courrier votre demande, accompagnée d’une copie d’un titre d’identité signé, à l’adresse suivante : Association Colpo Di Scena – ENTREE 1 RESIDENCE EGOA 37 CHEMIN DE LESTANQUET 64100 BAYONNE.Aucune information personnelle de l’utilisateur du site https://colpodiscena.fr/ n’est publiée à l’insu de l’utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers."
+        },
+        {
+          "tag": "p",
+          "text": "Les bases de données sont protégées par les dispositions de la loi du 1er juillet 1998 transposant la directive 96/9 du 11 mars 1996 relative à la protection juridique des bases de données."
+        },
+        {
+          "tag": "p",
+          "text": "Depuis le 25 mai 2018, le RGPD, le Règlement Général sur la Protection des Données, s’applique à tous les traitements de données personnelles des individus issus de l’Union Européenne. Le site https://colpodiscena.fr/ récolte et utilise des données personnelles. Les paragraphes ci-dessous détaillent le type de données collectées, les moyens utilisés pour les collecter, et la manière dont ces données sont traitées."
+        },
+        {
+          "tag": "p",
+          "text": "La navigation sur le site https://colpodiscena.fr/ est susceptible de provoquer l’installation de cookie(s) sur l’ordinateur de l’utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l’identification de l’utilisateur, mais qui enregistre des informations relatives à la navigation d’un ordinateur sur un site. Les données ainsi obtenues visent à faciliter la navigation ultérieure sur le site (remplissage de formulaire automatiquement avec vos noms et prénoms par exemple), et ont également vocation à permettre diverses mesures de fréquentation."
+        },
+        {
+          "tag": "p",
+          "text": "Les renseignements personnels collectés par https://colpodiscena.fr/ sont recueillis au travers de formulaires et grâce à l’interactivité établie entre vous et le site. https://colpodiscena.fr/ utilise également, comme indiqué dans le paragraphe précédent, des fichiers témoins pour réunir des informations vous concernant (cookies). En utilisant les différents formulaires (commentaire, contact, inscription à la newsletter) de https://colpodiscena.fr/ les renseignements suivants peuvent être collectés :"
+        },
+        {
+          "tag": "p",
+          "text": "NomPrénomAdresse électroniqueSite InternetAdresse IP"
+        },
+        {
+          "tag": "p",
+          "text": "orsque vous déposez un commentaire sur un des articles de https://colpodiscena.fr/, ou que utilisez le formulaire de contact du site, les données renseignées dans le formulaire (nom, prénom, email, site internet), mais également votre adresse IP et les informations concernant votre navigateur sont collectées afin de luter contre les commentaires indésirables. Votre adresse email, ainsi que le contenu du message reste strictement confidentiel et n’est pas communiqué à des tiers. Pour cela, https://colpodiscena.fr/ utilise le logiciel de filtrage anti-spam RECAPTCHAT de la société Automattic. Leur politique deprotection des données est consultable ici. Les renseignements sont ainsi collectés pour les finalités suivantes : vous donner des informations sur les articles, les nouvelles et les activités hors ligne concernant les auteurs et le site https://colpodiscena.fr/."
+        },
+        {
+          "tag": "p",
+          "text": "Le site https://colpodiscena.fr/ contient un certain nombre de liens hypertextes vers d’autres sites, mis en place avec l’autorisation des Graines Contemplative. Cependant, les Graines Contemplatives n’ont pas la possibilité de vérifier le contenu des sites ainsi visités, et n’assumera en conséquence aucune responsabilité de ce fait."
+        },
+        {
+          "tag": "p",
+          "text": "Les renseignements personnels collectés sont conservés dans un environnement sécurisé. Les personnes travaillant avec nous sont tenues de respecter la confidentialité de vos informations. Pour plus d’informations, vous pouvez consulter la politique de protection des données de nos partenaires techniques via les liens proposés dans les paragraphe précédents. Toutefois, comme aucun mécanisme n’offre une sécurité maximale, https://colpodiscena.fr/ s’engage à prévenir ses contacts en cas de piratage de ses données, dans les 72h suivant l’attaque."
+        },
+        {
+          "tag": "p",
+          "text": "https://colpodiscena.fr/ est le seul propriétaire des informations recueillies sur ce site."
+        },
+        {
+          "tag": "p",
+          "text": "https://colpodiscena.fr/ ne vends, n’échange et ne transfert aucune information personnelle identifiable à des tiers. Cela ne comprend pas les tierce parties de confiance qui nous aident à exploiter ce site, tant que ces parties conviennent de garder ces informations confidentielles."
+        },
+        {
+          "tag": "p",
+          "text": "Pays Basque, Occitanie et Bordeaux (région bordelaise). À proximité des villes de : Bègles, Bouloc, Bruguières, Cap Breton, Castelnau-d’Estretefonds, Cépet, Fenouillet, Fronton,Gagnac-sur-Garonne, Gratentour, Grenade, Grisolles, Lespinasse, Merville, Montauban, Saint-Alban, Saint-Sauveur, Seilh, Villemur-sur-Tarn."
+        }
+      ],
+      "images": [
+        {
+          "src": "https://www.facebook.com/tr?id=4167015623544076&ev=PageView&noscript=1",
+          "alt": ""
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+          "alt": "Facebook"
+        },
+        {
+          "src": "https://cdn-icons-png.flaticon.com/512/733/733558.png",
+          "alt": "Instagram"
+        }
+      ],
+      "external_links": [
+        "https://datadome.co/fr/learning-center/politique-de-confidentialite-google-recaptcha-les-elements-essentiels-a-inclure/",
+        "https://grainescontemplatives.com/",
+        "https://www.facebook.com/profile.php?id=61565151415742",
+        "https://www.instagram.com/colpo.discena/",
+        "mailto:colpodiscena.pro@gmail.com",
+        "mailto:contact@labaleinebasque.fr"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12245/et-divi-dynamic-tb-21-12245-late.css?ver=1790097744",
+      "local_path": "assets/wp-content/et-cache/12245/et-divi-dynamic-tb-21-12245-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12273/et-divi-dynamic-tb-21-12273-late.css?ver=1790099545",
+      "local_path": "assets/wp-content/et-cache/12273/et-divi-dynamic-tb-21-12273-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12346/et-core-unified-deferred-12346.min.css?ver=1789935645",
+      "local_path": "assets/wp-content/et-cache/12346/et-core-unified-deferred-12346.min.css",
+      "content_type": "text/css",
+      "size": 25983
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12346/et-divi-dynamic-12346-late.css?ver=1789935644",
+      "local_path": "assets/wp-content/et-cache/12346/et-divi-dynamic-12346-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12346/et-divi-dynamic-12346.css?ver=1789935644",
+      "local_path": "assets/wp-content/et-cache/12346/et-divi-dynamic-12346.css",
+      "content_type": "text/css",
+      "size": 2841
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12426/et-core-unified-tb-21-deferred-12426.min.css?ver=1790107359",
+      "local_path": "assets/wp-content/et-cache/12426/et-core-unified-tb-21-deferred-12426.min.css",
+      "content_type": "text/css",
+      "size": 76
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12426/et-divi-dynamic-tb-21-12426-late.css?ver=1790107359",
+      "local_path": "assets/wp-content/et-cache/12426/et-divi-dynamic-tb-21-12426-late.css",
+      "content_type": "text/css",
+      "size": 1082
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12456/et-core-unified-tb-21-deferred-12456.min.css?ver=1789835157",
+      "local_path": "assets/wp-content/et-cache/12456/et-core-unified-tb-21-deferred-12456.min.css",
+      "content_type": "text/css",
+      "size": 142
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12456/et-divi-dynamic-tb-21-12456-late.css?ver=1789835157",
+      "local_path": "assets/wp-content/et-cache/12456/et-divi-dynamic-tb-21-12456-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12456/et-divi-dynamic-tb-21-12456.css?ver=1789835157",
+      "local_path": "assets/wp-content/et-cache/12456/et-divi-dynamic-tb-21-12456.css",
+      "content_type": "text/css",
+      "size": 2787
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12496/et-divi-dynamic-12496-late.css?ver=1790181317",
+      "local_path": "assets/wp-content/et-cache/12496/et-divi-dynamic-12496-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12525/et-core-unified-deferred-12525.min.css?ver=1789896046",
+      "local_path": "assets/wp-content/et-cache/12525/et-core-unified-deferred-12525.min.css",
+      "content_type": "text/css",
+      "size": 3095
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12525/et-divi-dynamic-12525-late.css?ver=1789896046",
+      "local_path": "assets/wp-content/et-cache/12525/et-divi-dynamic-12525-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12525/et-divi-dynamic-12525.css?ver=1789896046",
+      "local_path": "assets/wp-content/et-cache/12525/et-divi-dynamic-12525.css",
+      "content_type": "text/css",
+      "size": 36
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12573/et-divi-dynamic-12573-late.css?ver=1789921247",
+      "local_path": "assets/wp-content/et-cache/12573/et-divi-dynamic-12573-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12582/et-core-unified-deferred-12582.min.css?ver=1789924713",
+      "local_path": "assets/wp-content/et-cache/12582/et-core-unified-deferred-12582.min.css",
+      "content_type": "text/css",
+      "size": 3095
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12582/et-divi-dynamic-12582-late.css?ver=1789924712",
+      "local_path": "assets/wp-content/et-cache/12582/et-divi-dynamic-12582-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12582/et-divi-dynamic-12582.css?ver=1789924712",
+      "local_path": "assets/wp-content/et-cache/12582/et-divi-dynamic-12582.css",
+      "content_type": "text/css",
+      "size": 36
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12593/et-core-unified-deferred-12593.min.css?ver=1790181105",
+      "local_path": "assets/wp-content/et-cache/12593/et-core-unified-deferred-12593.min.css",
+      "content_type": "text/css",
+      "size": 3095
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12593/et-divi-dynamic-12593-late.css?ver=1790181105",
+      "local_path": "assets/wp-content/et-cache/12593/et-divi-dynamic-12593-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/12593/et-divi-dynamic-12593.css?ver=1790181105",
+      "local_path": "assets/wp-content/et-cache/12593/et-divi-dynamic-12593.css",
+      "content_type": "text/css",
+      "size": 36
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17082/et-core-unified-deferred-17082.min.css?ver=1789935643",
+      "local_path": "assets/wp-content/et-cache/17082/et-core-unified-deferred-17082.min.css",
+      "content_type": "text/css",
+      "size": 20759
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17082/et-divi-dynamic-17082-late.css?ver=1789935643",
+      "local_path": "assets/wp-content/et-cache/17082/et-divi-dynamic-17082-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17082/et-divi-dynamic-17082.css?ver=1789935643",
+      "local_path": "assets/wp-content/et-cache/17082/et-divi-dynamic-17082.css",
+      "content_type": "text/css",
+      "size": 57223
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17090/et-core-unified-deferred-17090.min.css?ver=1789779748",
+      "local_path": "assets/wp-content/et-cache/17090/et-core-unified-deferred-17090.min.css",
+      "content_type": "text/css",
+      "size": 11390
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17090/et-divi-dynamic-17090-late.css?ver=1789779748",
+      "local_path": "assets/wp-content/et-cache/17090/et-divi-dynamic-17090-late.css",
+      "content_type": "text/css",
+      "size": 1082
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17090/et-divi-dynamic-17090.css?ver=1789779748",
+      "local_path": "assets/wp-content/et-cache/17090/et-divi-dynamic-17090.css",
+      "content_type": "text/css",
+      "size": 55119
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17189/et-divi-dynamic-17189-late.css?ver=1790103146",
+      "local_path": "assets/wp-content/et-cache/17189/et-divi-dynamic-17189-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17226/et-core-unified-deferred-17226.min.css?ver=1789907928",
+      "local_path": "assets/wp-content/et-cache/17226/et-core-unified-deferred-17226.min.css",
+      "content_type": "text/css",
+      "size": 3095
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17226/et-divi-dynamic-17226-late.css?ver=1789907928",
+      "local_path": "assets/wp-content/et-cache/17226/et-divi-dynamic-17226-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17226/et-divi-dynamic-17226.css?ver=1789907928",
+      "local_path": "assets/wp-content/et-cache/17226/et-divi-dynamic-17226.css",
+      "content_type": "text/css",
+      "size": 36
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17299/et-core-unified-tb-21-deferred-17299.min.css?ver=1789908094",
+      "local_path": "assets/wp-content/et-cache/17299/et-core-unified-tb-21-deferred-17299.min.css",
+      "content_type": "text/css",
+      "size": 76
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17299/et-divi-dynamic-tb-21-17299-late.css?ver=1789908094",
+      "local_path": "assets/wp-content/et-cache/17299/et-divi-dynamic-tb-21-17299-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/17411/et-divi-dynamic-17411-late.css?ver=1790034326",
+      "local_path": "assets/wp-content/et-cache/17411/et-divi-dynamic-17411-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/2/et-core-unified-deferred-2.min.css?ver=1790101346",
+      "local_path": "assets/wp-content/et-cache/2/et-core-unified-deferred-2.min.css",
+      "content_type": "text/css",
+      "size": 5120
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/2/et-divi-dynamic-2-late.css?ver=1790101345",
+      "local_path": "assets/wp-content/et-cache/2/et-divi-dynamic-2-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/2/et-divi-dynamic-2.css?ver=1790101345",
+      "local_path": "assets/wp-content/et-cache/2/et-divi-dynamic-2.css",
+      "content_type": "text/css",
+      "size": 36
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/24/et-core-unified-cpt-deferred-24.min.css?ver=1789951496",
+      "local_path": "assets/wp-content/et-cache/24/et-core-unified-cpt-deferred-24.min.css",
+      "content_type": "text/css",
+      "size": 9548
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/25/et-core-unified-cpt-25.min.css?ver=1791980531",
+      "local_path": "assets/wp-content/et-cache/25/et-core-unified-cpt-25.min.css",
+      "content_type": "text/css",
+      "size": 5789
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/25/et-core-unified-cpt-deferred-25.min.css?ver=1790107343",
+      "local_path": "assets/wp-content/et-cache/25/et-core-unified-cpt-deferred-25.min.css",
+      "content_type": "text/css",
+      "size": 5789
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/3/et-divi-dynamic-3-late.css?ver=1790029955",
+      "local_path": "assets/wp-content/et-cache/3/et-divi-dynamic-3-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/9/et-core-unified-deferred-9.min.css?ver=1789792949",
+      "local_path": "assets/wp-content/et-cache/9/et-core-unified-deferred-9.min.css",
+      "content_type": "text/css",
+      "size": 8580
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/9/et-divi-dynamic-9-late.css?ver=1789792947",
+      "local_path": "assets/wp-content/et-cache/9/et-divi-dynamic-9-late.css",
+      "content_type": "text/css",
+      "size": 1082
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/9/et-divi-dynamic-9.css?ver=1789792947",
+      "local_path": "assets/wp-content/et-cache/9/et-divi-dynamic-9.css",
+      "content_type": "text/css",
+      "size": 64684
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/author/1/et-divi-dynamic-tb-25-tb-21-late.css?ver=1790384145",
+      "local_path": "assets/wp-content/et-cache/author/1/et-divi-dynamic-tb-25-tb-21-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/author/1/et-divi-dynamic-tb-25-tb-21.css?ver=1790384145",
+      "local_path": "assets/wp-content/et-cache/author/1/et-divi-dynamic-tb-25-tb-21.css",
+      "content_type": "text/css",
+      "size": 52881
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/global/et-divi-customizer-global.min.css?ver=1789792948",
+      "local_path": "assets/wp-content/et-cache/global/et-divi-customizer-global.min.css",
+      "content_type": "text/css",
+      "size": 8492
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/taxonomy/category/9/et-divi-dynamic-tb-24-tb-21-late.css?ver=1790760975",
+      "local_path": "assets/wp-content/et-cache/taxonomy/category/9/et-divi-dynamic-tb-24-tb-21-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/taxonomy/category/9/et-divi-dynamic-tb-24-tb-21.css?ver=1790760975",
+      "local_path": "assets/wp-content/et-cache/taxonomy/category/9/et-divi-dynamic-tb-24-tb-21.css",
+      "content_type": "text/css",
+      "size": 100688
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/taxonomy/post_tag/11/et-divi-dynamic-tb-21-late.css?ver=1790681772",
+      "local_path": "assets/wp-content/et-cache/taxonomy/post_tag/11/et-divi-dynamic-tb-21-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/et-cache/taxonomy/post_tag/12/et-divi-dynamic-tb-21-late.css?ver=1790253761",
+      "local_path": "assets/wp-content/et-cache/taxonomy/post_tag/12/et-divi-dynamic-tb-21-late.css",
+      "content_type": "text/css",
+      "size": 17855
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.eot",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.eot",
+      "content_type": "application/vnd.ms-fontobject",
+      "size": 136822
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.svg",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.svg",
+      "content_type": "image/svg+xml",
+      "size": 747545
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.ttf",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.ttf",
+      "content_type": "font/ttf",
+      "size": 136516
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.woff",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.woff",
+      "content_type": "font/woff",
+      "size": 92136
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.woff2",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-brands-400.woff2",
+      "content_type": "font/woff2",
+      "size": 78460
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.eot",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.eot",
+      "content_type": "application/vnd.ms-fontobject",
+      "size": 34350
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.svg",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.svg",
+      "content_type": "image/svg+xml",
+      "size": 144714
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.ttf",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.ttf",
+      "content_type": "font/ttf",
+      "size": 34052
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.woff",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.woff",
+      "content_type": "font/woff",
+      "size": 16772
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.woff2",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-regular-400.woff2",
+      "content_type": "font/woff2",
+      "size": 13548
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.eot",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.eot",
+      "content_type": "application/vnd.ms-fontobject",
+      "size": 204814
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.svg",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.svg",
+      "content_type": "image/svg+xml",
+      "size": 917575
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.ttf",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.ttf",
+      "content_type": "font/ttf",
+      "size": 204528
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.woff",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.woff",
+      "content_type": "font/woff",
+      "size": 104280
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.woff2",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/fontawesome/fa-solid-900.woff2",
+      "content_type": "font/woff2",
+      "size": 80300
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.eot",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.eot",
+      "content_type": "application/vnd.ms-fontobject",
+      "size": 92172
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.svg",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.svg",
+      "content_type": "image/svg+xml",
+      "size": 299189
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.ttf",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.ttf",
+      "content_type": "font/ttf",
+      "size": 92008
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.woff",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.woff",
+      "content_type": "font/woff",
+      "size": 92084
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.eot",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.eot",
+      "content_type": "application/vnd.ms-fontobject",
+      "size": 6248
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.svg",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.svg",
+      "content_type": "image/svg+xml",
+      "size": 16842
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.ttf",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.ttf",
+      "content_type": "font/ttf",
+      "size": 6076
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.woff",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/fonts/modules/base/modules.woff",
+      "content_type": "font/woff",
+      "size": 6152
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/core/admin/js/common.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/core/admin/js/common.js",
+      "content_type": "application/javascript",
+      "size": 1343
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/images/logo.png",
+      "local_path": "assets/wp-content/themes/Divi/images/logo.png",
+      "content_type": "image/png",
+      "size": 1740
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/easypiechart.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/easypiechart.js",
+      "content_type": "application/javascript",
+      "size": 9318
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.fitvids.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.fitvids.js",
+      "content_type": "application/javascript",
+      "size": 3349
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.mobile.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.mobile.js",
+      "content_type": "application/javascript",
+      "size": 10776
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/magnific-popup.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/magnific-popup.js",
+      "content_type": "application/javascript",
+      "size": 22272
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/salvattore.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/salvattore.js",
+      "content_type": "application/javascript",
+      "size": 8574
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/sticky-elements.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/sticky-elements.js",
+      "content_type": "application/javascript",
+      "size": 210199
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/scripts/ext/jquery.visible.min.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/scripts/ext/jquery.visible.min.js",
+      "content_type": "application/javascript",
+      "size": 1887
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/styles/images/preloader.gif",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/styles/images/preloader.gif",
+      "content_type": "image/gif",
+      "size": 9427
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/js/scripts.min.js?ver=4.27.9",
+      "local_path": "assets/wp-content/themes/Divi/js/scripts.min.js",
+      "content_type": "application/javascript",
+      "size": 369288
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Bandeau-.png",
+      "local_path": "assets/wp-content/uploads/2025/03/Bandeau-.png",
+      "content_type": "image/png",
+      "size": 320731
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Clown-farceur.png",
+      "local_path": "assets/wp-content/uploads/2025/03/Clown-farceur.png",
+      "content_type": "image/png",
+      "size": 382532
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Clown-surpris-1.png",
+      "local_path": "assets/wp-content/uploads/2025/03/Clown-surpris-1.png",
+      "content_type": "image/png",
+      "size": 179240
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Clown-surpris.png",
+      "local_path": "assets/wp-content/uploads/2025/03/Clown-surpris.png",
+      "content_type": "image/png",
+      "size": 179240
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Formation1.jpg.avif",
+      "local_path": "assets/wp-content/uploads/2025/03/Formation1.jpg.avif",
+      "content_type": "image/jpeg",
+      "size": 138470
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/IMG_5567-scaled-1.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/IMG_5567-scaled-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 425950
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1-1-400x284.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1-1-400x284.jpg",
+      "content_type": "image/jpeg",
+      "size": 15061
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1-1.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 48029
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Macbeth-2-1-980x653-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 48029
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/PHOTO-2025-03-07-15-35-33-1-e1742317968743.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/PHOTO-2025-03-07-15-35-33-1-e1742317968743.jpg",
+      "content_type": "image/jpeg",
+      "size": 284109
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-1000x675.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Quoi--e1742308290387-1000x675.jpg",
+      "content_type": "image/jpeg",
+      "size": 127130
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-1000x720.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Quoi--e1742308290387-1000x720.jpg",
+      "content_type": "image/jpeg",
+      "size": 134386
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-400x250.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Quoi--e1742308290387-400x250.jpg",
+      "content_type": "image/jpeg",
+      "size": 26168
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-480x270.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Quoi--e1742308290387-480x270.jpg",
+      "content_type": "image/jpeg",
+      "size": 31531
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387-980x551.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Quoi--e1742308290387-980x551.jpg",
+      "content_type": "image/jpeg",
+      "size": 96598
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/Quoi--e1742308290387.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/Quoi--e1742308290387.jpg",
+      "content_type": "image/jpeg",
+      "size": 165946
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-1080x675.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-1080x675.jpg",
+      "content_type": "image/jpeg",
+      "size": 121326
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-400x250.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-400x250.jpg",
+      "content_type": "image/jpeg",
+      "size": 23451
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-480x480.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-480x480.jpg",
+      "content_type": "image/jpeg",
+      "size": 51367
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-980x980.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/stage-clownAVRIL20251-1-980x980.jpg",
+      "content_type": "image/jpeg",
+      "size": 165657
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251-1.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/stage-clownAVRIL20251-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 1078852
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/stage-clownAVRIL20251.jpg",
+      "local_path": "assets/wp-content/uploads/2025/03/stage-clownAVRIL20251.jpg",
+      "content_type": "image/jpeg",
+      "size": 1078852
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/04/Dossier-de-presse-sylvain-reduit.pdf",
+      "local_path": "assets/wp-content/uploads/2025/04/Dossier-de-presse-sylvain-reduit.pdf",
+      "content_type": "application/pdf",
+      "size": 3622574
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/10-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/10-scaled.webp",
+      "content_type": "image/webp",
+      "size": 267992
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/6-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/6-scaled.webp",
+      "content_type": "image/webp",
+      "size": 176934
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/7-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/7-scaled.webp",
+      "content_type": "image/webp",
+      "size": 132092
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/8-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/8-scaled.webp",
+      "content_type": "image/webp",
+      "size": 225672
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/Capbreton.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/Capbreton.webp",
+      "content_type": "image/webp",
+      "size": 191808
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/Castelginet.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/Castelginet.webp",
+      "content_type": "image/webp",
+      "size": 161942
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/En-entreprise.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/En-entreprise.webp",
+      "content_type": "image/webp",
+      "size": 114304
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/Intervention-milieu-de-soin.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/Intervention-milieu-de-soin.webp",
+      "content_type": "image/webp",
+      "size": 223030
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/Intervention.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/Intervention.webp",
+      "content_type": "image/webp",
+      "size": 253544
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/07/Spectacle.webp",
+      "local_path": "assets/wp-content/uploads/2025/07/Spectacle.webp",
+      "content_type": "image/webp",
+      "size": 126590
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/08/Formation.jpg.avif",
+      "local_path": "assets/wp-content/uploads/2025/08/Formation.jpg.avif",
+      "content_type": "image/jpeg",
+      "size": 114807
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/08/IMG-20250130-WA0001-480x640.jpg",
+      "local_path": "assets/wp-content/uploads/2025/08/IMG-20250130-WA0001-480x640.jpg",
+      "content_type": "image/jpeg",
+      "size": 68835
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/08/IMG-20250130-WA0001-980x1307.jpg",
+      "local_path": "assets/wp-content/uploads/2025/08/IMG-20250130-WA0001-980x1307.jpg",
+      "content_type": "image/jpeg",
+      "size": 220778
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/08/IMG-20250130-WA0001.jpg",
+      "local_path": "assets/wp-content/uploads/2025/08/IMG-20250130-WA0001.jpg",
+      "content_type": "image/jpeg",
+      "size": 257037
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/08/Romain-photo-480x656.jpg",
+      "local_path": "assets/wp-content/uploads/2025/08/Romain-photo-480x656.jpg",
+      "content_type": "image/jpeg",
+      "size": 38378
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/08/Romain-photo.jpg",
+      "local_path": "assets/wp-content/uploads/2025/08/Romain-photo.jpg",
+      "content_type": "image/jpeg",
+      "size": 155215
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-3-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-3-400x284.webp",
+      "content_type": "image/webp",
+      "size": 16664
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-3-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-3-scaled.webp",
+      "content_type": "image/webp",
+      "size": 251572
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-1280x854.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-1280x854.webp",
+      "content_type": "image/webp",
+      "size": 75554
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-400x284.webp",
+      "content_type": "image/webp",
+      "size": 16472
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-480x320.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-480x320.webp",
+      "content_type": "image/webp",
+      "size": 19642
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-980x653.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-980x653.webp",
+      "content_type": "image/webp",
+      "size": 54498
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-4-scaled.webp",
+      "content_type": "image/webp",
+      "size": 190058
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-400x284.webp",
+      "content_type": "image/webp",
+      "size": 17332
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-5-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-5-400x284.webp",
+      "content_type": "image/webp",
+      "size": 13534
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-5-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-5-scaled.webp",
+      "content_type": "image/webp",
+      "size": 183036
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-6-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-6-400x284.webp",
+      "content_type": "image/webp",
+      "size": 12558
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-6-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-6-scaled.webp",
+      "content_type": "image/webp",
+      "size": 163434
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-7-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-7-400x284.webp",
+      "content_type": "image/webp",
+      "size": 13906
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-7-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-7-scaled.webp",
+      "content_type": "image/webp",
+      "size": 230826
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown-scaled.webp",
+      "content_type": "image/webp",
+      "size": 338836
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown2-400x284.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown2-400x284.webp",
+      "content_type": "image/webp",
+      "size": 20602
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown2-scaled.webp",
+      "local_path": "assets/wp-content/uploads/2025/09/Une-Ombre-Qui-Marche-Theatre-Clown2-scaled.webp",
+      "content_type": "image/webp",
+      "size": 290132
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/01/Dossier-de-presse-Une-Ombre-Qui-Marche.pdf",
+      "local_path": "assets/wp-content/uploads/2026/01/Dossier-de-presse-Une-Ombre-Qui-Marche.pdf",
+      "content_type": "application/pdf",
+      "size": 3662635
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/40-DSC_7792@0.5x-scaled.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/40-DSC_7792@0.5x-scaled.jpg",
+      "content_type": "image/jpeg",
+      "size": 337008
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Amoureux-qui-sautent-scaled-1.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Amoureux-qui-sautent-scaled-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 799529
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Dossier-Artistique-Richard-III.pdf",
+      "local_path": "assets/wp-content/uploads/2026/03/Dossier-Artistique-Richard-III.pdf",
+      "content_type": "application/pdf",
+      "size": 1482042
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Face-scaled-1.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Face-scaled-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 207963
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Fight-2-400x284.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Fight-2-400x284.jpg",
+      "content_type": "image/jpeg",
+      "size": 27725
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Fight-2.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Fight-2.jpg",
+      "content_type": "image/jpeg",
+      "size": 286069
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Fight-400x284.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Fight-400x284.jpg",
+      "content_type": "image/jpeg",
+      "size": 34762
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Fight-scaled.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Fight-scaled.jpg",
+      "content_type": "image/jpeg",
+      "size": 916896
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143-1280x720.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143-1280x720.jpg",
+      "content_type": "image/jpeg",
+      "size": 122086
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143-480x270.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143-480x270.jpg",
+      "content_type": "image/jpeg",
+      "size": 25085
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143-980x551.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143-980x551.jpg",
+      "content_type": "image/jpeg",
+      "size": 79101
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Flac-assis-scaled-e1773069065143.jpg",
+      "content_type": "image/jpeg",
+      "size": 346325
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Image-CC-scaled-1.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Image-CC-scaled-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 241246
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Jimmy-2-400x284.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Jimmy-2-400x284.jpg",
+      "content_type": "image/jpeg",
+      "size": 20874
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Jimmy-2-scaled.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Jimmy-2-scaled.jpg",
+      "content_type": "image/jpeg",
+      "size": 506178
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Jimmy-400x284.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Jimmy-400x284.jpg",
+      "content_type": "image/jpeg",
+      "size": 17369
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Jimmy-scaled.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Jimmy-scaled.jpg",
+      "content_type": "image/jpeg",
+      "size": 347670
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Richard--scaled.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Richard--scaled.jpg",
+      "content_type": "image/jpeg",
+      "size": 405492
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Richard-III.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Richard-III.jpg",
+      "content_type": "image/jpeg",
+      "size": 426444
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Sans-titre-4@0.5x-scaled-1.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Sans-titre-4@0.5x-scaled-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 1504930
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Silences-_credit-photo-Romain-Faccini_@0.5x.png",
+      "local_path": "assets/wp-content/uploads/2026/03/Silences-_credit-photo-Romain-Faccini_@0.5x.png",
+      "content_type": "image/png",
+      "size": 1121024
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Silencesnb.png",
+      "local_path": "assets/wp-content/uploads/2026/03/Silencesnb.png",
+      "content_type": "image/png",
+      "size": 799452
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Stella-et.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Stella-et.jpg",
+      "content_type": "image/jpeg",
+      "size": 85733
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Test-scaled.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Test-scaled.jpg",
+      "content_type": "image/jpeg",
+      "size": 348360
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Titre-centre-scaled.png",
+      "local_path": "assets/wp-content/uploads/2026/03/Titre-centre-scaled.png",
+      "content_type": "image/png",
+      "size": 88593
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Une-Ombre-Qui-Marche-1.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Une-Ombre-Qui-Marche-1.jpg",
+      "content_type": "image/jpeg",
+      "size": 171325
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/Une-Ombre-Qui-Marche.jpg",
+      "local_path": "assets/wp-content/uploads/2026/03/Une-Ombre-Qui-Marche.jpg",
+      "content_type": "image/jpeg",
+      "size": 255188
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43-480x621.jpeg",
+      "local_path": "assets/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43-480x621.jpeg",
+      "content_type": "image/jpeg",
+      "size": 63699
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43-980x1269.jpeg",
+      "local_path": "assets/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43-980x1269.jpeg",
+      "content_type": "image/jpeg",
+      "size": 180520
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43.jpeg",
+      "local_path": "assets/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-17-at-10.37.43.jpeg",
+      "content_type": "image/jpeg",
+      "size": 238706
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/comment-reply.min.js?ver=7.1.5",
+      "local_path": "assets/wp-includes/js/comment-reply.min.js",
+      "content_type": "application/javascript",
+      "size": 2950
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+      "local_path": "assets/wp-includes/js/jquery/jquery-migrate.min.js",
+      "content_type": "application/javascript",
+      "size": 13577
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+      "local_path": "assets/wp-includes/js/jquery/jquery.min.js",
+      "content_type": "application/javascript",
+      "size": 87553
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.17",
+      "local_path": "assets/wp-includes/js/mediaelement/mediaelement-and-player.min.js",
+      "content_type": "application/javascript",
+      "size": 158005
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/mediaelement/mediaelement-migrate.min.js?ver=7.1.5",
+      "local_path": "assets/wp-includes/js/mediaelement/mediaelement-migrate.min.js",
+      "content_type": "application/javascript",
+      "size": 1191
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17",
+      "local_path": "assets/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css",
+      "content_type": "text/css",
+      "size": 11256
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.1.5",
+      "local_path": "assets/wp-includes/js/mediaelement/wp-mediaelement.min.css",
+      "content_type": "text/css",
+      "size": 4186
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/mediaelement/wp-mediaelement.min.js?ver=7.1.5",
+      "local_path": "assets/wp-includes/js/mediaelement/wp-mediaelement.min.js",
+      "content_type": "application/javascript",
+      "size": 1107
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-content/themes/Divi/includes/builder/styles/images/subscribe-loader.gif",
+      "local_path": "assets/wp-content/themes/Divi/includes/builder/styles/images/subscribe-loader.gif",
+      "content_type": "image/gif",
+      "size": 1422
+    },
+    {
+      "url": "https://colpodiscena.fr/wp-includes/js/mediaelement/mejs-controls.svg",
+      "local_path": "assets/wp-includes/js/mediaelement/mejs-controls.svg",
+      "content_type": "image/svg+xml",
+      "size": 4598
+    }
+  ],
+  "failed_assets": [
+    {
+      "url": "https://colpodiscena.fr/wp-content/uploads/2025/03/home-goods-15b-1.jpg",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+[
+  {
+    "id": 12273,
+    "date": "2025-03-18T17:19:51",
+    "date_gmt": "2025-03-18T16:19:51",
+    "guid": {
+      "rendered": "https://colpodiscena.fr/?p=12273"
+    },
+    "modified": "2025-04-01T16:15:49",
+    "modified_gmt": "2025-04-01T14:15:49",
+    "slug": "les-fondamentaux-du-clown",
+    "status": "publish",
+    "type": "post",
+    "link": "https://colpodiscena.fr/les-fondamentaux-du-clown/",
+    "title": {
+      "rendered": "Les Fondamentaux du Clown"
+    },
+    "content": {
+      "rendered": "<p>[et_pb_section fb_built= »1&Prime; theme_builder_area= »post_content » _builder_version= »4.27.4&Prime; _module_preset= »default »][/et_pb_section]</p>\n",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "<p>Les 20 et 21 Mai à Bordeaux (33)</p>\n",
+      "protected": false
+    },
+    "author": 1,
+    "featured_media": 12219,
+    "comment_status": "closed",
+    "ping_status": "open",
+    "sticky": false,
+    "template": "",
+    "format": "standard",
+    "meta": {
+      "_et_pb_use_builder": "on",
+      "_et_pb_old_content": "",
+      "_et_gb_content_width": "",
+      "footnotes": ""
+    },
+    "categories": [
+      9
+    ],
+    "tags": [
+      12
+    ],
+    "class_list": [
+      "post-12273",
+      "post",
+      "type-post",
+      "status-publish",
+      "format-standard",
+      "has-post-thumbnail",
+      "hentry",
+      "category-stage",
+      "tag-stage-a-begles"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts/12273",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/types/post"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/users/1"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/comments?post=12273"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 9,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts/12273/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 12418,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts/12273/revisions/12418"
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/media/12219"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/media?parent=12273"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "category",
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/categories?post=12273"
+        },
+        {
+          "taxonomy": "post_tag",
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/tags?post=12273"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 12245,
+    "date": "2025-03-18T16:56:50",
+    "date_gmt": "2025-03-18T15:56:50",
+    "guid": {
+      "rendered": "https://colpodiscena.fr/?p=12245"
+    },
+    "modified": "2025-03-18T18:06:32",
+    "modified_gmt": "2025-03-18T17:06:32",
+    "slug": "clown-voix",
+    "status": "publish",
+    "type": "post",
+    "link": "https://colpodiscena.fr/clown-voix/",
+    "title": {
+      "rendered": "Clown et Voix"
+    },
+    "content": {
+      "rendered": "<p>[et_pb_section fb_built= »1&Prime; theme_builder_area= »post_content » _builder_version= »4.27.4&Prime; _module_preset= »default »][/et_pb_section]</p>\n",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "",
+      "protected": false
+    },
+    "author": 1,
+    "featured_media": 12212,
+    "comment_status": "closed",
+    "ping_status": "open",
+    "sticky": false,
+    "template": "",
+    "format": "standard",
+    "meta": {
+      "_et_pb_use_builder": "on",
+      "_et_pb_old_content": "",
+      "_et_gb_content_width": "",
+      "footnotes": ""
+    },
+    "categories": [
+      9
+    ],
+    "tags": [
+      11
+    ],
+    "class_list": [
+      "post-12245",
+      "post",
+      "type-post",
+      "status-publish",
+      "format-standard",
+      "has-post-thumbnail",
+      "hentry",
+      "category-stage",
+      "tag-stage-a-saint-jean-de-luz"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts/12245",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/types/post"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/users/1"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/comments?post=12245"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 14,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts/12245/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 12342,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/posts/12245/revisions/12342"
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/media/12212"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/media?parent=12245"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "category",
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/categories?post=12245"
+        },
+        {
+          "taxonomy": "post_tag",
+          "embeddable": true,
+          "href": "https://colpodiscena.fr/wp-json/wp/v2/tags?post=12245"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]
