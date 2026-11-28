@@ -26,6 +26,7 @@ async function loadSiteData(): Promise<{
       workshopList: INITIAL_WORKSHOPS.map((w, i) => ({
         id: i + 1,
         ...w,
+        registrationLinks: w.registrationLinks ?? [],
         registeredCount: 0,
       })),
     };
@@ -94,6 +95,7 @@ async function loadSiteData(): Promise<{
               schedule: w.schedule,
               price: w.price,
               dates: w.dates,
+              registrationLinks: w.registrationLinks ?? [],
               summary: w.summary,
               status: w.status,
               maxSpots: w.maxSpots,
@@ -113,6 +115,7 @@ async function loadSiteData(): Promise<{
       workshopList: INITIAL_WORKSHOPS.map((w, i) => ({
         id: i + 1,
         ...w,
+        registrationLinks: w.registrationLinks ?? [],
         registeredCount: 0,
       })),
     };

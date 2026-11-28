@@ -34,6 +34,10 @@ export const workshops = pgTable('workshops', {
   schedule: text('schedule').notNull(),
   price: text('price').notNull(),
   dates: jsonb('dates').$type<string[]>().notNull(),
+  registrationLinks: jsonb('registration_links')
+    .$type<{ label: string; url: string }[]>()
+    .notNull()
+    .default([]),
   summary: text('summary').notNull(),
   status: text('status').notNull().default('Ouvert 2026–2027'),
   maxSpots: integer('max_spots').notNull().default(12),

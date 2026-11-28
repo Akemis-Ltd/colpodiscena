@@ -226,7 +226,17 @@ export const INITIAL_WORKSHOPS = [
     venue: 'Salle Convivencia, Saint-Jory (31)',
     schedule: 'Lundi soir 19h30–22h30 ou formule 8 week-ends',
     price: 'Via le Théâtre du Fard',
-    dates: ['Saison 2026–2027 — Inscriptions auprès du Théâtre du Fard'],
+    dates: ['Lundi soir 19h30–22h30 (Hebdomadaire)', '8 Week-ends sur la saison 2026–2027'],
+    registrationLinks: [
+      {
+        label: 'Inscription Hebdomadaire ↗',
+        url: 'https://theatredufard.fr/evenement/atelier-clown-adultes',
+      },
+      {
+        label: 'Inscription Week-ends ↗',
+        url: 'https://theatredufard.fr/evenement/week-end-clown',
+      },
+    ],
     summary:
       'Pratique régulière du clown de théâtre pour construire un répertoire de jeu, affiner l’écoute collective et préparer des sorties de scène.',
     status: 'Partenaire',

@@ -35,6 +35,7 @@ export interface PublicWorkshop {
   schedule: string;
   price: string;
   dates: string[];
+  registrationLinks?: { label: string; url: string }[];
   summary: string;
   status: string;
   maxSpots: number;
@@ -518,15 +519,31 @@ export default function HomeClient({
                       ))}
                     </ul>
                   </div>
-                  <div className="workshop-footer">
+                  <div className="workshop-footer" style={{ flexWrap: 'wrap', gap: '0.6rem' }}>
                     <span className="price-tag">{w.price}</span>
-                    <button
-                      type="button"
-                      className="btn btn-gold btn-sm"
-                      onClick={() => openRegistrationModal(w)}
-                    >
-                      S’inscrire
-                    </button>
+                    {w.registrationLinks && w.registrationLinks.length > 0 ? (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                        {w.registrationLinks.map((lnk) => (
+                          <a
+                            key={lnk.url}
+                            href={lnk.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-gold btn-sm"
+                          >
+                            {lnk.label}
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn btn-gold btn-sm"
+                        onClick={() => openRegistrationModal(w)}
+                      >
+                        S’inscrire
+                      </button>
+                    )}
                   </div>
                 </article>
               ))}
