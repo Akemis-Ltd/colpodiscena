@@ -1,0 +1,47 @@
+name: CI & Quality Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Next.js checks when package.json is present
+        run: |
+          if [ -f package.json ]; then
+            npm ci
+            npm run lint --if-present
+            npm run typecheck --if-present
+            npm run build --if-present
+          else
+            echo "Static site phase — verifying HTML & asset references"
+            python3 -c '
+          import re
+          from pathlib import Path
+          root = Path(".")
+          missing = []
+          for html_file in [root/"index.html", root/"v1/index.html", root/"v2/index.html", root/"v3/index.html", root/"assets/js/site-data.js"]:
+              if not html_file.exists(): continue
+              txt = html_file.read_text(encoding="utf-8")
+              for m in re.findall(r"(?:\.\./|\./)assets/[^\x27\"\s<>]+", txt):
+                  base = root / "v1" if html_file.name == "site-data.js" else html_file.parent
+                  target = (base / m).resolve()
+                  if not target.exists():
+                      missing.append((str(html_file), m))
+          assert not missing, f"Missing assets: {missing}"
+          print("All local assets verified OK.")
+          '
+          fi
