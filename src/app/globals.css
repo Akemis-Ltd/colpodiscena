@@ -14,6 +14,8 @@
   --border-gold: rgba(229, 181, 103, 0.32);
   --radius: 16px;
   --radius-sm: 10px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 

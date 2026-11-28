@@ -1,24 +1,9 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['500', '700', '800'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL('https://colpodiscena.vercel.app'),
   title: 'Compagnie Colpo Di Scena — Coup de Théâtre · Clown, Spectacles & Formations',
   description:
     'Compagnie Colpo Di Scena : spectacles de clown de théâtre d’après Shakespeare (Une Ombre Qui Marche, Richard 3), ateliers clown (Bègles, Capbreton, Castelginest, Saint-Jory), interventions en entreprise et en milieu de soins.',
@@ -44,7 +29,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${playfair.variable} ${jakarta.variable}`}>
+    <html lang="fr">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         {children}
         {GA_ID ? (
