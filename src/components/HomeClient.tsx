@@ -490,11 +490,16 @@ export default function HomeClient({
               ))}
             </div>
             <div className="workshops-grid">
-              {filteredWorkshops.map((w) => (
-                <article key={w.id} className="workshop-card reveal">
+              {filteredWorkshops.map((w) => {
+                const isStage =
+                  w.title.toLowerCase().startsWith('stage') ||
+                  w.status.toLowerCase().startsWith('stage');
+                return (
+                <article key={w.id} className={`workshop-card reveal${isStage ? ' is-stage' : ''}`}>
                   {w.image && (
                     <div
                       style={{
+                        position: 'relative',
                         margin: '-1.65rem -1.65rem 0.5rem',
                         aspectRatio: '16 / 9',
                         overflow: 'hidden',
@@ -511,6 +516,21 @@ export default function HomeClient({
                         height={450}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
+                      <span className={`kind-pill ${isStage ? 'stage' : 'atelier'}`}>
+                        {isStage ? (
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+                          </svg>
+                        ) : (
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="3" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                          </svg>
+                        )}
+                        {isStage ? 'Stage' : 'Atelier'}
+                      </span>
                     </div>
                   )}
                   <div className="workshop-top">
@@ -568,7 +588,8 @@ export default function HomeClient({
                     )}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
