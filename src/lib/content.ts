@@ -185,6 +185,7 @@ export const INITIAL_WORKSHOPS = [
     ],
     summary:
       'Affiner la construction de votre personnage clownesque, expérimenter le solo et explorer les dynamiques de duo : autorité, pouvoir, écoute et rupture.',
+    image: '/assets/img/atelier-begles-spotlight.jpg',
     status: 'Ouvert 2026–2027',
     maxSpots: 12,
     sortOrder: 1,
@@ -205,6 +206,7 @@ export const INITIAL_WORKSHOPS = [
     ],
     summary:
       'Un voyage ludique, sincère et profond au cœur du jeu clownesque : le nez rouge comme masque qui révèle, l’art du flop, le corps et l’improvisation.',
+    image: '/assets/img/atelier-capbreton-spotlight.jpg',
     status: 'Ouvert 2026–2027',
     maxSpots: 12,
     sortOrder: 2,
@@ -231,6 +233,7 @@ export const INITIAL_WORKSHOPS = [
     ],
     summary:
       'À la croisée du jeu scénique et de l’exploration de soi : spontanéité, accueil des émotions, lâcher-prise et présence dans un cadre bienveillant.',
+    image: '/assets/img/atelier-castelginest-spotlight.jpg',
     status: 'Ouvert 2026–2027',
     maxSpots: 10,
     sortOrder: 3,
@@ -258,6 +261,7 @@ export const INITIAL_WORKSHOPS = [
     ],
     summary:
       'Pratique régulière du clown de théâtre pour construire un répertoire de jeu, affiner l’écoute collective et préparer des sorties de scène.',
+    image: '/assets/img/atelier-saint-jory-spotlight.jpg',
     status: 'Partenaire',
     maxSpots: 12,
     sortOrder: 4,
@@ -275,6 +279,7 @@ export const INITIAL_WORKSHOPS = [
     dates: ['Pas de cours réguliers en 2026–2027'],
     summary:
       'Les vendredis soir à la Maison du Sequé font une pause pour la saison 2026–2027. Contactez-nous pour être informé de la reprise ou des stages ponctuels au Pays Basque.',
+    image: '/assets/img/atelier-bayonne-spotlight.jpg',
     status: 'En pause 2026–2027',
     maxSpots: 10,
     sortOrder: 5,
