@@ -36,6 +36,7 @@ export interface PublicWorkshop {
   price: string;
   dates: string[];
   registrationLinks?: { label: string; url: string }[];
+  image?: string;
   summary: string;
   status: string;
   maxSpots: number;
@@ -491,6 +492,27 @@ export default function HomeClient({
             <div className="workshops-grid">
               {filteredWorkshops.map((w) => (
                 <article key={w.id} className="workshop-card reveal">
+                  {w.image && (
+                    <div
+                      style={{
+                        margin: '-1.65rem -1.65rem 0.5rem',
+                        aspectRatio: '16 / 9',
+                        overflow: 'hidden',
+                        borderRadius: 'var(--radius) var(--radius) 0 0',
+                        borderBottom: '1px solid var(--border)',
+                        background: '#000',
+                      }}
+                    >
+                      <img
+                        src={w.image}
+                        alt={w.title}
+                        loading="lazy"
+                        width={800}
+                        height={450}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    </div>
+                  )}
                   <div className="workshop-top">
                     <span className="city-tag">{w.city}</span>
                     <span className="dept-badge">

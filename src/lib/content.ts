@@ -148,6 +148,25 @@ export const INITIAL_TOUR_DATES = [
 
 export const INITIAL_WORKSHOPS = [
   {
+    slug: 'launaguet-masque',
+    city: 'Launaguet',
+    dept: '31',
+    region: 'Haute-Garonne',
+    title: 'Stage · Théâtre Jeu Masqué',
+    level: 'Stage week-end · Adultes, tous niveaux',
+    venue: 'Salle Molière, Launaguet (31)',
+    schedule: 'Sam. & Dim. 10h–17h',
+    price: '100 € le week-end',
+    dates: ['23–24 Janvier 2027 · 10h–17h'],
+    registrationLinks: [],
+    image: '/assets/img/stage-jeu-masque.jpg',
+    summary:
+      'Un week-end d’immersion dans le jeu masqué théâtral : découvrir la puissance expressive du masque de bois, engager tout le corps et laisser naître des personnages singuliers et vivants.',
+    status: 'Stage Janvier 2027',
+    maxSpots: 12,
+    sortOrder: 0,
+  },
+  {
     slug: 'begles',
     city: 'Bègles',
     dept: '33',

@@ -39,6 +39,7 @@ export const workshops = pgTable('workshops', {
     .notNull()
     .default([]),
   summary: text('summary').notNull(),
+  image: text('image').notNull().default(''),
   status: text('status').notNull().default('Ouvert 2026–2027'),
   maxSpots: integer('max_spots').notNull().default(12),
   sortOrder: integer('sort_order').notNull().default(0),

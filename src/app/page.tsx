@@ -27,6 +27,7 @@ async function loadSiteData(): Promise<{
         id: i + 1,
         ...w,
         registrationLinks: w.registrationLinks ?? [],
+        image: ('image' in w ? w.image : '') ?? '',
         registeredCount: 0,
       })),
     };
@@ -96,6 +97,7 @@ async function loadSiteData(): Promise<{
               price: w.price,
               dates: w.dates,
               registrationLinks: w.registrationLinks ?? [],
+              image: w.image || '',
               summary: w.summary,
               status: w.status,
               maxSpots: w.maxSpots,
@@ -116,6 +118,7 @@ async function loadSiteData(): Promise<{
         id: i + 1,
         ...w,
         registrationLinks: w.registrationLinks ?? [],
+        image: ('image' in w ? w.image : '') ?? '',
         registeredCount: 0,
       })),
     };
