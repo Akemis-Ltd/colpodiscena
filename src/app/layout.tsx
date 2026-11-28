@@ -3,7 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://colpodiscena.vercel.app'),
+  metadataBase: new URL('https://colpodiscena.fr'),
   title: 'Compagnie Colpo Di Scena — Coup de Théâtre · Clown, Spectacles & Formations',
   description:
     'Compagnie Colpo Di Scena : spectacles de clown de théâtre d’après Shakespeare (Une Ombre Qui Marche, Richard 3), ateliers clown (Bègles, Capbreton, Castelginest, Saint-Jory), interventions en entreprise et en milieu de soins.',

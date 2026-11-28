@@ -74,14 +74,14 @@ export async function POST(request: Request) {
         `Témoignage :`,
         d.quote,
         ``,
-        `Valider dans l’admin : https://colpodiscena.vercel.app/admin`,
+        `Valider dans l’admin : https://colpodiscena.fr/admin`,
       ].join('\n'),
       html: `
         <div style="font-family:sans-serif;max-width:600px;line-height:1.6;color:#1b181d">
           <h2 style="color:#d62839;margin-bottom:8px">Nouvel avis spectateur (${'★'.repeat(d.rating)})</h2>
           <p><strong>${escapeHtml(d.authorName)}</strong> sur <em>${escapeHtml(d.showTitle)}</em></p>
           <blockquote style="background:#f6f3ef;padding:14px 16px;border-left:4px solid #d62839;margin:12px 0;white-space:pre-wrap">${escapeHtml(d.quote)}</blockquote>
-          <p><a href="https://colpodiscena.vercel.app/admin">Approuver ou modérer dans l’administration →</a></p>
+          <p><a href="https://colpodiscena.fr/admin">Approuver ou modérer dans l’administration →</a></p>
         </div>
       `,
     });
