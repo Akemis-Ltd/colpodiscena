@@ -1,0 +1,990 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { BRAND, SHOWS, TEAM, type ShowItem } from '@/lib/content';
+
+export interface PublicTourDate {
+  id: number;
+  showSlug: string;
+  showTitle: string;
+  eventDateLabel: string;
+  city: string;
+  venue: string;
+  details: string;
+}
+
+export interface PublicReview {
+  id: number;
+  authorName: string;
+  showTitle: string;
+  rating: number;
+  quote: string;
+}
+
+export interface PublicWorkshop {
+  id: number;
+  slug: string;
+  city: string;
+  dept: string;
+  region: string;
+  title: string;
+  level: string;
+  venue: string;
+  schedule: string;
+  price: string;
+  dates: string[];
+  summary: string;
+  status: string;
+  maxSpots: number;
+  registeredCount: number;
+}
+
+interface HomeClientProps {
+  upcomingDates: PublicTourDate[];
+  approvedReviews: PublicReview[];
+  workshops: PublicWorkshop[];
+}
+
+function attachLightDismissFallback(dialog: HTMLDialogElement | null) {
+  if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+  const handler = (event: MouseEvent) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const inside =
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width;
+    if (!inside) dialog.close();
+  };
+  dialog.addEventListener('click', handler);
+  return () => dialog.removeEventListener('click', handler);
+}
+
+export default function HomeClient({
+  upcomingDates,
+  approvedReviews,
+  workshops,
+}: HomeClientProps) {
+  const [navOpen, setNavOpen] = useState(false);
+  const [activeCity, setActiveCity] = useState('Tous');
+  const [activeTab, setActiveTab] = useState<'entreprise' | 'soins'>('entreprise');
+  const [activeShow, setActiveShow] = useState<ShowItem | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [selectedWorkshop, setSelectedWorkshop] = useState<PublicWorkshop | null>(null);
+
+  // Contact form state
+  const [contactSubject, setContactSubject] = useState('Programmation / Diffusion spectacle');
+  const [contactState, setContactState] = useState<{ type: 'idle' | 'loading' | 'success' | 'error'; msg: string }>({
+    type: 'idle',
+    msg: '',
+  });
+
+  // Review form state
+  const [reviewState, setReviewState] = useState<{ type: 'idle' | 'loading' | 'success' | 'error'; msg: string }>({
+    type: 'idle',
+    msg: '',
+  });
+
+  // Registration form state
+  const [regState, setRegState] = useState<{ type: 'idle' | 'loading' | 'success' | 'error'; msg: string }>({
+    type: 'idle',
+    msg: '',
+  });
+
+  const showDialogRef = useRef<HTMLDialogElement>(null);
+  const videoDialogRef = useRef<HTMLDialogElement>(null);
+  const reviewDialogRef = useRef<HTMLDialogElement>(null);
+  const regDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const cleanups = [
+      attachLightDismissFallback(showDialogRef.current),
+      attachLightDismissFallback(videoDialogRef.current),
+      attachLightDismissFallback(reviewDialogRef.current),
+      attachLightDismissFallback(regDialogRef.current),
+    ];
+    return () => cleanups.forEach((fn) => fn?.());
+  }, []);
+
+  const nextDate = upcomingDates[0] ?? {
+    id: 0,
+    showSlug: 'une-ombre-qui-marche',
+    showTitle: 'Une Ombre Qui Marche',
+    eventDateLabel: '1er Mai 2026',
+    city: 'Boulogne-sur-Gesse',
+    venue: '',
+    details: 'Solo de clown d’après Macbeth de William Shakespeare — par Sylvain Legardeur, mise en scène Maria Aguirre.',
+  };
+
+  const cities = ['Tous', ...Array.from(new Set(workshops.map((w) => w.city)))];
+  const filteredWorkshops =
+    activeCity === 'Tous' ? workshops : workshops.filter((w) => w.city === activeCity);
+
+  function openShowModal(showId: string) {
+    const found = SHOWS.find((s) => s.id === showId) ?? null;
+    if (!found) return;
+    setActiveShow(found);
+    showDialogRef.current?.showModal();
+  }
+
+  function openVideoModal() {
+    setVideoOpen(true);
+    videoDialogRef.current?.showModal();
+  }
+
+  function openReviewModal() {
+    setReviewState({ type: 'idle', msg: '' });
+    reviewDialogRef.current?.showModal();
+  }
+
+  function openRegistrationModal(workshop: PublicWorkshop) {
+    setSelectedWorkshop(workshop);
+    setRegState({ type: 'idle', msg: '' });
+    regDialogRef.current?.showModal();
+  }
+
+  async function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setContactState({ type: 'loading', msg: 'Envoi en cours…' });
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: fd.get('name'),
+          email: fd.get('email'),
+          phone: fd.get('phone'),
+          organization: fd.get('organization'),
+          subject: fd.get('subject'),
+          message: fd.get('message'),
+          newsletterOptIn: fd.get('newsletter') === 'on',
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Erreur');
+      setContactState({ type: 'success', msg: json.message });
+      form.reset();
+    } catch (err) {
+      setContactState({
+        type: 'error',
+        msg: err instanceof Error ? err.message : 'Impossible d’envoyer le message.',
+      });
+    }
+  }
+
+  async function handleReviewSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setReviewState({ type: 'loading', msg: 'Enregistrement…' });
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          authorName: fd.get('authorName'),
+          authorEmail: fd.get('authorEmail'),
+          showTitle: fd.get('showTitle'),
+          rating: Number(fd.get('rating') || 5),
+          quote: fd.get('quote'),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Erreur');
+      setReviewState({ type: 'success', msg: json.message });
+      form.reset();
+    } catch (err) {
+      setReviewState({
+        type: 'error',
+        msg: err instanceof Error ? err.message : 'Erreur lors de l’envoi.',
+      });
+    }
+  }
+
+  async function handleRegSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!selectedWorkshop) return;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setRegState({ type: 'loading', msg: 'Enregistrement de votre pré-inscription…' });
+    try {
+      const res = await fetch('/api/registrations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          workshopId: selectedWorkshop.id,
+          fullName: fd.get('fullName'),
+          email: fd.get('email'),
+          phone: fd.get('phone'),
+          selectedDates: fd.get('selectedDates'),
+          notes: fd.get('notes'),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Erreur');
+      setRegState({ type: 'success', msg: json.message });
+      form.reset();
+    } catch (err) {
+      setRegState({
+        type: 'error',
+        msg: err instanceof Error ? err.message : 'Erreur lors de la pré-inscription.',
+      });
+    }
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="container nav-bar">
+          <a href="#top" className="brand">
+            <span className="brand-nose" aria-hidden="true" />
+            <span>
+              <span className="brand-name">Colpo Di Scena</span>
+              <span className="brand-sub">{BRAND.subtitle}</span>
+            </span>
+          </a>
+          <nav className={`nav-links ${navOpen ? 'open' : ''}`} aria-label="Navigation principale">
+            <a href="#spectacles" onClick={() => setNavOpen(false)}>Spectacles</a>
+            <a href="#ateliers" onClick={() => setNavOpen(false)}>Ateliers</a>
+            <a href="#interventions" onClick={() => setNavOpen(false)}>Entreprise &amp; Soins</a>
+            <a href="#equipe" onClick={() => setNavOpen(false)}>La Compagnie</a>
+            <a
+              href="#contact"
+              className="btn btn-primary"
+              style={{ padding: '0.55rem 1.15rem' }}
+              onClick={() => setNavOpen(false)}
+            >
+              Contact
+            </a>
+          </nav>
+          <button
+            type="button"
+            className="mobile-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded={navOpen}
+            onClick={() => setNavOpen((v) => !v)}
+          >
+            ☰
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* Hero */}
+        <section className="hero">
+          <div className="hero-media">
+            <img
+              src="/assets/img/une-ombre-spotlight.webp"
+              alt="Sylvain Legardeur en Flack dans Une Ombre Qui Marche, sous les projecteurs"
+              fetchPriority="high"
+              width={1920}
+              height={1280}
+            />
+          </div>
+          <div className="container hero-content">
+            <div>
+              <span className="eyebrow">Compagnie Colpo Di Scena · Coup de Théâtre</span>
+              <h1>
+                Le plus petit masque du monde, <em>en pleine lumière.</em>
+              </h1>
+              <p className="hero-lead">
+                À la croisée de Shakespeare et du clown contemporain, la Compagnie Colpo Di Scena crée des spectacles tout public, anime des ateliers en Nouvelle-Aquitaine et Occitanie, et intervient en entreprise comme en milieu de soins.
+              </p>
+              <div className="hero-actions">
+                <a href="#spectacles" className="btn btn-primary">
+                  Découvrir nos spectacles
+                </a>
+                <button type="button" className="btn btn-gold" onClick={openVideoModal}>
+                  ▶ Voir le teaser vidéo
+                </button>
+                <a href="#ateliers" className="btn btn-ghost">
+                  Calendrier des ateliers
+                </a>
+              </div>
+            </div>
+            <aside className="spotlight-card" aria-label="Prochaine date de représentation">
+              <span className="spotlight-badge">Prochaine date</span>
+              <h2>{nextDate.showTitle}</h2>
+              <div className="spotlight-meta">
+                {nextDate.eventDateLabel} · {nextDate.city}
+                {nextDate.venue ? ` (${nextDate.venue})` : ''}
+              </div>
+              <p>{nextDate.details}</p>
+              <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => openShowModal(nextDate.showSlug)}
+                >
+                  Fiche spectacle
+                </button>
+                <a
+                  href="/assets/docs/dossier-presse-une-ombre-qui-marche.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost"
+                >
+                  Dossier de presse (PDF)
+                </a>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* Spectacles */}
+        <section id="spectacles">
+          <div className="container">
+            <div className="section-head reveal">
+              <div>
+                <span className="eyebrow">Sur scène</span>
+                <h2 className="section-title">Nos Spectacles</h2>
+              </div>
+              <p className="section-desc">
+                Deux créations clownesques inspirées des chefs-d’œuvre de William Shakespeare, entre poésie, vertige du pouvoir et rires francs.
+              </p>
+            </div>
+            <div className="shows-grid">
+              {SHOWS.map((s) => (
+                <article key={s.id} className="show-card reveal">
+                  <div className="show-poster">
+                    <img src={s.heroImage} alt={s.title} loading="lazy" width={900} height={560} />
+                    <span className={`show-status ${s.status === 'En tournée' ? 'tour' : ''}`}>
+                      {s.status}
+                    </span>
+                  </div>
+                  <div className="show-body">
+                    <div className="show-format">{s.format}</div>
+                    <h3>{s.title}</h3>
+                    <p>{s.pitch}</p>
+                    <div className="credits-inline">
+                      {s.credits.map((c) => (
+                        <span key={c.role}>
+                          <strong>{c.role} :</strong> {c.name}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="show-actions">
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => openShowModal(s.id)}
+                      >
+                        Découvrir &amp; Galerie
+                      </button>
+                      <a
+                        href={s.pressPdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-gold"
+                      >
+                        Dossier PDF ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Témoignages */}
+        <section className="reviews-section" id="avis">
+          <div className="container">
+            <div className="section-head reveal">
+              <div>
+                <span className="eyebrow">Paroles de spectateurs</span>
+                <h2 className="section-title">Ils ont ri, pleuré de rire, applaudi</h2>
+              </div>
+              <button type="button" className="btn btn-gold" onClick={openReviewModal}>
+                Laisser votre avis →
+              </button>
+            </div>
+            <div className="reviews-grid">
+              {approvedReviews.map((r) => (
+                <article key={r.id} className="review-card reveal">
+                  <div className="stars" aria-label={`${r.rating} étoiles sur 5`}>
+                    {'★'.repeat(r.rating)}
+                  </div>
+                  <p className="review-quote">« {r.quote} »</p>
+                  <div className="review-author">
+                    <strong>{r.authorName}</strong>
+                    <span>{r.showTitle}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Ateliers */}
+        <section id="ateliers">
+          <div className="container">
+            <div className="section-head reveal">
+              <div>
+                <span className="eyebrow">Saison 2026–2027</span>
+                <h2 className="section-title">Ateliers &amp; Stages Clown</h2>
+              </div>
+              <p className="section-desc">
+                Révéler son clown intérieur, apprivoiser le lâcher-prise et explorer le duo dans un cadre bienveillant et exigeant.
+              </p>
+            </div>
+            <div className="filter-pills" role="tablist" aria-label="Filtrer par ville">
+              {cities.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`pill ${c === activeCity ? 'active' : ''}`}
+                  onClick={() => setActiveCity(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+            <div className="workshops-grid">
+              {filteredWorkshops.map((w) => (
+                <article key={w.id} className="workshop-card reveal">
+                  <div className="workshop-top">
+                    <span className="city-tag">{w.city}</span>
+                    <span className="dept-badge">
+                      {w.dept} · {w.status}
+                    </span>
+                  </div>
+                  <div style={{ fontWeight: 600, color: '#efe8df' }}>{w.title}</div>
+                  <div className="workshop-meta">
+                    <span>📍 {w.venue}</span>
+                    <span>🕒 {w.schedule}</span>
+                    <span>🎭 {w.level}</span>
+                    {w.registeredCount > 0 && (
+                      <span style={{ color: 'var(--gold)' }}>
+                        ✓ {w.registeredCount} pré-inscrit(s) / {w.maxSpots} places
+                      </span>
+                    )}
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                    {w.summary}
+                  </p>
+                  <div className="workshop-dates">
+                    <strong>Dates :</strong>
+                    <ul>
+                      {w.dates.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="workshop-footer">
+                    <span className="price-tag">{w.price}</span>
+                    <button
+                      type="button"
+                      className="btn btn-gold btn-sm"
+                      onClick={() => openRegistrationModal(w)}
+                    >
+                      S’inscrire
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Interventions */}
+        <section id="interventions">
+          <div className="container">
+            <div className="section-head reveal">
+              <div>
+                <span className="eyebrow">Hors les murs</span>
+                <h2 className="section-title">Interventions Sur-Mesure</h2>
+              </div>
+              <p className="section-desc">
+                Le jeu clownesque comme levier de cohésion en entreprise et parenthèse d’humanité en milieu hospitalier et EHPAD.
+              </p>
+            </div>
+
+            <div className="interventions-shell reveal">
+              <div className="tab-bar" role="tablist">
+                <button
+                  type="button"
+                  className={`tab-btn ${activeTab === 'entreprise' ? 'active' : ''}`}
+                  role="tab"
+                  aria-selected={activeTab === 'entreprise'}
+                  onClick={() => setActiveTab('entreprise')}
+                >
+                  Intervention en Entreprise
+                </button>
+                <button
+                  type="button"
+                  className={`tab-btn ${activeTab === 'soins' ? 'active' : ''}`}
+                  role="tab"
+                  aria-selected={activeTab === 'soins'}
+                  onClick={() => setActiveTab('soins')}
+                >
+                  Intervention en Milieu de Soins
+                </button>
+              </div>
+
+              {activeTab === 'entreprise' ? (
+                <div className="tab-panel" role="tabpanel">
+                  <img
+                    src="/assets/img/entreprise-duo.webp"
+                    alt="Duo de clowns en intervention entreprise"
+                    loading="lazy"
+                    width={1000}
+                    height={750}
+                  />
+                  <div>
+                    <span className="eyebrow">Team Building · Éloquence · Jeux de rôle</span>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', margin: '0 0 0.8rem' }}>
+                      Cohésion d’équipe &amp; prise de parole par le jeu
+                    </h3>
+                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>
+                      Nous concevons une ingénierie pédagogique sur-mesure (modules de 6h à 12h en inter ou intra, 6 à 12 participants, sans prérequis) pour libérer la parole et prévenir les risques psychosociaux.
+                    </p>
+                    <ul className="feature-list">
+                      <li>
+                        <strong>Atelier Improvisation-Clown (12h) :</strong> posture, présence, écoute active et accompagnement au changement.
+                      </li>
+                      <li>
+                        <strong>Atelier Jeux de Rôle (6h) :</strong> changer son regard sur l’autre, gérer les conflits avec recul et créativité face à l’imprévu.
+                      </li>
+                      <li>
+                        <strong>Spectacle sur-mesure :</strong> restitution humoristique et sensible de vos enjeux d’entreprise.
+                      </li>
+                    </ul>
+                    <a
+                      href="#contact"
+                      className="btn btn-primary"
+                      onClick={() => setContactSubject('Devis Intervention Entreprise')}
+                    >
+                      Demander un devis entreprise
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <div className="tab-panel" role="tabpanel">
+                  <img
+                    src="/assets/img/soins-duo.webp"
+                    alt="Duo de clowns en milieu de soins"
+                    loading="lazy"
+                    width={1000}
+                    height={750}
+                  />
+                  <div>
+                    <span className="eyebrow">Hôpital · EHPAD · Maison Senior</span>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', margin: '0 0 0.8rem' }}>
+                      Des visites artistiques, pas de simples animations
+                    </h3>
+                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>
+                      En lien étroit avec les équipes médico-soignantes (briefing avant visite, débriefing après), nos duos de clowns certifiés créent une relation d’improvisation authentique où chaque patient devient acteur de l’instant.
+                    </p>
+                    <ul className="feature-list">
+                      <li>Offrir des moments de relation privilégiée et alléger les souffrances par le jeu et l’imaginaire.</li>
+                      <li>Créer des repères joyeux partagés entre patients, résidents, familles et soignants.</li>
+                      <li>Protocole d’intervention sur-mesure établi avec la direction et l’équipe de soins.</li>
+                    </ul>
+                    <a
+                      href="#contact"
+                      className="btn btn-primary"
+                      onClick={() => setContactSubject('Projet Intervention Milieu de Soins')}
+                    >
+                      Établir un projet d’intervention
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Équipe */}
+        <section id="equipe">
+          <div className="container">
+            <div className="section-head reveal">
+              <div>
+                <span className="eyebrow">Qui sommes-nous ?</span>
+                <h2 className="section-title">L’Équipe Artistique</h2>
+              </div>
+              <p className="section-desc">
+                Plus de vingt ans de scène, de pédagogie et d’accompagnement humain au service d’un clown sensible, drôle et profondément vivant.
+              </p>
+            </div>
+            <div className="team-grid">
+              {TEAM.map((t) => (
+                <article key={t.name} className="team-card reveal">
+                  <div className="team-photo">
+                    <img src={t.image} alt={t.name} loading="lazy" width={600} height={450} />
+                  </div>
+                  <div className="team-body">
+                    <span className="team-role">{t.role}</span>
+                    <h3>{t.name}</h3>
+                    <p>{t.bio}</p>
+                    <p style={{ fontSize: '0.8rem' }}>
+                      <strong>Formations :</strong> {t.training}
+                    </p>
+                    <div className="team-quote">{t.quote}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact">
+          <div className="container">
+            <div className="contact-grid reveal">
+              <div>
+                <span className="eyebrow">Échangeons</span>
+                <h2 className="section-title" style={{ marginBottom: '1rem' }}>
+                  Nous Contacter
+                </h2>
+                <p style={{ color: 'var(--text-muted)', margin: 0 }}>
+                  Programmation de spectacle, inscription à un atelier, demande de devis entreprise ou milieu de soins : écrivez-nous directement via ce formulaire.
+                </p>
+                <div className="contact-info-list">
+                  <div className="contact-item">
+                    <span>Téléphone</span>
+                    <a href={BRAND.phoneHref}>
+                      <strong>{BRAND.phone}</strong>
+                    </a>
+                  </div>
+                  <div className="contact-item">
+                    <span>Courriel</span>
+                    <a href={`mailto:${BRAND.email}`}>
+                      <strong>{BRAND.email}</strong>
+                    </a>
+                  </div>
+                  <div className="contact-item">
+                    <span>Zone d’intervention</span>
+                    {BRAND.regions}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                    Instagram
+                  </a>
+                  <a href={BRAND.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                    Facebook
+                  </a>
+                </div>
+              </div>
+
+              <form className="contact-form" onSubmit={handleContactSubmit}>
+                <div className="form-row">
+                  <label>
+                    Nom &amp; Prénom
+                    <input type="text" name="name" required placeholder="Votre nom" />
+                  </label>
+                  <label>
+                    Adresse Email
+                    <input type="email" name="email" required placeholder="vous@exemple.fr" />
+                  </label>
+                </div>
+                <div className="form-row">
+                  <label>
+                    Téléphone (optionnel)
+                    <input type="tel" name="phone" placeholder="06 ..." />
+                  </label>
+                  <label>
+                    Structure / Entreprise (optionnel)
+                    <input type="text" name="organization" placeholder="Théâtre, EHPAD, entreprise…" />
+                  </label>
+                </div>
+                <label>
+                  Objet de votre demande
+                  <select
+                    name="subject"
+                    value={contactSubject}
+                    onChange={(e) => setContactSubject(e.target.value)}
+                  >
+                    <option value="Programmation / Diffusion spectacle">Programmation / Diffusion spectacle</option>
+                    <option value="Inscription Atelier Clown">Inscription Atelier Clown</option>
+                    <option value="Devis Intervention Entreprise">Devis Intervention Entreprise</option>
+                    <option value="Projet Intervention Milieu de Soins">Projet Intervention Milieu de Soins</option>
+                    <option value="Autre demande">Autre demande</option>
+                  </select>
+                </label>
+                <label>
+                  Message
+                  <textarea
+                    name="message"
+                    rows={4}
+                    required
+                    placeholder="Précisez votre ville, vos dates souhaitées ou votre projet…"
+                  />
+                </label>
+                <label className="checkbox-label">
+                  <input type="checkbox" name="newsletter" />
+                  <span>Je souhaite m’inscrire à la newsletter de la Compagnie Colpo Di Scena</span>
+                </label>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ justifySelf: 'start' }}
+                  disabled={contactState.type === 'loading'}
+                >
+                  {contactState.type === 'loading' ? 'Envoi…' : 'Envoyer le message →'}
+                </button>
+                <div className={`form-status ${contactState.type}`} role="status" aria-live="polite">
+                  {contactState.msg}
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="container footer-inner">
+          <div>© 2026 {BRAND.address}</div>
+          <div className="footer-links">
+            <Link href="/intranet">Espace Intranet</Link>
+            <Link href="/admin">Administration</Link>
+          </div>
+        </div>
+      </footer>
+
+      {/* Show Detail Dialog */}
+      <dialog
+        ref={showDialogRef}
+        {...({ closedby: 'any' } as Record<string, string>)}
+        aria-labelledby="showDialogTitle"
+      >
+        <div className="dialog-head">
+          <h3 id="showDialogTitle">
+            {activeShow ? `${activeShow.title} — ${activeShow.status}` : 'Détails du spectacle'}
+          </h3>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Fermer"
+            onClick={() => showDialogRef.current?.close()}
+          >
+            ✕
+          </button>
+        </div>
+        {activeShow && (
+          <div className="dialog-body">
+            <p style={{ color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.12em', fontSize: '0.8rem', marginTop: 0 }}>
+              {activeShow.format} · {activeShow.audience}
+            </p>
+            <p>{activeShow.pitch}</p>
+            {activeShow.note && <p style={{ color: 'var(--text-muted)' }}>{activeShow.note}</p>}
+            <div className="dialog-gallery">
+              {activeShow.gallery.map((img, i) => (
+                <img
+                  key={img}
+                  src={img}
+                  alt={`${activeShow.title} photo ${i + 1}`}
+                  loading="lazy"
+                  width={400}
+                  height={300}
+                />
+              ))}
+            </div>
+            {activeShow.teaserYoutubeId && (
+              <>
+                <h4 style={{ fontFamily: 'var(--font-display)', margin: '1.25rem 0 0.6rem' }}>
+                  Teaser vidéo
+                </h4>
+                <iframe
+                  className="video-embed"
+                  src={`https://www.youtube.com/embed/${activeShow.teaserYoutubeId}?rel=0`}
+                  title={`Teaser ${activeShow.title}`}
+                  allowFullScreen
+                />
+              </>
+            )}
+            <h4 style={{ fontFamily: 'var(--font-display)', margin: '1.4rem 0 0.6rem' }}>
+              Parcours &amp; Résidences
+            </h4>
+            <ul className="feature-list">
+              {activeShow.history.map((h) => (
+                <li key={`${h.date}-${h.place}`}>
+                  <strong>{h.date}</strong> — {h.place} ({h.detail})
+                </li>
+              ))}
+            </ul>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.2rem' }}>
+              <a
+                href={activeShow.pressPdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                Télécharger le dossier (PDF)
+              </a>
+              <a
+                href="#contact"
+                className="btn btn-ghost"
+                onClick={() => showDialogRef.current?.close()}
+              >
+                Programmer ce spectacle
+              </a>
+            </div>
+          </div>
+        )}
+      </dialog>
+
+      {/* Video Teaser Dialog */}
+      <dialog
+        ref={videoDialogRef}
+        {...({ closedby: 'any' } as Record<string, string>)}
+        aria-labelledby="videoDialogTitle"
+        onClose={() => setVideoOpen(false)}
+      >
+        <div className="dialog-head">
+          <h3 id="videoDialogTitle">Teaser — Une Ombre Qui Marche</h3>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Fermer"
+            onClick={() => videoDialogRef.current?.close()}
+          >
+            ✕
+          </button>
+        </div>
+        <div className="dialog-body">
+          {videoOpen && (
+            <iframe
+              className="video-embed"
+              src="https://www.youtube.com/embed/3hCh3oIrPfQ?autoplay=1&rel=0"
+              title="Teaser Une Ombre Qui Marche"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          )}
+        </div>
+      </dialog>
+
+      {/* Leave a Review Dialog */}
+      <dialog
+        ref={reviewDialogRef}
+        {...({ closedby: 'any' } as Record<string, string>)}
+        aria-labelledby="reviewDialogTitle"
+      >
+        <div className="dialog-head">
+          <h3 id="reviewDialogTitle">Laisser votre avis</h3>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Fermer"
+            onClick={() => reviewDialogRef.current?.close()}
+          >
+            ✕
+          </button>
+        </div>
+        <div className="dialog-body">
+          <form className="contact-form" onSubmit={handleReviewSubmit}>
+            <div className="form-row">
+              <label>
+                Votre prénom ou pseudo (affiché sur l’avis)
+                <input type="text" name="authorName" required placeholder="Ex. Claire" />
+              </label>
+              <label>
+                Email (non publié)
+                <input type="email" name="authorEmail" placeholder="optionnel" />
+              </label>
+            </div>
+            <div className="form-row">
+              <label>
+                Spectacle
+                <select name="showTitle" defaultValue="Une Ombre Qui Marche">
+                  <option value="Une Ombre Qui Marche">Une Ombre Qui Marche</option>
+                  <option value="Richard 3">Richard 3</option>
+                  <option value="Atelier Clown">Atelier Clown</option>
+                </select>
+              </label>
+              <label>
+                Note (étoiles)
+                <select name="rating" defaultValue="5">
+                  <option value="5">★★★★★ (5/5)</option>
+                  <option value="4">★★★★☆ (4/5)</option>
+                  <option value="3">★★★☆☆ (3/5)</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Votre témoignage
+              <textarea name="quote" rows={4} required placeholder="Qu’avez-vous ressenti pendant le spectacle ?" />
+            </label>
+            <button type="submit" className="btn btn-primary" disabled={reviewState.type === 'loading'}>
+              {reviewState.type === 'loading' ? 'Envoi…' : 'Publier mon avis →'}
+            </button>
+            <div className={`form-status ${reviewState.type}`} role="status">
+              {reviewState.msg}
+            </div>
+          </form>
+        </div>
+      </dialog>
+
+      {/* Workshop Registration Dialog */}
+      <dialog
+        ref={regDialogRef}
+        {...({ closedby: 'any' } as Record<string, string>)}
+        aria-labelledby="regDialogTitle"
+      >
+        <div className="dialog-head">
+          <h3 id="regDialogTitle">
+            {selectedWorkshop ? `Pré-inscription — ${selectedWorkshop.city}` : 'Pré-inscription'}
+          </h3>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Fermer"
+            onClick={() => regDialogRef.current?.close()}
+          >
+            ✕
+          </button>
+        </div>
+        {selectedWorkshop && (
+          <div className="dialog-body">
+            <p style={{ marginTop: 0, color: 'var(--text-muted)' }}>
+              <strong>{selectedWorkshop.title}</strong> · {selectedWorkshop.price} · {selectedWorkshop.venue}
+            </p>
+            <form className="contact-form" onSubmit={handleRegSubmit}>
+              <div className="form-row">
+                <label>
+                  Nom &amp; Prénom
+                  <input type="text" name="fullName" required placeholder="Votre nom complet" />
+                </label>
+                <label>
+                  Adresse Email
+                  <input type="email" name="email" required placeholder="vous@exemple.fr" />
+                </label>
+              </div>
+              <div className="form-row">
+                <label>
+                  Téléphone
+                  <input type="tel" name="phone" required placeholder="06 ..." />
+                </label>
+                <label>
+                  Date(s) souhaitée(s)
+                  <input
+                    type="text"
+                    name="selectedDates"
+                    defaultValue={selectedWorkshop.dates[0] || ''}
+                    placeholder="Ex. Cycle complet ou date précise"
+                  />
+                </label>
+              </div>
+              <label>
+                Remarques / expérience clown (optionnel)
+                <textarea name="notes" rows={3} placeholder="Débutant, initié, questions particulières…" />
+              </label>
+              <button type="submit" className="btn btn-primary" disabled={regState.type === 'loading'}>
+                {regState.type === 'loading' ? 'Enregistrement…' : 'Confirmer ma pré-inscription →'}
+              </button>
+              <div className={`form-status ${regState.type}`} role="status">
+                {regState.msg}
+              </div>
+            </form>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}

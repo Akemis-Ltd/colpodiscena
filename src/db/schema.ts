@@ -1,0 +1,88 @@
+import {
+  pgTable,
+  serial,
+  text,
+  integer,
+  boolean,
+  timestamp,
+  jsonb,
+} from 'drizzle-orm/pg-core';
+
+export const tourDates = pgTable('tour_dates', {
+  id: serial('id').primaryKey(),
+  showSlug: text('show_slug').notNull(),
+  showTitle: text('show_title').notNull(),
+  eventDateLabel: text('event_date_label').notNull(),
+  eventDateIso: text('event_date_iso'),
+  city: text('city').notNull(),
+  venue: text('venue').notNull().default(''),
+  details: text('details').notNull().default(''),
+  isUpcoming: boolean('is_upcoming').notNull().default(true),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const workshops = pgTable('workshops', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  city: text('city').notNull(),
+  dept: text('dept').notNull(),
+  region: text('region').notNull(),
+  title: text('title').notNull(),
+  level: text('level').notNull(),
+  venue: text('venue').notNull(),
+  schedule: text('schedule').notNull(),
+  price: text('price').notNull(),
+  dates: jsonb('dates').$type<string[]>().notNull(),
+  summary: text('summary').notNull(),
+  status: text('status').notNull().default('Ouvert 2026–2027'),
+  maxSpots: integer('max_spots').notNull().default(12),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const workshopRegistrations = pgTable('workshop_registrations', {
+  id: serial('id').primaryKey(),
+  workshopId: integer('workshop_id')
+    .notNull()
+    .references(() => workshops.id, { onDelete: 'cascade' }),
+  fullName: text('full_name').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone').notNull().default(''),
+  selectedDates: text('selected_dates').notNull().default(''),
+  notes: text('notes').notNull().default(''),
+  status: text('status').notNull().default('pending'),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const reviews = pgTable('reviews', {
+  id: serial('id').primaryKey(),
+  authorName: text('author_name').notNull(),
+  authorEmail: text('author_email').notNull().default(''),
+  showTitle: text('show_title').notNull().default('Une Ombre Qui Marche'),
+  rating: integer('rating').notNull().default(5),
+  quote: text('quote').notNull(),
+  status: text('status').notNull().default('pending'), // 'approved' | 'pending' | 'rejected'
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const inquiries = pgTable('inquiries', {
+  id: serial('id').primaryKey(),
+  fullName: text('full_name').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone').notNull().default(''),
+  organization: text('organization').notNull().default(''),
+  subject: text('subject').notNull(),
+  message: text('message').notNull(),
+  newsletterOptIn: boolean('newsletter_opt_in').notNull().default(false),
+  status: text('status').notNull().default('new'),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const intranetResources = pgTable('intranet_resources', {
+  id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  category: text('category').notNull().default('Document'),
+  content: text('content').notNull().default(''),
+  url: text('url').notNull().default(''),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
