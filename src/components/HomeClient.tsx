@@ -12,6 +12,7 @@ export interface PublicTourDate {
   city: string;
   venue: string;
   details: string;
+  bookingUrl: string;
 }
 
 export interface PublicReview {
@@ -112,10 +113,11 @@ export default function HomeClient({
     id: 0,
     showSlug: 'une-ombre-qui-marche',
     showTitle: 'Une Ombre Qui Marche',
-    eventDateLabel: '1er Mai 2026',
-    city: 'Boulogne-sur-Gesse',
-    venue: '',
-    details: 'Solo de clown d’après Macbeth de William Shakespeare — par Sylvain Legardeur, mise en scène Maria Aguirre.',
+    eventDateLabel: 'Sam. 16 Janvier 2027 · 20h30',
+    city: 'Réservations HelloAsso',
+    venue: 'Association Fœnix',
+    details: 'Spectacle Clown — Solo d’après Macbeth de William Shakespeare. Tout public.',
+    bookingUrl: 'https://www.helloasso.com/associations/foenix/evenements/une-ombre-qui-marche-1',
   };
 
   const cities = ['Tous', ...Array.from(new Set(workshops.map((w) => w.city)))];
@@ -306,18 +308,59 @@ export default function HomeClient({
                 </a>
               </div>
             </div>
-            <aside className="spotlight-card" aria-label="Prochaine date de représentation">
-              <span className="spotlight-badge">Prochaine date</span>
+            <aside className="spotlight-card" aria-label="Prochaines dates et réservations">
+              <span className="spotlight-badge">
+                {upcomingDates.length > 1 ? 'Prochaines dates · Réservations' : 'Prochaine date'}
+              </span>
               <h2>{nextDate.showTitle}</h2>
-              <div className="spotlight-meta">
-                {nextDate.eventDateLabel} · {nextDate.city}
-                {nextDate.venue ? ` (${nextDate.venue})` : ''}
+              <p style={{ marginBottom: '0.9rem' }}>
+                Spectacle Clown — Solo d’après <em>Macbeth</em> de William Shakespeare.
+              </p>
+              <div style={{ display: 'grid', gap: '0.6rem', marginBottom: '1.15rem' }}>
+                {upcomingDates.map((d) => (
+                  <div
+                    key={d.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.75rem',
+                      padding: '0.65rem 0.85rem',
+                      borderRadius: '10px',
+                      background: 'rgba(255,255,255,0.04)',
+                      border: '1px solid var(--border)',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <div>
+                      <div style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.92rem' }}>
+                        {d.eventDateLabel}
+                      </div>
+                      {d.venue && (
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                          {d.venue}
+                        </div>
+                      )}
+                    </div>
+                    {d.bookingUrl ? (
+                      <a
+                        href={d.bookingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm"
+                      >
+                        Réserver ↗
+                      </a>
+                    ) : (
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{d.city}</span>
+                    )}
+                  </div>
+                ))}
               </div>
-              <p>{nextDate.details}</p>
               <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn btn-gold btn-sm"
                   onClick={() => openShowModal(nextDate.showSlug)}
                 >
                   Fiche spectacle
@@ -326,7 +369,7 @@ export default function HomeClient({
                   href="/assets/docs/dossier-presse-une-ombre-qui-marche.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-ghost"
+                  className="btn btn-ghost btn-sm"
                 >
                   Dossier de presse (PDF)
                 </a>
@@ -773,6 +816,30 @@ export default function HomeClient({
             </p>
             <p>{activeShow.pitch}</p>
             {activeShow.note && <p style={{ color: 'var(--text-muted)' }}>{activeShow.note}</p>}
+            {upcomingDates.filter((d) => d.showSlug === activeShow.id).length > 0 && (
+              <div style={{ margin: '1rem 0 1.25rem', padding: '1rem 1.2rem', borderRadius: '10px', background: 'rgba(214, 40, 57, 0.08)', border: '1px solid var(--border-gold)' }}>
+                <strong style={{ display: 'block', color: 'var(--gold)', marginBottom: '0.6rem' }}>
+                  Prochaines représentations &amp; Réservations
+                </strong>
+                <div style={{ display: 'grid', gap: '0.55rem' }}>
+                  {upcomingDates
+                    .filter((d) => d.showSlug === activeShow.id)
+                    .map((d) => (
+                      <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                        <span>
+                          <strong>{d.eventDateLabel}</strong>
+                          {d.venue ? ` — ${d.venue}` : ''}
+                        </span>
+                        {d.bookingUrl && (
+                          <a href={d.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                            Réserver sur HelloAsso ↗
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
             <div className="dialog-gallery">
               {activeShow.gallery.map((img, i) => (
                 <img

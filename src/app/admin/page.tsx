@@ -116,6 +116,7 @@ export default function AdminPage() {
       city: String(fd.get('city') || ''),
       venue: String(fd.get('venue') || ''),
       details: String(fd.get('details') || ''),
+      bookingUrl: String(fd.get('bookingUrl') || ''),
     });
     form.reset();
   }
@@ -196,10 +197,16 @@ export default function AdminPage() {
                     <input type="text" name="venue" placeholder="Ex. Théâtre Michel Portal" />
                   </label>
                 </div>
-                <label>
-                  Détails
-                  <input type="text" name="details" placeholder="Tout public · 20h30" />
-                </label>
+                <div className="form-row">
+                  <label>
+                    Détails
+                    <input type="text" name="details" placeholder="Tout public · 20h30" />
+                  </label>
+                  <label>
+                    Lien de réservation (HelloAsso, etc.)
+                    <input type="url" name="bookingUrl" placeholder="https://www.helloasso.com/..." />
+                  </label>
+                </div>
                 <button type="submit" className="btn btn-primary btn-sm" style={{ justifySelf: 'start' }}>
                   + Ajouter une date
                 </button>

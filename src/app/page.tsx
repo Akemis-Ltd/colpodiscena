@@ -67,6 +67,7 @@ async function loadSiteData(): Promise<{
               city: d.city,
               venue: d.venue,
               details: d.details,
+              bookingUrl: d.bookingUrl,
             }))
           : INITIAL_TOUR_DATES.map((d, i) => ({ id: i + 1, ...d })),
       approvedReviews:

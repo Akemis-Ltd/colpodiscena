@@ -17,6 +17,7 @@ export const tourDates = pgTable('tour_dates', {
   city: text('city').notNull(),
   venue: text('venue').notNull().default(''),
   details: text('details').notNull().default(''),
+  bookingUrl: text('booking_url').notNull().default(''),
   isUpcoming: boolean('is_upcoming').notNull().default(true),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 });

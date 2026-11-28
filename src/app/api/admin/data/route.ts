@@ -72,6 +72,7 @@ const patchSchema = z.discriminatedUnion('action', [
     city: z.string().min(2),
     venue: z.string().optional().default(''),
     details: z.string().optional().default(''),
+    bookingUrl: z.string().optional().default(''),
   }),
   z.object({
     action: z.literal('delete_tour_date'),
@@ -104,6 +105,7 @@ export async function POST(request: Request) {
         city: d.city,
         venue: d.venue,
         details: d.details,
+        bookingUrl: d.bookingUrl,
         isUpcoming: true,
       });
     } else if (d.action === 'delete_tour_date') {
