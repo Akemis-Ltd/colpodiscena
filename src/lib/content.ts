@@ -167,6 +167,30 @@ export const INITIAL_WORKSHOPS = [
     sortOrder: 0,
   },
   {
+    slug: 'bouloc-clown-impro',
+    city: 'Bouloc',
+    dept: '31',
+    region: 'Haute-Garonne',
+    title: 'Stage · Clown & Improvisation (3 jours)',
+    level: 'Adultes · Tous niveaux, sans prérequis',
+    venue: 'Théâtre du Fard — Maison des Associations, Bouloc (31)',
+    schedule: '10h–13h & 14h30–17h30 · Limité à 10 personnes',
+    price: '210 € les 3 jours',
+    dates: ['27, 28 & 29 Mars 2027 · 3 jours'],
+    registrationLinks: [
+      {
+        label: 'S’inscrire (Théâtre du Fard) ↗',
+        url: 'https://theatredufard.fr/evenement/clown-et-improvisation',
+      },
+    ],
+    image: '/assets/img/stage-clown-impro.jpg',
+    summary:
+      'Le clown comme philosophie, l’improvisation pour structure : 3 jours pour enrichir l’imaginaire, explorer la conscience et la dissociation corporelles, et jouer sans filet entre rire et profondeur.',
+    status: 'Stage Mars 2027',
+    maxSpots: 10,
+    sortOrder: 1,
+  },
+  {
     slug: 'begles',
     city: 'Bègles',
     dept: '33',
