@@ -24,16 +24,16 @@ export const SITE_DATA = {
         { role: 'Mise en scène', name: 'Maria Aguirre' },
         { role: 'Direction d’acteur', name: 'Stéphanie Djaudi-Guiraudon' },
       ],
-      heroImage: '../assets/img/une-ombre-spotlight.webp',
+      heroImage: './assets/img/une-ombre-spotlight.webp',
       gallery: [
-        '../assets/img/une-ombre-spotlight.webp',
-        '../assets/img/une-ombre-stage.webp',
-        '../assets/img/une-ombre-4.webp',
-        '../assets/img/une-ombre-bw.jpg',
-        '../assets/img/une-ombre-3.webp',
-        '../assets/img/une-ombre-5.webp',
+        './assets/img/une-ombre-spotlight.webp',
+        './assets/img/une-ombre-stage.webp',
+        './assets/img/une-ombre-4.webp',
+        './assets/img/une-ombre-bw.jpg',
+        './assets/img/une-ombre-3.webp',
+        './assets/img/une-ombre-5.webp',
       ],
-      pressPdf: '../assets/docs/dossier-presse-une-ombre-qui-marche.pdf',
+      pressPdf: './assets/docs/dossier-presse-une-ombre-qui-marche.pdf',
       teaserYoutubeId: '3hCh3oIrPfQ',
       interviewYoutubeId: 'kaHXZL9B19k',
       nextDate: { date: '1er Mai 2026', place: 'Boulogne-sur-Gesse' },
@@ -61,14 +61,14 @@ export const SITE_DATA = {
         { role: 'Direction d’acteur', name: 'Aurore Dinercé' },
         { role: 'Mise en scène', name: 'Compagnie Colpo Di Scena' },
       ],
-      heroImage: '../assets/img/richard3-duo.jpg',
+      heroImage: './assets/img/richard3-duo.jpg',
       gallery: [
-        '../assets/img/richard3-duo.jpg',
-        '../assets/img/richard3-fight.jpg',
-        '../assets/img/richard3-flack.jpg',
-        '../assets/img/richard3-jimmy.jpg',
+        './assets/img/richard3-duo.jpg',
+        './assets/img/richard3-fight.jpg',
+        './assets/img/richard3-flack.jpg',
+        './assets/img/richard3-jimmy.jpg',
       ],
-      pressPdf: '../assets/docs/dossier-artistique-richard-iii.pdf',
+      pressPdf: './assets/docs/dossier-artistique-richard-iii.pdf',
       history: [
         { date: '2026 / 2027', place: 'Recherche lieux de résidence & partenaires', detail: 'Production en cours' },
         { date: 'Mars / Avril 2026', place: 'Théâtre du Fard, Saint-Jory', detail: 'Résidence plateau & écriture' },
@@ -97,7 +97,7 @@ export const SITE_DATA = {
       ],
       summary:
         'Affiner la construction de votre personnage clownesque, expérimenter le solo et explorer les dynamiques de duo : autorité, pouvoir, écoute et rupture.',
-      image: '../assets/img/atelier-capbreton.webp',
+      image: './assets/img/atelier-capbreton.webp',
       status: 'Ouvert 2026–2027',
     },
     {
@@ -116,7 +116,7 @@ export const SITE_DATA = {
       ],
       summary:
         'Un voyage ludique, sincère et profond au cœur du jeu clownesque : le nez rouge comme masque qui révèle, l’art du flop, le corps et l’improvisation.',
-      image: '../assets/img/atelier-capbreton.webp',
+      image: './assets/img/atelier-capbreton.webp',
       status: 'Ouvert 2026–2027',
     },
     {
@@ -141,7 +141,7 @@ export const SITE_DATA = {
       ],
       summary:
         'À la croisée du jeu scénique et de l’exploration de soi : spontanéité, accueil des émotions, lâcher-prise et présence dans un cadre bienveillant.',
-      image: '../assets/img/atelier-castelginest.webp',
+      image: './assets/img/atelier-castelginest.webp',
       status: 'Ouvert 2026–2027',
     },
     {
@@ -157,7 +157,7 @@ export const SITE_DATA = {
       dates: ['Saison 2026–2027 — Inscriptions auprès du Théâtre du Fard'],
       summary:
         'Pratique régulière du clown de théâtre pour construire un répertoire de jeu, affiner l’écoute collective et préparer des sorties de scène.',
-      image: '../assets/img/une-ombre-stage.webp',
+      image: './assets/img/une-ombre-stage.webp',
       status: 'Partenaire',
     },
     {
@@ -173,7 +173,7 @@ export const SITE_DATA = {
       dates: ['Pas de cours réguliers en 2026–2027'],
       summary:
         'Les vendredis soir à la Maison du Sequé font une pause pour la saison 2026–2027. Contactez-nous pour être informé de la reprise ou des stages ponctuels au Pays Basque.',
-      image: '../assets/img/une-ombre-3.webp',
+      image: './assets/img/une-ombre-3.webp',
       status: 'En pause 2026–2027',
     },
   ],
@@ -225,7 +225,7 @@ export const SITE_DATA = {
     {
       name: 'Sylvain Legardeur',
       role: 'Comédien, Clown & Pédagogue',
-      image: '../assets/img/team-sylvain.avif',
+      image: './assets/img/team-sylvain.avif',
       bio: 'Anime depuis plus de 20 ans des ateliers théâtre, improvisation, théâtre-clown et expression corporelle. Psychologue de l’Éducation nationale depuis 2001, il place le mouvement et le jeu au cœur de l’autonomie créative.',
       quote: '« C’est en jouant et seulement en jouant que l’enfant ou l’adulte est capable d’être créatif. » — Winnicott',
       training: 'Cie Nez à Nez, Mario Gonzalez, Thomas Leabhart (Mime corporel), Claire Heggen & Yves Marc (Théâtre du Mouvement), Jean-Claude Cotillard (Burlesque).',
@@ -233,7 +233,7 @@ export const SITE_DATA = {
     {
       name: 'Felicia Moreno',
       role: 'Comédienne & Clown en milieu de soins',
-      image: '../assets/img/team-felicia.jpg',
+      image: './assets/img/team-felicia.jpg',
       bio: 'Clown en milieu de soins certifiée par le Bataclown, elle intervient en EHPAD, hôpitaux et maisons seniors. Certifiée « P’tibou Relax » (EIBE) et animatrice socio-culturelle, elle accompagne enfants et adultes dans l’expression des émotions.',
       quote: '« Le clown est un art qui rapproche les humains, allège les souffrances et ouvre des parenthèses de joie. »',
       training: 'Certification Bataclown (clown en milieu de soins), Certification P’tibou Relax (EIBE Launaguet).',
@@ -241,7 +241,7 @@ export const SITE_DATA = {
     {
       name: 'Romain Faccini',
       role: 'Artiste associé · Comédien & Auteur',
-      image: '../assets/img/team-romain.jpg',
+      image: './assets/img/team-romain.jpg',
       bio: 'Formé au clown et au théâtre contemporain à Toulouse puis en formation approfondie 3 ans au Théâtre des Chimères à Biarritz. Co-interprète de « Richard 3 » et animateur au Théâtre du Fard.',
       quote: '« Une direction d’acteur fondée sur l’engagement corporel, la musicalité du mouvement et la sincérité du jeu. »',
       training: 'Théâtre des Chimères (Biarritz), Académie des Arts du Mime et du Geste (Périgueux), Yves Marc, Bruno Krief.',

@@ -33,12 +33,11 @@ jobs:
           from pathlib import Path
           root = Path(".")
           missing = []
-          for html_file in [root/"index.html", root/"v1/index.html", root/"v2/index.html", root/"v3/index.html", root/"assets/js/site-data.js"]:
+          for html_file in [root/"index.html", root/"assets/js/site-data.js"]:
               if not html_file.exists(): continue
               txt = html_file.read_text(encoding="utf-8")
               for m in re.findall(r"(?:\.\./|\./)assets/[^\x27\"\s<>]+", txt):
-                  base = root / "v1" if html_file.name == "site-data.js" else html_file.parent
-                  target = (base / m).resolve()
+                  target = (root / m).resolve()
                   if not target.exists():
                       missing.append((str(html_file), m))
           assert not missing, f"Missing assets: {missing}"
