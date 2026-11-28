@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getDb } from '@/db';
 import { inquiries } from '@/db/schema';
+import { escapeHtml, sendNotificationEmail } from '@/lib/mailer';
 
 const inquirySchema = z.object({
   fullName: z.string().trim().min(2, 'Nom requis').max(120),
@@ -24,25 +25,62 @@ export async function POST(request: Request) {
       );
     }
 
+    const d = parsed.data;
     const db = getDb();
     const [created] = await db
       .insert(inquiries)
       .values({
-        fullName: parsed.data.fullName,
-        email: parsed.data.email,
-        phone: parsed.data.phone,
-        organization: parsed.data.organization,
-        subject: parsed.data.subject,
-        message: parsed.data.message,
-        newsletterOptIn: parsed.data.newsletterOptIn,
+        fullName: d.fullName,
+        email: d.email,
+        phone: d.phone,
+        organization: d.organization,
+        subject: d.subject,
+        message: d.message,
+        newsletterOptIn: d.newsletterOptIn,
         status: 'new',
       })
       .returning({ id: inquiries.id });
 
+    const emailResult = await sendNotificationEmail({
+      subject: `[Colpo Di Scena] ${d.subject} — ${d.fullName}`,
+      replyTo: d.email,
+      text: [
+        `Nouvelle demande reçue depuis colpodiscena.fr (#${created.id})`,
+        ``,
+        `Nom : ${d.fullName}`,
+        `Email : ${d.email}`,
+        d.phone ? `Téléphone : ${d.phone}` : null,
+        d.organization ? `Structure / Entreprise : ${d.organization}` : null,
+        `Objet : ${d.subject}`,
+        `Newsletter : ${d.newsletterOptIn ? 'Oui' : 'Non'}`,
+        ``,
+        `Message :`,
+        d.message,
+      ]
+        .filter((l) => l !== null)
+        .join('\n'),
+      html: `
+        <div style="font-family:sans-serif;max-width:600px;line-height:1.6;color:#1b181d">
+          <h2 style="color:#d62839;margin-bottom:8px">Nouvelle demande — Colpo Di Scena</h2>
+          <p style="margin:0 0 16px;color:#666">Enregistrée en base (#${created.id})</p>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:16px">
+            <tr><td style="padding:6px 0;font-weight:700;width:150px">Nom</td><td>${escapeHtml(d.fullName)}</td></tr>
+            <tr><td style="padding:6px 0;font-weight:700">Email</td><td><a href="mailto:${escapeHtml(d.email)}">${escapeHtml(d.email)}</a></td></tr>
+            ${d.phone ? `<tr><td style="padding:6px 0;font-weight:700">Téléphone</td><td>${escapeHtml(d.phone)}</td></tr>` : ''}
+            ${d.organization ? `<tr><td style="padding:6px 0;font-weight:700">Structure</td><td>${escapeHtml(d.organization)}</td></tr>` : ''}
+            <tr><td style="padding:6px 0;font-weight:700">Objet</td><td>${escapeHtml(d.subject)}</td></tr>
+            <tr><td style="padding:6px 0;font-weight:700">Newsletter</td><td>${d.newsletterOptIn ? 'Oui' : 'Non'}</td></tr>
+          </table>
+          <div style="background:#f6f3ef;padding:14px 16px;border-radius:8px;white-space:pre-wrap">${escapeHtml(d.message)}</div>
+        </div>
+      `,
+    });
+
     return NextResponse.json(
       {
         id: created.id,
-        message: 'Merci ! Votre message a bien été enregistré par la Compagnie Colpo Di Scena.',
+        emailSent: emailResult.sent,
+        message: 'Merci ! Votre message a bien été enregistré et transmis à la Compagnie Colpo Di Scena.',
       },
       { status: 201 }
     );

@@ -3,6 +3,7 @@ import { desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb } from '@/db';
 import { reviews } from '@/db/schema';
+import { escapeHtml, sendNotificationEmail } from '@/lib/mailer';
 
 const reviewSchema = z.object({
   authorName: z.string().trim().min(2, 'Nom trop court').max(80),
@@ -46,18 +47,44 @@ export async function POST(request: Request) {
       );
     }
 
+    const d = parsed.data;
     const db = getDb();
     const [created] = await db
       .insert(reviews)
       .values({
-        authorName: parsed.data.authorName,
-        authorEmail: parsed.data.authorEmail || '',
-        showTitle: parsed.data.showTitle,
-        rating: parsed.data.rating,
-        quote: parsed.data.quote,
+        authorName: d.authorName,
+        authorEmail: d.authorEmail || '',
+        showTitle: d.showTitle,
+        rating: d.rating,
+        quote: d.quote,
         status: 'pending',
       })
       .returning({ id: reviews.id });
+
+    await sendNotificationEmail({
+      subject: `[Nouvel Avis ★${d.rating}/5] ${d.showTitle} — ${d.authorName}`,
+      replyTo: d.authorEmail || undefined,
+      text: [
+        `Nouvel avis spectateur en attente de modération (#${created.id})`,
+        ``,
+        `Auteur : ${d.authorName}${d.authorEmail ? ` (${d.authorEmail})` : ''}`,
+        `Spectacle : ${d.showTitle}`,
+        `Note : ${d.rating}/5`,
+        ``,
+        `Témoignage :`,
+        d.quote,
+        ``,
+        `Valider dans l’admin : https://colpodiscena.vercel.app/admin`,
+      ].join('\n'),
+      html: `
+        <div style="font-family:sans-serif;max-width:600px;line-height:1.6;color:#1b181d">
+          <h2 style="color:#d62839;margin-bottom:8px">Nouvel avis spectateur (${'★'.repeat(d.rating)})</h2>
+          <p><strong>${escapeHtml(d.authorName)}</strong> sur <em>${escapeHtml(d.showTitle)}</em></p>
+          <blockquote style="background:#f6f3ef;padding:14px 16px;border-left:4px solid #d62839;margin:12px 0;white-space:pre-wrap">${escapeHtml(d.quote)}</blockquote>
+          <p><a href="https://colpodiscena.vercel.app/admin">Approuver ou modérer dans l’administration →</a></p>
+        </div>
+      `,
+    });
 
     return NextResponse.json(
       {
