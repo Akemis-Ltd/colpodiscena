@@ -254,7 +254,7 @@ export default function HomeClient({
           <nav className={`nav-links ${navOpen ? 'open' : ''}`} aria-label="Navigation principale">
             <a href="#spectacles" onClick={() => setNavOpen(false)}>Spectacles</a>
             <a href="#ateliers" onClick={() => setNavOpen(false)}>Ateliers &amp; Stages</a>
-            <a href="#interventions" onClick={() => setNavOpen(false)}>Entreprise &amp; Soins</a>
+            <a href="#interventions" onClick={() => setNavOpen(false)}>Entreprises &amp; Hôpitaux</a>
             <a href="#equipe" onClick={() => setNavOpen(false)}>La Compagnie</a>
             <a
               href="#contact"
