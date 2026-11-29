@@ -1,64 +1,129 @@
 import { asc, count, desc, eq } from 'drizzle-orm';
 import { getDb, isDbConfigured } from '@/db';
-import { reviews, tourDates, workshopRegistrations, workshops } from '@/db/schema';
 import {
+  reviews,
+  shows,
+  siteSettings,
+  teamMembers,
+  tourDates,
+  workshopRegistrations,
+  workshops,
+} from '@/db/schema';
+import {
+  DEFAULT_SITE_SETTINGS,
   INITIAL_REVIEWS,
   INITIAL_TOUR_DATES,
   INITIAL_WORKSHOPS,
+  SHOWS,
+  TEAM,
+  type ShowItem,
+  type SiteContentSettings,
 } from '@/lib/content';
 import HomeClient, {
   type PublicReview,
+  type PublicTeamMember,
   type PublicTourDate,
   type PublicWorkshop,
 } from '@/components/HomeClient';
 
 export const dynamic = 'force-dynamic';
 
+function fallbackData() {
+  return {
+    settings: DEFAULT_SITE_SETTINGS,
+    showList: SHOWS,
+    teamList: TEAM.map((t, i) => ({ id: i + 1, ...t })),
+    upcomingDates: INITIAL_TOUR_DATES.map((d, i) => ({ id: i + 1, ...d })),
+    approvedReviews: INITIAL_REVIEWS.map((r, i) => ({ id: i + 1, ...r })),
+    workshopList: INITIAL_WORKSHOPS.map((w, i) => ({
+      id: i + 1,
+      ...w,
+      registrationLinks: w.registrationLinks ?? [],
+      image: ('image' in w ? w.image : '') ?? '',
+      registeredCount: 0,
+    })),
+  };
+}
+
 async function loadSiteData(): Promise<{
+  settings: SiteContentSettings;
+  showList: ShowItem[];
+  teamList: PublicTeamMember[];
   upcomingDates: PublicTourDate[];
   approvedReviews: PublicReview[];
   workshopList: PublicWorkshop[];
 }> {
-  if (!isDbConfigured()) {
-    return {
-      upcomingDates: INITIAL_TOUR_DATES.map((d, i) => ({ id: i + 1, ...d })),
-      approvedReviews: INITIAL_REVIEWS.map((r, i) => ({ id: i + 1, ...r })),
-      workshopList: INITIAL_WORKSHOPS.map((w, i) => ({
-        id: i + 1,
-        ...w,
-        registrationLinks: w.registrationLinks ?? [],
-        image: ('image' in w ? w.image : '') ?? '',
-        registeredCount: 0,
-      })),
-    };
-  }
+  if (!isDbConfigured()) return fallbackData();
 
   try {
     const db = getDb();
-    const [dbDates, dbReviews, dbWorkshops, regCounts] = await Promise.all([
-      db
-        .select()
-        .from(tourDates)
-        .where(eq(tourDates.isUpcoming, true))
-        .orderBy(asc(tourDates.eventDateIso), desc(tourDates.createdAt)),
-      db
-        .select()
-        .from(reviews)
-        .where(eq(reviews.status, 'approved'))
-        .orderBy(desc(reviews.createdAt)),
-      db.select().from(workshops).orderBy(asc(workshops.sortOrder)),
-      db
-        .select({
-          workshopId: workshopRegistrations.workshopId,
-          total: count(),
-        })
-        .from(workshopRegistrations)
-        .groupBy(workshopRegistrations.workshopId),
-    ]);
+    const [dbSettings, dbShows, dbTeam, dbDates, dbReviews, dbWorkshops, regCounts] =
+      await Promise.all([
+        db.select().from(siteSettings).where(eq(siteSettings.key, 'main')).limit(1),
+        db.select().from(shows).orderBy(asc(shows.sortOrder), asc(shows.id)),
+        db.select().from(teamMembers).orderBy(asc(teamMembers.sortOrder), asc(teamMembers.id)),
+        db
+          .select()
+          .from(tourDates)
+          .where(eq(tourDates.isUpcoming, true))
+          .orderBy(asc(tourDates.eventDateIso), desc(tourDates.createdAt)),
+        db
+          .select()
+          .from(reviews)
+          .where(eq(reviews.status, 'approved'))
+          .orderBy(desc(reviews.createdAt)),
+        db.select().from(workshops).orderBy(asc(workshops.sortOrder), asc(workshops.id)),
+        db
+          .select({
+            workshopId: workshopRegistrations.workshopId,
+            total: count(),
+          })
+          .from(workshopRegistrations)
+          .groupBy(workshopRegistrations.workshopId),
+      ]);
 
     const countMap = new Map(regCounts.map((r) => [r.workshopId, Number(r.total)]));
+    const mergedSettings: SiteContentSettings = {
+      ...DEFAULT_SITE_SETTINGS,
+      ...((dbSettings[0]?.value ?? {}) as Partial<SiteContentSettings>),
+    };
+
+    const showList: ShowItem[] =
+      dbShows.length > 0
+        ? dbShows.map((s) => ({
+            id: s.slug,
+            title: s.title,
+            status: s.status,
+            format: s.format,
+            audience: s.audience,
+            pitch: s.pitch,
+            note: s.note || undefined,
+            credits: s.credits,
+            heroImage: s.heroImage || '/assets/img/une-ombre-spotlight.webp',
+            gallery: s.gallery,
+            pressPdf: s.pressPdf,
+            teaserYoutubeId: s.teaserYoutubeId || undefined,
+            history: s.history,
+          }))
+        : SHOWS;
+
+    const teamList: PublicTeamMember[] =
+      dbTeam.length > 0
+        ? dbTeam.map((t) => ({
+            id: t.id,
+            name: t.name,
+            role: t.role,
+            image: t.image,
+            bio: t.bio,
+            quote: t.quote,
+            training: t.training,
+          }))
+        : TEAM.map((t, i) => ({ id: i + 1, ...t }));
 
     return {
+      settings: mergedSettings,
+      showList,
+      teamList,
       upcomingDates:
         dbDates.length > 0
           ? dbDates.map((d) => ({
@@ -106,32 +171,27 @@ async function loadSiteData(): Promise<{
           : INITIAL_WORKSHOPS.map((w, i) => ({
               id: i + 1,
               ...w,
+              registrationLinks: w.registrationLinks ?? [],
+              image: ('image' in w ? w.image : '') ?? '',
               registeredCount: 0,
             })),
     };
   } catch (err) {
     console.error('Falling back to initial content:', err);
-    return {
-      upcomingDates: INITIAL_TOUR_DATES.map((d, i) => ({ id: i + 1, ...d })),
-      approvedReviews: INITIAL_REVIEWS.map((r, i) => ({ id: i + 1, ...r })),
-      workshopList: INITIAL_WORKSHOPS.map((w, i) => ({
-        id: i + 1,
-        ...w,
-        registrationLinks: w.registrationLinks ?? [],
-        image: ('image' in w ? w.image : '') ?? '',
-        registeredCount: 0,
-      })),
-    };
+    return fallbackData();
   }
 }
 
 export default async function HomePage() {
-  const { upcomingDates, approvedReviews, workshopList } = await loadSiteData();
+  const data = await loadSiteData();
   return (
     <HomeClient
-      upcomingDates={upcomingDates}
-      approvedReviews={approvedReviews}
-      workshops={workshopList}
+      settings={data.settings}
+      shows={data.showList}
+      team={data.teamList}
+      upcomingDates={data.upcomingDates}
+      approvedReviews={data.approvedReviews}
+      workshops={data.workshopList}
     />
   );
 }

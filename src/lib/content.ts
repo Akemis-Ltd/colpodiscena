@@ -1,3 +1,62 @@
+export interface SiteContentSettings {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroTitleAccent: string;
+  heroLead: string;
+  heroImage: string;
+  heroYoutubeId: string;
+  brandSubtitle: string;
+  phone: string;
+  email: string;
+  address: string;
+  regions: string;
+  instagram: string;
+  facebook: string;
+  entrepriseTitle: string;
+  entrepriseLead: string;
+  entrepriseImage: string;
+  entreprisePoints: string[];
+  soinsTitle: string;
+  soinsLead: string;
+  soinsImage: string;
+  soinsPoints: string[];
+}
+
+export const DEFAULT_SITE_SETTINGS: SiteContentSettings = {
+  heroEyebrow: 'Compagnie Colpo Di Scena · Coup de Théâtre',
+  heroTitle: 'Le plus petit masque du monde,',
+  heroTitleAccent: 'en pleine lumière.',
+  heroLead:
+    'À la croisée de Shakespeare et du clown contemporain, la Compagnie Colpo Di Scena crée des spectacles tout public, anime des ateliers en Nouvelle-Aquitaine et Occitanie, et intervient en entreprise comme en milieu de soins.',
+  heroImage: '/assets/img/une-ombre-spotlight.webp',
+  heroYoutubeId: '3hCh3oIrPfQ',
+  brandSubtitle: 'Coup de Théâtre · Clown · Formations',
+  phone: '07 56 81 83 04',
+  email: 'colpodiscena.pro@gmail.com',
+  address: 'Association Compagnie Colpo Di Scena — 37 Chemin de Lestanquet, 64100 Bayonne',
+  regions: 'Pays Basque (64) · Landes (40) · Bordeaux (33) · Toulouse / Occitanie (31)',
+  instagram: 'https://www.instagram.com/colpo.discena/',
+  facebook: 'https://www.facebook.com/profile.php?id=61565151415742',
+  entrepriseTitle: 'Cohésion d’équipe & prise de parole par le jeu',
+  entrepriseLead:
+    'Nous concevons une ingénierie pédagogique sur-mesure (modules de 6h à 12h en inter ou intra, 6 à 12 participants, sans prérequis) pour libérer la parole et prévenir les risques psychosociaux.',
+  entrepriseImage: '/assets/img/entreprise-duo.webp',
+  entreprisePoints: [
+    'Atelier Improvisation-Clown (12h) : posture, présence, écoute active et accompagnement au changement.',
+    'Atelier Jeux de Rôle (6h) : changer son regard sur l’autre, gérer les conflits avec recul et créativité face à l’imprévu.',
+    'Spectacle sur-mesure : restitution humoristique et sensible de vos enjeux d’entreprise.',
+  ],
+  soinsTitle: 'Des visites artistiques, pas de simples animations',
+  soinsLead:
+    'En lien étroit avec les équipes médico-soignantes (briefing avant visite, débriefing après), nos duos de clowns certifiés créent une relation d’improvisation authentique où chaque patient devient acteur de l’instant.',
+  soinsImage: '/assets/img/soins-duo.webp',
+  soinsPoints: [
+    'Offrir des moments de relation privilégiée et alléger les souffrances par le jeu et l’imaginaire.',
+    'Créer des repères joyeux partagés entre patients, résidents, familles et soignants.',
+    'Protocole d’intervention sur-mesure établi avec la direction et l’équipe de soins.',
+  ],
+};
+
 export interface ShowItem {
   id: string;
   title: string;

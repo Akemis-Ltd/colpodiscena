@@ -2,7 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { BRAND, SHOWS, TEAM, type ShowItem } from '@/lib/content';
+import { type ShowItem, type SiteContentSettings } from '@/lib/content';
+
+export interface PublicTeamMember {
+  id: number;
+  name: string;
+  role: string;
+  image: string;
+  bio: string;
+  quote: string;
+  training: string;
+}
 
 export interface PublicTourDate {
   id: number;
@@ -44,6 +54,9 @@ export interface PublicWorkshop {
 }
 
 interface HomeClientProps {
+  settings: SiteContentSettings;
+  shows: ShowItem[];
+  team: PublicTeamMember[];
   upcomingDates: PublicTourDate[];
   approvedReviews: PublicReview[];
   workshops: PublicWorkshop[];
@@ -66,6 +79,9 @@ function attachLightDismissFallback(dialog: HTMLDialogElement | null) {
 }
 
 export default function HomeClient({
+  settings,
+  shows,
+  team,
   upcomingDates,
   approvedReviews,
   workshops,
@@ -127,7 +143,7 @@ export default function HomeClient({
     activeCity === 'Tous' ? workshops : workshops.filter((w) => w.city === activeCity);
 
   function openShowModal(showId: string) {
-    const found = SHOWS.find((s) => s.id === showId) ?? null;
+    const found = shows.find((s) => s.id === showId) ?? null;
     if (!found) return;
     setActiveShow(found);
     showDialogRef.current?.showModal();
@@ -248,7 +264,7 @@ export default function HomeClient({
             <span className="brand-nose" aria-hidden="true" />
             <span>
               <span className="brand-name">Colpo Di Scena</span>
-              <span className="brand-sub">{BRAND.subtitle}</span>
+              <span className="brand-sub">{settings.brandSubtitle}</span>
             </span>
           </a>
           <nav className={`nav-links ${navOpen ? 'open' : ''}`} aria-label="Navigation principale">
@@ -282,8 +298,8 @@ export default function HomeClient({
         <section className="hero">
           <div className="hero-media">
             <img
-              src="/assets/img/une-ombre-spotlight.webp"
-              alt="Sylvain Legardeur en Flack dans Une Ombre Qui Marche, sous les projecteurs"
+              src={settings.heroImage}
+              alt="Compagnie Colpo Di Scena sur scène"
               fetchPriority="high"
               width={1920}
               height={1280}
@@ -291,13 +307,11 @@ export default function HomeClient({
           </div>
           <div className="container hero-content">
             <div>
-              <span className="eyebrow">Compagnie Colpo Di Scena · Coup de Théâtre</span>
+              <span className="eyebrow">{settings.heroEyebrow}</span>
               <h1>
-                Le plus petit masque du monde, <em>en pleine lumière.</em>
+                {settings.heroTitle} <em>{settings.heroTitleAccent}</em>
               </h1>
-              <p className="hero-lead">
-                À la croisée de Shakespeare et du clown contemporain, la Compagnie Colpo Di Scena crée des spectacles tout public, anime des ateliers en Nouvelle-Aquitaine et Occitanie, et intervient en entreprise comme en milieu de soins.
-              </p>
+              <p className="hero-lead">{settings.heroLead}</p>
               <div className="hero-actions">
                 <a href="#spectacles" className="btn btn-primary">
                   Découvrir nos spectacles
@@ -393,7 +407,7 @@ export default function HomeClient({
               </p>
             </div>
             <div className="shows-grid">
-              {SHOWS.map((s) => (
+              {shows.map((s) => (
                 <article key={s.id} className="show-card reveal">
                   <div className="show-poster">
                     <img src={s.heroImage} alt={s.title} loading="lazy" width={900} height={560} />
@@ -632,7 +646,7 @@ export default function HomeClient({
               {activeTab === 'entreprise' ? (
                 <div className="tab-panel" role="tabpanel">
                   <img
-                    src="/assets/img/entreprise-duo.webp"
+                    src={settings.entrepriseImage}
                     alt="Duo de clowns en intervention entreprise"
                     loading="lazy"
                     width={1000}
@@ -641,21 +655,13 @@ export default function HomeClient({
                   <div>
                     <span className="eyebrow">Team Building · Éloquence · Jeux de rôle</span>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', margin: '0 0 0.8rem' }}>
-                      Cohésion d’équipe &amp; prise de parole par le jeu
+                      {settings.entrepriseTitle}
                     </h3>
-                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>
-                      Nous concevons une ingénierie pédagogique sur-mesure (modules de 6h à 12h en inter ou intra, 6 à 12 participants, sans prérequis) pour libérer la parole et prévenir les risques psychosociaux.
-                    </p>
+                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>{settings.entrepriseLead}</p>
                     <ul className="feature-list">
-                      <li>
-                        <strong>Atelier Improvisation-Clown (12h) :</strong> posture, présence, écoute active et accompagnement au changement.
-                      </li>
-                      <li>
-                        <strong>Atelier Jeux de Rôle (6h) :</strong> changer son regard sur l’autre, gérer les conflits avec recul et créativité face à l’imprévu.
-                      </li>
-                      <li>
-                        <strong>Spectacle sur-mesure :</strong> restitution humoristique et sensible de vos enjeux d’entreprise.
-                      </li>
+                      {settings.entreprisePoints.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
                     </ul>
                     <a
                       href="#contact"
@@ -669,7 +675,7 @@ export default function HomeClient({
               ) : (
                 <div className="tab-panel" role="tabpanel">
                   <img
-                    src="/assets/img/soins-duo.webp"
+                    src={settings.soinsImage}
                     alt="Duo de clowns en milieu de soins"
                     loading="lazy"
                     width={1000}
@@ -678,15 +684,13 @@ export default function HomeClient({
                   <div>
                     <span className="eyebrow">Hôpital · EHPAD · Maison Senior</span>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', margin: '0 0 0.8rem' }}>
-                      Des visites artistiques, pas de simples animations
+                      {settings.soinsTitle}
                     </h3>
-                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>
-                      En lien étroit avec les équipes médico-soignantes (briefing avant visite, débriefing après), nos duos de clowns certifiés créent une relation d’improvisation authentique où chaque patient devient acteur de l’instant.
-                    </p>
+                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>{settings.soinsLead}</p>
                     <ul className="feature-list">
-                      <li>Offrir des moments de relation privilégiée et alléger les souffrances par le jeu et l’imaginaire.</li>
-                      <li>Créer des repères joyeux partagés entre patients, résidents, familles et soignants.</li>
-                      <li>Protocole d’intervention sur-mesure établi avec la direction et l’équipe de soins.</li>
+                      {settings.soinsPoints.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
                     </ul>
                     <a
                       href="#contact"
@@ -715,8 +719,8 @@ export default function HomeClient({
               </p>
             </div>
             <div className="team-grid">
-              {TEAM.map((t) => (
-                <article key={t.name} className="team-card reveal">
+              {team.map((t) => (
+                <article key={t.id} className="team-card reveal">
                   <div className="team-photo">
                     <img src={t.image} alt={t.name} loading="lazy" width={600} height={450} />
                   </div>
@@ -750,26 +754,26 @@ export default function HomeClient({
                 <div className="contact-info-list">
                   <div className="contact-item">
                     <span>Téléphone</span>
-                    <a href={BRAND.phoneHref}>
-                      <strong>{BRAND.phone}</strong>
+                    <a href={`tel:${settings.phone.replace(/\s+/g, '')}`}>
+                      <strong>{settings.phone}</strong>
                     </a>
                   </div>
                   <div className="contact-item">
                     <span>Courriel</span>
-                    <a href={`mailto:${BRAND.email}`}>
-                      <strong>{BRAND.email}</strong>
+                    <a href={`mailto:${settings.email}`}>
+                      <strong>{settings.email}</strong>
                     </a>
                   </div>
                   <div className="contact-item">
                     <span>Zone d’intervention</span>
-                    {BRAND.regions}
+                    {settings.regions}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <a href={settings.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                     Instagram
                   </a>
-                  <a href={BRAND.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                     Facebook
                   </a>
                 </div>
@@ -842,7 +846,7 @@ export default function HomeClient({
 
       <footer>
         <div className="container footer-inner">
-          <div>© 2026 {BRAND.address}</div>
+          <div>© 2026 {settings.address}</div>
           <div className="footer-links">
             <Link href="/intranet">Espace Intranet</Link>
             <Link href="/admin">Administration</Link>
@@ -978,7 +982,7 @@ export default function HomeClient({
           {videoOpen && (
             <iframe
               className="video-embed"
-              src="https://www.youtube.com/embed/3hCh3oIrPfQ?autoplay=1&rel=0"
+              src={`https://www.youtube.com/embed/${settings.heroYoutubeId || '3hCh3oIrPfQ'}?autoplay=1&rel=0`}
               title="Teaser Une Ombre Qui Marche"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

@@ -8,6 +8,46 @@ import {
   jsonb,
 } from 'drizzle-orm/pg-core';
 
+export const siteSettings = pgTable('site_settings', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').$type<Record<string, unknown>>().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const shows = pgTable('shows', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  title: text('title').notNull(),
+  status: text('status').notNull().default('En tournée'),
+  format: text('format').notNull().default(''),
+  audience: text('audience').notNull().default('Tout public'),
+  pitch: text('pitch').notNull().default(''),
+  note: text('note').notNull().default(''),
+  credits: jsonb('credits').$type<{ role: string; name: string }[]>().notNull().default([]),
+  heroImage: text('hero_image').notNull().default(''),
+  gallery: jsonb('gallery').$type<string[]>().notNull().default([]),
+  pressPdf: text('press_pdf').notNull().default(''),
+  teaserYoutubeId: text('teaser_youtube_id').notNull().default(''),
+  history: jsonb('history')
+    .$type<{ date: string; place: string; detail: string }[]>()
+    .notNull()
+    .default([]),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const teamMembers = pgTable('team_members', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  role: text('role').notNull(),
+  image: text('image').notNull().default(''),
+  bio: text('bio').notNull().default(''),
+  quote: text('quote').notNull().default(''),
+  training: text('training').notNull().default(''),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
 export const tourDates = pgTable('tour_dates', {
   id: serial('id').primaryKey(),
   showSlug: text('show_slug').notNull(),

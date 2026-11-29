@@ -2,57 +2,195 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import MediaUploadInput from '@/components/MediaUploadInput';
+import type { SiteContentSettings } from '@/lib/content';
+
+interface ShowRow {
+  id: number;
+  slug: string;
+  title: string;
+  status: string;
+  format: string;
+  audience: string;
+  pitch: string;
+  note: string;
+  credits: { role: string; name: string }[];
+  heroImage: string;
+  gallery: string[];
+  pressPdf: string;
+  teaserYoutubeId: string;
+  history: { date: string; place: string; detail: string }[];
+  sortOrder: number;
+}
+
+interface WorkshopRow {
+  id: number;
+  slug: string;
+  city: string;
+  dept: string;
+  region: string;
+  title: string;
+  level: string;
+  venue: string;
+  schedule: string;
+  price: string;
+  dates: string[];
+  registrationLinks: { label: string; url: string }[];
+  summary: string;
+  image: string;
+  status: string;
+  maxSpots: number;
+  sortOrder: number;
+}
+
+interface TeamRow {
+  id: number;
+  name: string;
+  role: string;
+  image: string;
+  bio: string;
+  quote: string;
+  training: string;
+  sortOrder: number;
+}
+
+interface TourDateRow {
+  id: number;
+  showSlug: string;
+  showTitle: string;
+  eventDateLabel: string;
+  eventDateIso: string | null;
+  city: string;
+  venue: string;
+  details: string;
+  bookingUrl: string;
+  isUpcoming: boolean;
+}
+
+interface RegistrationRow {
+  id: number;
+  workshopId: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  selectedDates: string;
+  notes: string;
+  status: string;
+  workshopCity: string | null;
+  workshopTitle: string | null;
+  createdAt: string;
+}
+
+interface ReviewRow {
+  id: number;
+  authorName: string;
+  authorEmail: string;
+  showTitle: string;
+  rating: number;
+  quote: string;
+  status: string;
+  createdAt: string;
+}
+
+interface InquiryRow {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  organization: string;
+  subject: string;
+  message: string;
+  newsletterOptIn: boolean;
+  status: string;
+  createdAt: string;
+}
 
 interface AdminPayload {
-  reviews: {
-    id: number;
-    authorName: string;
-    authorEmail: string;
-    showTitle: string;
-    rating: number;
-    quote: string;
-    status: string;
-    createdAt: string;
-  }[];
-  registrations: {
-    id: number;
-    fullName: string;
-    email: string;
-    phone: string;
-    selectedDates: string;
-    notes: string;
-    status: string;
-    workshopCity: string | null;
-    workshopTitle: string | null;
-    createdAt: string;
-  }[];
-  inquiries: {
-    id: number;
-    fullName: string;
-    email: string;
-    phone: string;
-    organization: string;
-    subject: string;
-    message: string;
-    newsletterOptIn: boolean;
-    createdAt: string;
-  }[];
-  tourDates: {
-    id: number;
-    showTitle: string;
-    eventDateLabel: string;
-    city: string;
-    venue: string;
-    details: string;
-  }[];
+  settings: SiteContentSettings;
+  shows: ShowRow[];
+  team: TeamRow[];
+  tourDates: TourDateRow[];
+  workshops: WorkshopRow[];
+  registrations: RegistrationRow[];
+  reviews: ReviewRow[];
+  inquiries: InquiryRow[];
 }
+
+type AdminTab = 'workshops' | 'shows' | 'registrations' | 'reviews' | 'inquiries' | 'content';
+
+function downloadCsv(filename: string, headers: string[], rows: string[][]) {
+  const esc = (v: string) => `"${String(v ?? '').replaceAll('"', '""')}"`;
+  const csv = [headers.map(esc).join(';'), ...rows.map((r) => r.map(esc).join(';'))].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+const EMPTY_WORKSHOP: Omit<WorkshopRow, 'id'> = {
+  slug: '',
+  city: '',
+  dept: '31',
+  region: 'Haute-Garonne',
+  title: 'Stage · ',
+  level: 'Adultes · Tous niveaux',
+  venue: '',
+  schedule: '',
+  price: '',
+  dates: [],
+  registrationLinks: [],
+  summary: '',
+  image: '/assets/img/stage-jeu-masque.jpg',
+  status: 'Ouvert 2026–2027',
+  maxSpots: 12,
+  sortOrder: 0,
+};
+
+const EMPTY_SHOW: Omit<ShowRow, 'id'> = {
+  slug: '',
+  title: '',
+  status: 'En tournée',
+  format: 'Création Théâtre Clown',
+  audience: 'Tout public',
+  pitch: '',
+  note: '',
+  credits: [],
+  heroImage: '/assets/img/une-ombre-spotlight.webp',
+  gallery: [],
+  pressPdf: '',
+  teaserYoutubeId: '',
+  history: [],
+  sortOrder: 0,
+};
+
+const EMPTY_TEAM: Omit<TeamRow, 'id'> = {
+  name: '',
+  role: '',
+  image: '',
+  bio: '',
+  quote: '',
+  training: '',
+  sortOrder: 0,
+};
 
 export default function AdminPage() {
   const [data, setData] = useState<AdminPayload | null>(null);
   const [authRequired, setAuthRequired] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState<AdminTab>('workshops');
+
+  // Editors
+  const [editingWorkshop, setEditingWorkshop] = useState<(Omit<WorkshopRow, 'id'> & { id?: number }) | null>(null);
+  const [editingShow, setEditingShow] = useState<(Omit<ShowRow, 'id'> & { id?: number }) | null>(null);
+  const [editingTeam, setEditingTeam] = useState<(Omit<TeamRow, 'id'> & { id?: number }) | null>(null);
+  const [settingsDraft, setSettingsDraft] = useState<SiteContentSettings | null>(null);
+  const [regFilter, setRegFilter] = useState('Tous');
 
   async function loadData() {
     setLoading(true);
@@ -61,8 +199,10 @@ export default function AdminPage() {
       setAuthRequired(true);
       setData(null);
     } else if (res.ok) {
+      const payload: AdminPayload = await res.json();
       setAuthRequired(false);
-      setData(await res.json());
+      setData(payload);
+      setSettingsDraft(payload.settings);
     }
     setLoading(false);
   }
@@ -70,6 +210,27 @@ export default function AdminPage() {
   useEffect(() => {
     loadData();
   }, []);
+
+  function notify(msg: string) {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3500);
+  }
+
+  async function runAction(payload: Record<string, unknown>, successMsg?: string) {
+    const res = await fetch('/api/admin/data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      alert(j.error || 'Erreur lors de la sauvegarde.');
+      return false;
+    }
+    if (successMsg) notify(successMsg);
+    await loadData();
+    return true;
+  }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -93,13 +254,47 @@ export default function AdminPage() {
     setData(null);
   }
 
-  async function runAction(payload: Record<string, unknown>) {
-    await fetch('/api/admin/data', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    await loadData();
+  async function handleSaveWorkshop(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingWorkshop) return;
+    const slug =
+      editingWorkshop.slug.trim() ||
+      `${editingWorkshop.city}-${editingWorkshop.title}`
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    const ok = await runAction(
+      { action: 'upsert_workshop', ...editingWorkshop, slug },
+      'Atelier / Stage enregistré !'
+    );
+    if (ok) setEditingWorkshop(null);
+  }
+
+  async function handleSaveShow(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingShow) return;
+    const slug =
+      editingShow.slug.trim() ||
+      editingShow.title
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    const ok = await runAction(
+      { action: 'upsert_show', ...editingShow, slug },
+      'Spectacle enregistré !'
+    );
+    if (ok) setEditingShow(null);
+  }
+
+  async function handleSaveTeam(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingTeam) return;
+    const ok = await runAction({ action: 'upsert_team', ...editingTeam }, 'Membre enregistré !');
+    if (ok) setEditingTeam(null);
   }
 
   async function handleAddTourDate(e: React.FormEvent<HTMLFormElement>) {
@@ -107,30 +302,69 @@ export default function AdminPage() {
     const form = e.currentTarget;
     const fd = new FormData(form);
     const showSlug = String(fd.get('showSlug') || 'une-ombre-qui-marche');
-    const showTitle = showSlug === 'richard-3' ? 'Richard 3' : 'Une Ombre Qui Marche';
-    await runAction({
-      action: 'add_tour_date',
-      showSlug,
-      showTitle,
-      eventDateLabel: String(fd.get('eventDateLabel') || ''),
-      city: String(fd.get('city') || ''),
-      venue: String(fd.get('venue') || ''),
-      details: String(fd.get('details') || ''),
-      bookingUrl: String(fd.get('bookingUrl') || ''),
-    });
-    form.reset();
+    const matchedShow = data?.shows.find((s) => s.slug === showSlug);
+    const ok = await runAction(
+      {
+        action: 'upsert_tour_date',
+        showSlug,
+        showTitle: matchedShow?.title || showSlug,
+        eventDateLabel: String(fd.get('eventDateLabel') || ''),
+        eventDateIso: String(fd.get('eventDateIso') || ''),
+        city: String(fd.get('city') || ''),
+        venue: String(fd.get('venue') || ''),
+        details: String(fd.get('details') || ''),
+        bookingUrl: String(fd.get('bookingUrl') || ''),
+        isUpcoming: true,
+      },
+      'Date de tournée ajoutée !'
+    );
+    if (ok) form.reset();
   }
+
+  async function handleAddReview(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const ok = await runAction(
+      {
+        action: 'upsert_review',
+        authorName: String(fd.get('authorName') || ''),
+        showTitle: String(fd.get('showTitle') || 'Une Ombre Qui Marche'),
+        rating: Number(fd.get('rating') || 5),
+        quote: String(fd.get('quote') || ''),
+        status: 'approved',
+      },
+      'Avis publié !'
+    );
+    if (ok) form.reset();
+  }
+
+  const pendingReviewsCount = data?.reviews.filter((r) => r.status === 'pending').length ?? 0;
+  const newInquiriesCount = data?.inquiries.filter((i) => i.status === 'new').length ?? 0;
 
   return (
     <main className="panel-page">
       <div className="container">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '1rem',
+            marginBottom: '1.75rem',
+          }}
+        >
           <div>
-            <span className="eyebrow">Back-office · Neon Postgres</span>
-            <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: 0 }}>Administration Colpo Di Scena</h1>
+            <span className="eyebrow">Back-office CMS · Neon Postgres &amp; Vercel Blob</span>
+            <h1 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.6rem)', margin: 0 }}>
+              Administration — Colpo Di Scena
+            </h1>
           </div>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <Link href="/" className="btn btn-ghost btn-sm">← Retour au site</Link>
+          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <Link href="/" className="btn btn-ghost btn-sm">
+              ← Voir le site public
+            </Link>
             {!authRequired && data && (
               <button type="button" className="btn btn-gold btn-sm" onClick={handleLogout}>
                 Déconnexion
@@ -139,13 +373,29 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {loading && <p style={{ color: 'var(--text-muted)' }}>Chargement…</p>}
+        {toast && (
+          <div
+            style={{
+              background: 'rgba(56, 201, 138, 0.16)',
+              border: '1px solid rgba(56, 201, 138, 0.4)',
+              color: 'var(--green)',
+              padding: '0.8rem 1.2rem',
+              borderRadius: '12px',
+              marginBottom: '1.25rem',
+              fontWeight: 600,
+            }}
+          >
+            ✓ {toast}
+          </div>
+        )}
+
+        {loading && <p style={{ color: 'var(--text-muted)' }}>Chargement des données…</p>}
 
         {!loading && authRequired && (
           <div className="panel-card" style={{ maxWidth: '460px' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>Connexion Administrateur</h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-              Saisissez le mot de passe défini dans la variable d’environnement <code>ADMIN_PASSWORD</code> sur Vercel.
+              Connectez-vous pour modifier les spectacles, ateliers, stages, textes, images, inscriptions et avis.
             </p>
             <form onSubmit={handleLogin} className="contact-form">
               <label>
@@ -168,205 +418,1232 @@ export default function AdminPage() {
 
         {!loading && data && (
           <>
-            {/* Tour Dates */}
-            <section className="panel-card" style={{ padding: '1.75rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
-                Dates de tournée ({data.tourDates.length})
-              </h2>
-              <form onSubmit={handleAddTourDate} className="contact-form" style={{ marginBottom: '1.5rem' }}>
-                <div className="form-row">
-                  <label>
-                    Spectacle
-                    <select name="showSlug" defaultValue="une-ombre-qui-marche">
-                      <option value="une-ombre-qui-marche">Une Ombre Qui Marche</option>
-                      <option value="richard-3">Richard 3</option>
-                    </select>
-                  </label>
-                  <label>
-                    Date affichée
-                    <input type="text" name="eventDateLabel" required placeholder="Ex. 15 Juin 2026" />
-                  </label>
-                </div>
-                <div className="form-row">
-                  <label>
-                    Ville
-                    <input type="text" name="city" required placeholder="Ex. Bayonne" />
-                  </label>
-                  <label>
-                    Lieu / Salle
-                    <input type="text" name="venue" placeholder="Ex. Théâtre Michel Portal" />
-                  </label>
-                </div>
-                <div className="form-row">
-                  <label>
-                    Détails
-                    <input type="text" name="details" placeholder="Tout public · 20h30" />
-                  </label>
-                  <label>
-                    Lien de réservation (HelloAsso, etc.)
-                    <input type="url" name="bookingUrl" placeholder="https://www.helloasso.com/..." />
-                  </label>
-                </div>
-                <button type="submit" className="btn btn-primary btn-sm" style={{ justifySelf: 'start' }}>
-                  + Ajouter une date
-                </button>
-              </form>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Spectacle</th>
-                      <th>Date</th>
-                      <th>Ville / Lieu</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.tourDates.map((d) => (
-                      <tr key={d.id}>
-                        <td><strong>{d.showTitle}</strong></td>
-                        <td>{d.eventDateLabel}</td>
-                        <td>{d.city}{d.venue ? ` — ${d.venue}` : ''}</td>
-                        <td>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            onClick={() => runAction({ action: 'delete_tour_date', id: d.id })}
-                          >
-                            Supprimer
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+            {/* Navigation Tabs */}
+            <div className="filter-pills" style={{ marginBottom: '1.75rem' }}>
+              <button
+                type="button"
+                className={`pill ${tab === 'workshops' ? 'active' : ''}`}
+                onClick={() => setTab('workshops')}
+              >
+                🎭 Ateliers &amp; Stages ({data.workshops.length})
+              </button>
+              <button
+                type="button"
+                className={`pill ${tab === 'shows' ? 'active' : ''}`}
+                onClick={() => setTab('shows')}
+              >
+                🎬 Spectacles &amp; Dates ({data.shows.length})
+              </button>
+              <button
+                type="button"
+                className={`pill ${tab === 'registrations' ? 'active' : ''}`}
+                onClick={() => setTab('registrations')}
+              >
+                📋 Inscriptions ({data.registrations.length})
+              </button>
+              <button
+                type="button"
+                className={`pill ${tab === 'reviews' ? 'active' : ''}`}
+                onClick={() => setTab('reviews')}
+              >
+                ★ Avis ({data.reviews.length}
+                {pendingReviewsCount > 0 ? ` · ${pendingReviewsCount} à valider` : ''})
+              </button>
+              <button
+                type="button"
+                className={`pill ${tab === 'inquiries' ? 'active' : ''}`}
+                onClick={() => setTab('inquiries')}
+              >
+                ✉ Messages &amp; Newsletter ({data.inquiries.length}
+                {newInquiriesCount > 0 ? ` · ${newInquiriesCount} nouv.` : ''})
+              </button>
+              <button
+                type="button"
+                className={`pill ${tab === 'content' ? 'active' : ''}`}
+                onClick={() => setTab('content')}
+              >
+                ⚙️ Textes, Images &amp; Équipe
+              </button>
+            </div>
 
-            {/* Reviews Moderation */}
-            <section className="panel-card" style={{ padding: '1.75rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
-                Avis spectateurs ({data.reviews.length})
-              </h2>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Auteur</th>
-                      <th>Spectacle</th>
-                      <th>Avis</th>
-                      <th>Statut</th>
-                      <th>Modération</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.reviews.map((r) => (
-                      <tr key={r.id}>
-                        <td><strong>{r.authorName}</strong><br /><small>{r.authorEmail}</small></td>
-                        <td>{r.showTitle} ({r.rating}★)</td>
-                        <td style={{ maxWidth: '380px' }}>{r.quote}</td>
-                        <td><span className={`status-chip ${r.status}`}>{r.status}</span></td>
-                        <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                          {r.status !== 'approved' && (
+            {/* TAB 1: WORKSHOPS & STAGES */}
+            {tab === 'workshops' && (
+              <section className="panel-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                    Gestion des cartes Ateliers &amp; Stages
+                  </h2>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => setEditingWorkshop({ ...EMPTY_WORKSHOP })}
+                  >
+                    + Ajouter un Atelier / Stage
+                  </button>
+                </div>
+
+                {editingWorkshop && (
+                  <form
+                    onSubmit={handleSaveWorkshop}
+                    className="contact-form"
+                    style={{
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid var(--border-gold)',
+                      borderRadius: '14px',
+                      padding: '1.5rem',
+                      marginBottom: '1.75rem',
+                    }}
+                  >
+                    <h3 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.5rem' }}>
+                      {editingWorkshop.id ? `Modifier : ${editingWorkshop.title}` : 'Nouvelle carte Atelier / Stage'}
+                    </h3>
+                    <div className="form-row">
+                      <label>
+                        Titre (commencer par « Stage » pour le style Stage)
+                        <input
+                          required
+                          value={editingWorkshop.title}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, title: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Statut affiché (badge)
+                        <input
+                          value={editingWorkshop.status}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, status: e.target.value })}
+                          placeholder="Ouvert 2026–2027 / Stage Mars 2027 / En pause"
+                        />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Ville
+                        <input
+                          required
+                          value={editingWorkshop.city}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, city: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Département &amp; Région
+                        <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', gap: '0.5rem' }}>
+                          <input
+                            value={editingWorkshop.dept}
+                            onChange={(e) => setEditingWorkshop({ ...editingWorkshop, dept: e.target.value })}
+                            placeholder="31"
+                          />
+                          <input
+                            value={editingWorkshop.region}
+                            onChange={(e) => setEditingWorkshop({ ...editingWorkshop, region: e.target.value })}
+                            placeholder="Haute-Garonne"
+                          />
+                        </div>
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Lieu / Salle
+                        <input
+                          value={editingWorkshop.venue}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, venue: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Horaires
+                        <input
+                          value={editingWorkshop.schedule}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, schedule: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Tarif
+                        <input
+                          value={editingWorkshop.price}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, price: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Niveau / Public
+                        <input
+                          value={editingWorkshop.level}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, level: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Places max
+                        <input
+                          type="number"
+                          value={editingWorkshop.maxSpots}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, maxSpots: Number(e.target.value) })}
+                        />
+                      </label>
+                      <label>
+                        Ordre d’affichage (0 = premier)
+                        <input
+                          type="number"
+                          value={editingWorkshop.sortOrder}
+                          onChange={(e) => setEditingWorkshop({ ...editingWorkshop, sortOrder: Number(e.target.value) })}
+                        />
+                      </label>
+                    </div>
+                    <MediaUploadInput
+                      label="Image de la carte"
+                      value={editingWorkshop.image}
+                      onChange={(url) => setEditingWorkshop({ ...editingWorkshop, image: url })}
+                    />
+                    <label>
+                      Description
+                      <textarea
+                        rows={3}
+                        value={editingWorkshop.summary}
+                        onChange={(e) => setEditingWorkshop({ ...editingWorkshop, summary: e.target.value })}
+                      />
+                    </label>
+                    <div className="form-row">
+                      <label>
+                        Dates (une date par ligne)
+                        <textarea
+                          rows={5}
+                          value={editingWorkshop.dates.join('\n')}
+                          onChange={(e) =>
+                            setEditingWorkshop({
+                              ...editingWorkshop,
+                              dates: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
+                            })
+                          }
+                        />
+                      </label>
+                      <label>
+                        Liens d’inscription externes optionnels (1 par ligne : Libellé | URL — laisser vide pour inscription sur le site)
+                        <textarea
+                          rows={5}
+                          placeholder="Inscription Hebdomadaire ↗ | https://theatredufard.fr/..."
+                          value={editingWorkshop.registrationLinks.map((l) => `${l.label} | ${l.url}`).join('\n')}
+                          onChange={(e) =>
+                            setEditingWorkshop({
+                              ...editingWorkshop,
+                              registrationLinks: e.target.value
+                                .split('\n')
+                                .map((line) => line.split('|').map((p) => p.trim()))
+                                .filter((parts) => parts.length === 2 && parts[0] && parts[1])
+                                .map(([label, url]) => ({ label, url })),
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.7rem' }}>
+                      <button type="submit" className="btn btn-primary btn-sm">
+                        Enregistrer la carte
+                      </button>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditingWorkshop(null)}>
+                        Annuler
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Visuel</th>
+                        <th>Ville &amp; Titre</th>
+                        <th>Tarif &amp; Statut</th>
+                        <th>Ordre</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.workshops.map((w) => (
+                        <tr key={w.id}>
+                          <td>
+                            {w.image && (
+                              <img
+                                src={w.image}
+                                alt={w.title}
+                                style={{ width: '76px', height: '46px', objectFit: 'cover', borderRadius: '6px' }}
+                              />
+                            )}
+                          </td>
+                          <td>
+                            <strong>{w.city} ({w.dept})</strong> — {w.title}
+                            <br />
+                            <small style={{ color: 'var(--text-muted)' }}>{w.venue}</small>
+                          </td>
+                          <td>
+                            {w.price}
+                            <br />
+                            <span className="status-chip">{w.status}</span>
+                          </td>
+                          <td>{w.sortOrder}</td>
+                          <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                             <button
                               type="button"
                               className="btn btn-gold btn-sm"
-                              onClick={() => runAction({ action: 'review_status', id: r.id, status: 'approved' })}
+                              onClick={() => setEditingWorkshop({ ...w })}
                             >
-                              Approuver
+                              Modifier
                             </button>
-                          )}
-                          {r.status === 'approved' && (
                             <button
                               type="button"
                               className="btn btn-ghost btn-sm"
-                              onClick={() => runAction({ action: 'review_status', id: r.id, status: 'pending' })}
+                              onClick={() => {
+                                if (confirm(`Supprimer la carte « ${w.title} » ?`)) {
+                                  runAction({ action: 'delete_workshop', id: w.id }, 'Carte supprimée.');
+                                }
+                              }}
                             >
-                              Masquer
+                              Supprimer
                             </button>
-                          )}
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            onClick={() => runAction({ action: 'delete_review', id: r.id })}
-                          >
-                            Supprimer
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
 
-            {/* Workshop Registrations */}
-            <section className="panel-card" style={{ padding: '1.75rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
-                Pré-inscriptions Ateliers ({data.registrations.length})
-              </h2>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Participant</th>
-                      <th>Atelier</th>
-                      <th>Dates</th>
-                      <th>Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.registrations.map((reg) => (
-                      <tr key={reg.id}>
-                        <td><strong>{reg.fullName}</strong><br />{reg.email}<br />{reg.phone}</td>
-                        <td>{reg.workshopCity} — {reg.workshopTitle}</td>
-                        <td>{reg.selectedDates}</td>
-                        <td>{reg.notes}</td>
-                      </tr>
-                    ))}
-                    {data.registrations.length === 0 && (
-                      <tr><td colSpan={4} style={{ color: 'var(--text-muted)' }}>Aucune pré-inscription enregistrée pour le moment.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+            {/* TAB 2: SHOWS & TOUR DATES */}
+            {tab === 'shows' && (
+              <>
+                <section className="panel-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                    <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                      Nos Spectacles ({data.shows.length})
+                    </h2>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => setEditingShow({ ...EMPTY_SHOW })}
+                    >
+                      + Ajouter un Spectacle
+                    </button>
+                  </div>
 
-            {/* Inquiries & Newsletter */}
-            <section className="panel-card" style={{ padding: '1.75rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
-                Messages, Devis &amp; Newsletter ({data.inquiries.length})
-              </h2>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Contact</th>
-                      <th>Objet</th>
-                      <th>Message</th>
-                      <th>Newsletter</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.inquiries.map((inq) => (
-                      <tr key={inq.id}>
-                        <td>
-                          <strong>{inq.fullName}</strong><br />
-                          {inq.email}{inq.phone ? ` · ${inq.phone}` : ''}
-                          {inq.organization ? <><br /><small>{inq.organization}</small></> : null}
-                        </td>
-                        <td>{inq.subject}</td>
-                        <td style={{ maxWidth: '380px' }}>{inq.message}</td>
-                        <td>{inq.newsletterOptIn ? '✓ Oui' : 'Non'}</td>
+                  {editingShow && (
+                    <form
+                      onSubmit={handleSaveShow}
+                      className="contact-form"
+                      style={{
+                        background: 'rgba(255,255,255,0.03)',
+                        border: '1px solid var(--border-gold)',
+                        borderRadius: '14px',
+                        padding: '1.5rem',
+                        marginBottom: '1.75rem',
+                      }}
+                    >
+                      <h3 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.5rem' }}>
+                        {editingShow.id ? `Modifier : ${editingShow.title}` : 'Nouveau spectacle'}
+                      </h3>
+                      <div className="form-row">
+                        <label>
+                          Titre du spectacle
+                          <input
+                            required
+                            value={editingShow.title}
+                            onChange={(e) => setEditingShow({ ...editingShow, title: e.target.value })}
+                          />
+                        </label>
+                        <label>
+                          Statut (En tournée / En création)
+                          <input
+                            value={editingShow.status}
+                            onChange={(e) => setEditingShow({ ...editingShow, status: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                      <div className="form-row">
+                        <label>
+                          Format / Sous-titre
+                          <input
+                            value={editingShow.format}
+                            onChange={(e) => setEditingShow({ ...editingShow, format: e.target.value })}
+                          />
+                        </label>
+                        <label>
+                          ID Vidéo YouTube (ex. 3hCh3oIrPfQ)
+                          <input
+                            value={editingShow.teaserYoutubeId}
+                            onChange={(e) => setEditingShow({ ...editingShow, teaserYoutubeId: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                      <MediaUploadInput
+                        label="Photo principale du spectacle"
+                        value={editingShow.heroImage}
+                        onChange={(url) => setEditingShow({ ...editingShow, heroImage: url })}
+                      />
+                      <MediaUploadInput
+                        label="Dossier de presse / artistique (PDF)"
+                        value={editingShow.pressPdf}
+                        onChange={(url) => setEditingShow({ ...editingShow, pressPdf: url })}
+                        accept="application/pdf"
+                        placeholder="/assets/docs/..."
+                      />
+                      <label>
+                        Synopsis / Pitch
+                        <textarea
+                          rows={3}
+                          value={editingShow.pitch}
+                          onChange={(e) => setEditingShow({ ...editingShow, pitch: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Note d’intention (optionnel)
+                        <textarea
+                          rows={2}
+                          value={editingShow.note}
+                          onChange={(e) => setEditingShow({ ...editingShow, note: e.target.value })}
+                        />
+                      </label>
+                      <div className="form-row">
+                        <label>
+                          Crédits (1 par ligne : Rôle : Nom)
+                          <textarea
+                            rows={4}
+                            value={editingShow.credits.map((c) => `${c.role} : ${c.name}`).join('\n')}
+                            onChange={(e) =>
+                              setEditingShow({
+                                ...editingShow,
+                                credits: e.target.value
+                                  .split('\n')
+                                  .map((line) => line.split(':').map((p) => p.trim()))
+                                  .filter((p) => p.length >= 2 && p[0] && p[1])
+                                  .map(([role, ...rest]) => ({ role, name: rest.join(':') })),
+                              })
+                            }
+                          />
+                        </label>
+                        <label>
+                          Photos galerie (1 URL par ligne)
+                          <textarea
+                            rows={4}
+                            value={editingShow.gallery.join('\n')}
+                            onChange={(e) =>
+                              setEditingShow({
+                                ...editingShow,
+                                gallery: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
+                              })
+                            }
+                          />
+                        </label>
+                      </div>
+                      <div style={{ display: 'flex', gap: '0.7rem' }}>
+                        <button type="submit" className="btn btn-primary btn-sm">
+                          Enregistrer le spectacle
+                        </button>
+                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditingShow(null)}>
+                          Annuler
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Photo</th>
+                          <th>Spectacle</th>
+                          <th>Statut</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.shows.map((s) => (
+                          <tr key={s.id}>
+                            <td>
+                              {s.heroImage && (
+                                <img
+                                  src={s.heroImage}
+                                  alt={s.title}
+                                  style={{ width: '76px', height: '46px', objectFit: 'cover', borderRadius: '6px' }}
+                                />
+                              )}
+                            </td>
+                            <td>
+                              <strong>{s.title}</strong>
+                              <br />
+                              <small style={{ color: 'var(--text-muted)' }}>{s.format}</small>
+                            </td>
+                            <td><span className="status-chip">{s.status}</span></td>
+                            <td style={{ display: 'flex', gap: '0.4rem' }}>
+                              <button type="button" className="btn btn-gold btn-sm" onClick={() => setEditingShow({ ...s })}>
+                                Modifier
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={() => {
+                                  if (confirm(`Supprimer le spectacle « ${s.title} » ?`)) {
+                                    runAction({ action: 'delete_show', id: s.id }, 'Spectacle supprimé.');
+                                  }
+                                }}
+                              >
+                                Supprimer
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                {/* Tour Dates */}
+                <section className="panel-card">
+                  <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
+                    Dates de tournée &amp; Réservations ({data.tourDates.length})
+                  </h2>
+                  <form onSubmit={handleAddTourDate} className="contact-form" style={{ marginBottom: '1.5rem' }}>
+                    <div className="form-row">
+                      <label>
+                        Spectacle
+                        <select name="showSlug" defaultValue={data.shows[0]?.slug || 'une-ombre-qui-marche'}>
+                          {data.shows.map((s) => (
+                            <option key={s.slug} value={s.slug}>
+                              {s.title}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label>
+                        Date affichée
+                        <input type="text" name="eventDateLabel" required placeholder="Ex. Sam. 16 Janvier 2027 · 20h30" />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Ville
+                        <input type="text" name="city" required placeholder="Ex. Bayonne" />
+                      </label>
+                      <label>
+                        Lieu / Salle
+                        <input type="text" name="venue" placeholder="Ex. Association Fœnix" />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Lien de réservation (HelloAsso, etc.)
+                        <input type="url" name="bookingUrl" placeholder="https://www.helloasso.com/..." />
+                      </label>
+                      <label>
+                        Date de tri (optionnel, AAAA-MM-JJ)
+                        <input type="date" name="eventDateIso" />
+                      </label>
+                    </div>
+                    <button type="submit" className="btn btn-primary btn-sm" style={{ justifySelf: 'start' }}>
+                      + Ajouter une date
+                    </button>
+                  </form>
+
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Spectacle</th>
+                          <th>Date</th>
+                          <th>Lieu &amp; Billetterie</th>
+                          <th>Visibilité</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.tourDates.map((d) => (
+                          <tr key={d.id}>
+                            <td><strong>{d.showTitle}</strong></td>
+                            <td>{d.eventDateLabel}</td>
+                            <td>
+                              {d.city}{d.venue ? ` — ${d.venue}` : ''}
+                              {d.bookingUrl && (
+                                <>
+                                  <br />
+                                  <a href={d.bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)', fontSize: '0.8rem' }}>
+                                    Lien billetterie ↗
+                                  </a>
+                                </>
+                              )}
+                            </td>
+                            <td>
+                              <span className={`status-chip ${d.isUpcoming ? 'approved' : 'pending'}`}>
+                                {d.isUpcoming ? 'À venir (affichée)' : 'Archivée'}
+                              </span>
+                            </td>
+                            <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                              <button
+                                type="button"
+                                className="btn btn-gold btn-sm"
+                                onClick={() =>
+                                  runAction(
+                                    {
+                                      action: 'upsert_tour_date',
+                                      id: d.id,
+                                      showSlug: d.showSlug,
+                                      showTitle: d.showTitle,
+                                      eventDateLabel: d.eventDateLabel,
+                                      eventDateIso: d.eventDateIso || '',
+                                      city: d.city,
+                                      venue: d.venue,
+                                      details: d.details,
+                                      bookingUrl: d.bookingUrl,
+                                      isUpcoming: !d.isUpcoming,
+                                    },
+                                    'Visibilité mise à jour.'
+                                  )
+                                }
+                              >
+                                {d.isUpcoming ? 'Archiver' : 'Afficher'}
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={() => runAction({ action: 'delete_tour_date', id: d.id }, 'Date supprimée.')}
+                              >
+                                Supprimer
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </>
+            )}
+
+            {/* TAB 3: SUBSCRIPTIONS / REGISTRATIONS */}
+            {tab === 'registrations' && (
+              <section className="panel-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                    Inscriptions Ateliers &amp; Stages ({data.registrations.length})
+                  </h2>
+                  <button
+                    type="button"
+                    className="btn btn-gold btn-sm"
+                    onClick={() =>
+                      downloadCsv(
+                        'colpodiscena-inscriptions.csv',
+                        ['Nom', 'Email', 'Téléphone', 'Atelier', 'Dates', 'Statut', 'Remarques'],
+                        data.registrations.map((r) => [
+                          r.fullName,
+                          r.email,
+                          r.phone,
+                          `${r.workshopCity || ''} - ${r.workshopTitle || ''}`,
+                          r.selectedDates,
+                          r.status,
+                          r.notes,
+                        ])
+                      )
+                    }
+                  >
+                    ↓ Exporter CSV (Excel)
+                  </button>
+                </div>
+
+                <div className="filter-pills" style={{ marginBottom: '1.25rem' }}>
+                  {['Tous', ...Array.from(new Set(data.registrations.map((r) => r.workshopCity || 'Autre')))].map(
+                    (c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        className={`pill ${regFilter === c ? 'active' : ''}`}
+                        onClick={() => setRegFilter(c)}
+                      >
+                        {c}
+                      </button>
+                    )
+                  )}
+                </div>
+
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Participant</th>
+                        <th>Atelier / Stage</th>
+                        <th>Dates &amp; Notes</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
                       </tr>
-                    ))}
-                    {data.inquiries.length === 0 && (
-                      <tr><td colSpan={4} style={{ color: 'var(--text-muted)' }}>Aucun message reçu pour le moment.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+                    </thead>
+                    <tbody>
+                      {data.registrations
+                        .filter((r) => regFilter === 'Tous' || (r.workshopCity || 'Autre') === regFilter)
+                        .map((reg) => (
+                          <tr key={reg.id}>
+                            <td>
+                              <strong>{reg.fullName}</strong>
+                              <br />
+                              <a href={`mailto:${reg.email}`} style={{ color: 'var(--gold)' }}>
+                                {reg.email}
+                              </a>
+                              {reg.phone && (
+                                <>
+                                  <br />
+                                  {reg.phone}
+                                </>
+                              )}
+                            </td>
+                            <td>
+                              <strong>{reg.workshopCity}</strong>
+                              <br />
+                              <small style={{ color: 'var(--text-muted)' }}>{reg.workshopTitle}</small>
+                            </td>
+                            <td style={{ maxWidth: '300px' }}>
+                              {reg.selectedDates}
+                              {reg.notes && (
+                                <div style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: '0.25rem' }}>
+                                  {reg.notes}
+                                </div>
+                              )}
+                            </td>
+                            <td>
+                              <span
+                                className={`status-chip ${
+                                  reg.status === 'confirmed'
+                                    ? 'approved'
+                                    : reg.status === 'cancelled'
+                                    ? 'rejected'
+                                    : 'pending'
+                                }`}
+                              >
+                                {reg.status}
+                              </span>
+                            </td>
+                            <td style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                              {reg.status !== 'confirmed' && (
+                                <button
+                                  type="button"
+                                  className="btn btn-gold btn-sm"
+                                  onClick={() =>
+                                    runAction({ action: 'registration_status', id: reg.id, status: 'confirmed' }, 'Inscription confirmée.')
+                                  }
+                                >
+                                  Confirmer
+                                </button>
+                              )}
+                              {reg.status !== 'cancelled' && (
+                                <button
+                                  type="button"
+                                  className="btn btn-ghost btn-sm"
+                                  onClick={() =>
+                                    runAction({ action: 'registration_status', id: reg.id, status: 'cancelled' }, 'Inscription annulée.')
+                                  }
+                                >
+                                  Annuler
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={() => {
+                                  if (confirm(`Supprimer l’inscription de ${reg.fullName} ?`)) {
+                                    runAction({ action: 'delete_registration', id: reg.id }, 'Inscription supprimée.');
+                                  }
+                                }}
+                              >
+                                ✕
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* TAB 4: FEEDBACK / REVIEWS */}
+            {tab === 'reviews' && (
+              <section className="panel-card">
+                <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
+                  Modération des avis spectateurs ({data.reviews.length})
+                </h2>
+
+                <form onSubmit={handleAddReview} className="contact-form" style={{ marginBottom: '1.75rem' }}>
+                  <div className="form-row">
+                    <label>
+                      Prénom / Auteur
+                      <input name="authorName" required placeholder="Ex. Marc" />
+                    </label>
+                    <label>
+                      Spectacle
+                      <input name="showTitle" defaultValue="Une Ombre Qui Marche" required />
+                    </label>
+                  </div>
+                  <div className="form-row">
+                    <label>
+                      Note (1 à 5)
+                      <select name="rating" defaultValue="5">
+                        <option value="5">★★★★★ (5/5)</option>
+                        <option value="4">★★★★☆ (4/5)</option>
+                      </select>
+                    </label>
+                    <label>
+                      Témoignage
+                      <input name="quote" required placeholder="Ajouter un avis reçu par mail ou livre d’or…" />
+                    </label>
+                  </div>
+                  <button type="submit" className="btn btn-primary btn-sm" style={{ justifySelf: 'start' }}>
+                    + Publier cet avis directement
+                  </button>
+                </form>
+
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Auteur</th>
+                        <th>Spectacle</th>
+                        <th>Avis</th>
+                        <th>Statut</th>
+                        <th>Modération</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.reviews.map((r) => (
+                        <tr key={r.id}>
+                          <td>
+                            <strong>{r.authorName}</strong>
+                            <br />
+                            <small>{r.authorEmail}</small>
+                          </td>
+                          <td>
+                            {r.showTitle} ({r.rating}★)
+                          </td>
+                          <td style={{ maxWidth: '380px' }}>{r.quote}</td>
+                          <td>
+                            <span className={`status-chip ${r.status}`}>{r.status}</span>
+                          </td>
+                          <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                            {r.status !== 'approved' && (
+                              <button
+                                type="button"
+                                className="btn btn-gold btn-sm"
+                                onClick={() =>
+                                  runAction({ action: 'review_status', id: r.id, status: 'approved' }, 'Avis approuvé et publié !')
+                                }
+                              >
+                                Approuver
+                              </button>
+                            )}
+                            {r.status === 'approved' && (
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={() =>
+                                  runAction({ action: 'review_status', id: r.id, status: 'pending' }, 'Avis masqué.')
+                                }
+                              >
+                                Masquer
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              onClick={() => runAction({ action: 'delete_review', id: r.id }, 'Avis supprimé.')}
+                            >
+                              Supprimer
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* TAB 5: INQUIRIES & NEWSLETTER */}
+            {tab === 'inquiries' && (
+              <section className="panel-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                    Messages, Devis &amp; Newsletter ({data.inquiries.length})
+                  </h2>
+                  <button
+                    type="button"
+                    className="btn btn-gold btn-sm"
+                    onClick={() => {
+                      const subs = data.inquiries.filter((i) => i.newsletterOptIn);
+                      downloadCsv(
+                        'colpodiscena-newsletter.csv',
+                        ['Nom', 'Email', 'Structure'],
+                        subs.map((s) => [s.fullName, s.email, s.organization])
+                      );
+                    }}
+                  >
+                    ↓ Exporter inscrits Newsletter (CSV)
+                  </button>
+                </div>
+
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Contact</th>
+                        <th>Objet &amp; Message</th>
+                        <th>Newsletter</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.inquiries.map((inq) => (
+                        <tr key={inq.id}>
+                          <td>
+                            <strong>{inq.fullName}</strong>
+                            <br />
+                            <a href={`mailto:${inq.email}`} style={{ color: 'var(--gold)' }}>
+                              {inq.email}
+                            </a>
+                            {inq.phone ? ` · ${inq.phone}` : ''}
+                            {inq.organization && (
+                              <>
+                                <br />
+                                <small>{inq.organization}</small>
+                              </>
+                            )}
+                          </td>
+                          <td style={{ maxWidth: '380px' }}>
+                            <strong>{inq.subject}</strong>
+                            <div style={{ color: 'var(--text-muted)', marginTop: '0.25rem' }}>{inq.message}</div>
+                          </td>
+                          <td>{inq.newsletterOptIn ? '✓ Oui' : 'Non'}</td>
+                          <td><span className={`status-chip ${inq.status === 'replied' ? 'approved' : 'pending'}`}>{inq.status}</span></td>
+                          <td style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              className="btn btn-gold btn-sm"
+                              onClick={() =>
+                                runAction({ action: 'inquiry_status', id: inq.id, status: 'replied' }, 'Marqué comme répondu.')
+                              }
+                            >
+                              Répondu
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              onClick={() => runAction({ action: 'delete_inquiry', id: inq.id }, 'Message supprimé.')}
+                            >
+                              ✕
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                      {data.inquiries.length === 0 && (
+                        <tr>
+                          <td colSpan={5} style={{ color: 'var(--text-muted)' }}>
+                            Aucun message reçu pour le moment.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* TAB 6: SITE TEXTS, IMAGES & TEAM */}
+            {tab === 'content' && settingsDraft && (
+              <>
+                <section className="panel-card">
+                  <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
+                    Textes, Images &amp; Coordonnées du site
+                  </h2>
+                  <form
+                    className="contact-form"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      runAction({ action: 'save_settings', settings: settingsDraft }, 'Contenu du site mis à jour !');
+                    }}
+                  >
+                    <h3 style={{ color: 'var(--gold)', margin: '0.5rem 0 0' }}>Page d’accueil (Hero)</h3>
+                    <div className="form-row">
+                      <label>
+                        Sur-titre (Eyebrow)
+                        <input
+                          value={settingsDraft.heroEyebrow}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, heroEyebrow: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Sous-titre sous le logo
+                        <input
+                          value={settingsDraft.brandSubtitle}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, brandSubtitle: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Titre principal
+                        <input
+                          value={settingsDraft.heroTitle}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, heroTitle: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Suite du titre (en italique doré)
+                        <input
+                          value={settingsDraft.heroTitleAccent}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, heroTitleAccent: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <label>
+                      Texte d’introduction
+                      <textarea
+                        rows={3}
+                        value={settingsDraft.heroLead}
+                        onChange={(e) => setSettingsDraft({ ...settingsDraft, heroLead: e.target.value })}
+                      />
+                    </label>
+                    <div className="form-row">
+                      <MediaUploadInput
+                        label="Photo principale du Hero"
+                        value={settingsDraft.heroImage}
+                        onChange={(url) => setSettingsDraft({ ...settingsDraft, heroImage: url })}
+                      />
+                      <label>
+                        ID Vidéo YouTube du bouton Teaser
+                        <input
+                          value={settingsDraft.heroYoutubeId}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, heroYoutubeId: e.target.value })}
+                        />
+                      </label>
+                    </div>
+
+                    <h3 style={{ color: 'var(--gold)', margin: '1rem 0 0' }}>Entreprises &amp; Hôpitaux</h3>
+                    <div className="form-row">
+                      <label>
+                        Titre Entreprise
+                        <input
+                          value={settingsDraft.entrepriseTitle}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, entrepriseTitle: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Titre Milieu de Soins
+                        <input
+                          value={settingsDraft.soinsTitle}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, soinsTitle: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <MediaUploadInput
+                        label="Photo Entreprise"
+                        value={settingsDraft.entrepriseImage}
+                        onChange={(url) => setSettingsDraft({ ...settingsDraft, entrepriseImage: url })}
+                      />
+                      <MediaUploadInput
+                        label="Photo Milieu de Soins"
+                        value={settingsDraft.soinsImage}
+                        onChange={(url) => setSettingsDraft({ ...settingsDraft, soinsImage: url })}
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Description Entreprise
+                        <textarea
+                          rows={3}
+                          value={settingsDraft.entrepriseLead}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, entrepriseLead: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Description Milieu de Soins
+                        <textarea
+                          rows={3}
+                          value={settingsDraft.soinsLead}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, soinsLead: e.target.value })}
+                        />
+                      </label>
+                    </div>
+
+                    <h3 style={{ color: 'var(--gold)', margin: '1rem 0 0' }}>Coordonnées &amp; Réseaux</h3>
+                    <div className="form-row">
+                      <label>
+                        Téléphone
+                        <input
+                          value={settingsDraft.phone}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, phone: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Email public
+                        <input
+                          value={settingsDraft.email}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, email: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Adresse pied de page
+                        <input
+                          value={settingsDraft.address}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, address: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Zones d’intervention
+                        <input
+                          value={settingsDraft.regions}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, regions: e.target.value })}
+                        />
+                      </label>
+                    </div>
+
+                    <button type="submit" className="btn btn-primary" style={{ justifySelf: 'start' }}>
+                      Enregistrer tous les textes &amp; images
+                    </button>
+                  </form>
+                </section>
+
+                {/* Team Members */}
+                <section className="panel-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                    <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                      L’Équipe Artistique ({data.team.length})
+                    </h2>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => setEditingTeam({ ...EMPTY_TEAM })}
+                    >
+                      + Ajouter un membre
+                    </button>
+                  </div>
+
+                  {editingTeam && (
+                    <form
+                      onSubmit={handleSaveTeam}
+                      className="contact-form"
+                      style={{
+                        background: 'rgba(255,255,255,0.03)',
+                        border: '1px solid var(--border-gold)',
+                        borderRadius: '14px',
+                        padding: '1.5rem',
+                        marginBottom: '1.5rem',
+                      }}
+                    >
+                      <div className="form-row">
+                        <label>
+                          Nom complet
+                          <input
+                            required
+                            value={editingTeam.name}
+                            onChange={(e) => setEditingTeam({ ...editingTeam, name: e.target.value })}
+                          />
+                        </label>
+                        <label>
+                          Rôle
+                          <input
+                            required
+                            value={editingTeam.role}
+                            onChange={(e) => setEditingTeam({ ...editingTeam, role: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                      <MediaUploadInput
+                        label="Portrait"
+                        value={editingTeam.image}
+                        onChange={(url) => setEditingTeam({ ...editingTeam, image: url })}
+                      />
+                      <label>
+                        Biographie
+                        <textarea
+                          rows={3}
+                          value={editingTeam.bio}
+                          onChange={(e) => setEditingTeam({ ...editingTeam, bio: e.target.value })}
+                        />
+                      </label>
+                      <div className="form-row">
+                        <label>
+                          Formations
+                          <input
+                            value={editingTeam.training}
+                            onChange={(e) => setEditingTeam({ ...editingTeam, training: e.target.value })}
+                          />
+                        </label>
+                        <label>
+                          Citation
+                          <input
+                            value={editingTeam.quote}
+                            onChange={(e) => setEditingTeam({ ...editingTeam, quote: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                      <div style={{ display: 'flex', gap: '0.7rem' }}>
+                        <button type="submit" className="btn btn-primary btn-sm">
+                          Enregistrer
+                        </button>
+                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditingTeam(null)}>
+                          Annuler
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Photo</th>
+                          <th>Nom &amp; Rôle</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.team.map((t) => (
+                          <tr key={t.id}>
+                            <td>
+                              {t.image && (
+                                <img
+                                  src={t.image}
+                                  alt={t.name}
+                                  style={{ width: '60px', height: '45px', objectFit: 'cover', borderRadius: '6px' }}
+                                />
+                              )}
+                            </td>
+                            <td>
+                              <strong>{t.name}</strong>
+                              <br />
+                              <small style={{ color: 'var(--text-muted)' }}>{t.role}</small>
+                            </td>
+                            <td style={{ display: 'flex', gap: '0.4rem' }}>
+                              <button type="button" className="btn btn-gold btn-sm" onClick={() => setEditingTeam({ ...t })}>
+                                Modifier
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={() => {
+                                  if (confirm(`Supprimer ${t.name} ?`)) {
+                                    runAction({ action: 'delete_team', id: t.id }, 'Membre supprimé.');
+                                  }
+                                }}
+                              >
+                                Supprimer
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </>
+            )}
           </>
         )}
       </div>
