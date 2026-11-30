@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#120E14"/>
-  <circle cx="32" cy="34" r="18" fill="#D92534"/>
-  <ellipse cx="26" cy="27" rx="5.5" ry="3.5" transform="rotate(-24 26 27)" fill="#FF8A93" opacity="0.72"/>
-  <path d="M18 14 Q32 8 46 14" fill="none" stroke="#E5B567" stroke-width="2.5" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="noseGrad" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ff6b78"/>
+      <stop offset="35%" stop-color="#e11d2f"/>
+      <stop offset="80%" stop-color="#a80d1d"/>
+      <stop offset="100%" stop-color="#690611"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Subtle elastic cord -->
+  <path d="M2 34 Q10 31 14 33 M50 33 Q54 31 62 34" fill="none" stroke="#1f1a22" stroke-width="3" stroke-linecap="round"/>
+  <!-- Glossy red clown nose -->
+  <circle cx="32" cy="32" r="24" fill="url(#noseGrad)"/>
+  <!-- Specular highlight -->
+  <ellipse cx="24" cy="22" rx="8.5" ry="5" transform="rotate(-28 24 22)" fill="url(#shine)"/>
+  <circle cx="19" cy="28" r="2" fill="#ffffff" opacity="0.45"/>
 </svg>
