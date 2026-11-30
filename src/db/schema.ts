@@ -152,3 +152,13 @@ export const intranetResources = pgTable('intranet_resources', {
   url: text('url').notNull().default(''),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const pageEvents = pgTable('page_events', {
+  id: serial('id').primaryKey(),
+  eventType: text('event_type').notNull().default('pageview'), // 'pageview' | 'booking' | 'pdf' | 'video'
+  path: text('path').notNull().default('/'),
+  label: text('label').notNull().default(''),
+  referrer: text('referrer').notNull().default('Direct'),
+  device: text('device').notNull().default('desktop'), // 'mobile' | 'desktop'
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+});

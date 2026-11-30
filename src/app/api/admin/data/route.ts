@@ -5,6 +5,7 @@ import { getDb } from '@/db';
 import {
   adminUsers,
   inquiries,
+  pageEvents,
   reviews,
   shows,
   siteSettings,
@@ -31,6 +32,7 @@ export async function GET() {
       allRegistrations,
       allReviews,
       allInquiries,
+      recentEvents,
     ] = await Promise.all([
       db.select().from(siteSettings).where(eq(siteSettings.key, 'main')).limit(1),
       db.select().from(shows).orderBy(asc(shows.sortOrder), asc(shows.id)),
@@ -56,7 +58,53 @@ export async function GET() {
         .orderBy(desc(workshopRegistrations.createdAt)),
       db.select().from(reviews).orderBy(desc(reviews.createdAt)),
       db.select().from(inquiries).orderBy(desc(inquiries.createdAt)),
+      db.select().from(pageEvents).orderBy(desc(pageEvents.createdAt)).limit(5000),
     ]);
+
+    // Aggregate site traffic statistics
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const pageviews = recentEvents.filter((e) => e.eventType === 'pageview');
+
+    const visitsToday = pageviews.filter((e) => e.createdAt.toISOString().slice(0, 10) === todayIso).length;
+    const visits7d = pageviews.filter((e) => now - e.createdAt.getTime() <= 7 * dayMs).length;
+    const visits30d = pageviews.filter((e) => now - e.createdAt.getTime() <= 30 * dayMs).length;
+    const visitsTotal = pageviews.length;
+
+    // 14-day daily chart
+    const dailyMap = new Map<string, number>();
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now - i * dayMs).toISOString().slice(0, 10);
+      dailyMap.set(d, 0);
+    }
+    for (const pv of pageviews) {
+      const key = pv.createdAt.toISOString().slice(0, 10);
+      if (dailyMap.has(key)) {
+        dailyMap.set(key, (dailyMap.get(key) || 0) + 1);
+      }
+    }
+    const dailySeries = Array.from(dailyMap.entries()).map(([date, count]) => ({ date, count }));
+
+    // Top referrers (30d)
+    const refMap = new Map<string, number>();
+    let mobileCount = 0;
+    let desktopCount = 0;
+    for (const pv of pageviews) {
+      if (now - pv.createdAt.getTime() <= 30 * dayMs) {
+        refMap.set(pv.referrer || 'Accès direct', (refMap.get(pv.referrer || 'Accès direct') || 0) + 1);
+        if (pv.device === 'mobile') mobileCount++;
+        else desktopCount++;
+      }
+    }
+    const topReferrers = Array.from(refMap.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([source, count]) => ({ source, count }));
+
+    const bookingClicks = recentEvents.filter((e) => e.eventType === 'booking').length;
+    const pdfClicks = recentEvents.filter((e) => e.eventType === 'pdf').length;
+    const videoClicks = recentEvents.filter((e) => e.eventType === 'video').length;
 
     const mergedSettings = {
       ...DEFAULT_SITE_SETTINGS,
@@ -72,6 +120,19 @@ export async function GET() {
       registrations: allRegistrations,
       reviews: allReviews,
       inquiries: allInquiries,
+      stats: {
+        visitsToday,
+        visits7d,
+        visits30d,
+        visitsTotal,
+        mobileCount,
+        desktopCount,
+        bookingClicks,
+        pdfClicks,
+        videoClicks,
+        dailySeries,
+        topReferrers,
+      },
     });
   } catch (err) {
     console.error('GET /api/admin/data error:', err);

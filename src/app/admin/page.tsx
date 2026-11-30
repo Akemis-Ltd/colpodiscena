@@ -105,6 +105,20 @@ interface InquiryRow {
   createdAt: string;
 }
 
+interface SiteStats {
+  visitsToday: number;
+  visits7d: number;
+  visits30d: number;
+  visitsTotal: number;
+  mobileCount: number;
+  desktopCount: number;
+  bookingClicks: number;
+  pdfClicks: number;
+  videoClicks: number;
+  dailySeries: { date: string; count: number }[];
+  topReferrers: { source: string; count: number }[];
+}
+
 interface AdminPayload {
   settings: SiteContentSettings;
   shows: ShowRow[];
@@ -114,9 +128,10 @@ interface AdminPayload {
   registrations: RegistrationRow[];
   reviews: ReviewRow[];
   inquiries: InquiryRow[];
+  stats: SiteStats;
 }
 
-type AdminTab = 'workshops' | 'shows' | 'registrations' | 'reviews' | 'inquiries' | 'content';
+type AdminTab = 'stats' | 'workshops' | 'shows' | 'registrations' | 'reviews' | 'inquiries' | 'content';
 
 function downloadCsv(filename: string, headers: string[], rows: string[][]) {
   const esc = (v: string) => `"${String(v ?? '').replaceAll('"', '""')}"`;
@@ -588,6 +603,13 @@ export default function AdminPage() {
             <div className="filter-pills" style={{ marginBottom: '1.75rem' }}>
               <button
                 type="button"
+                className={`pill ${tab === 'stats' ? 'active' : ''}`}
+                onClick={() => setTab('stats')}
+              >
+                📊 Statistiques ({data.stats.visits30d} / 30j)
+              </button>
+              <button
+                type="button"
                 className={`pill ${tab === 'workshops' ? 'active' : ''}`}
                 onClick={() => setTab('workshops')}
               >
@@ -631,6 +653,171 @@ export default function AdminPage() {
                 ⚙️ Textes, Images &amp; Équipe
               </button>
             </div>
+
+            {/* TAB 0: STATISTIQUES */}
+            {tab === 'stats' && (() => {
+              const s = data.stats;
+              const maxDay = Math.max(1, ...s.dailySeries.map((d) => d.count));
+              const totalDevices = s.mobileCount + s.desktopCount;
+              const mobilePct = totalDevices ? Math.round((s.mobileCount / totalDevices) * 100) : 0;
+              const desktopPct = totalDevices ? 100 - mobilePct : 0;
+              return (
+                <>
+                  <section className="panel-card">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                      <div>
+                        <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                          Fréquentation du site (sans cookies · RGPD)
+                        </h2>
+                        <p style={{ margin: '0.25rem 0 0', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+                          Mesure en temps réel stockée dans votre base Neon Postgres (hors robots).
+                        </p>
+                      </div>
+                      <a
+                        href="https://analytics.google.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-gold btn-sm"
+                      >
+                        Ouvrir Google Analytics (G-TGH7YCCMT6) ↗
+                      </a>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+                      {[
+                        { label: 'Aujourd’hui', value: s.visitsToday, accent: 'var(--gold)' },
+                        { label: '7 derniers jours', value: s.visits7d, accent: 'var(--text)' },
+                        { label: '30 derniers jours', value: s.visits30d, accent: 'var(--text)' },
+                        { label: 'Total visites', value: s.visitsTotal, accent: 'var(--green)' },
+                        { label: 'Clics Réserver HelloAsso', value: s.bookingClicks, accent: '#ff8a93' },
+                        { label: 'Téléchargements PDF', value: s.pdfClicks, accent: 'var(--gold)' },
+                        { label: 'Lectures Teaser vidéo', value: s.videoClicks, accent: 'var(--gold)' },
+                      ].map((kpi) => (
+                        <div
+                          key={kpi.label}
+                          style={{
+                            background: 'rgba(255,255,255,0.03)',
+                            border: '1px solid var(--border)',
+                            borderRadius: '12px',
+                            padding: '1.1rem 1.25rem',
+                          }}
+                        >
+                          <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>
+                            {kpi.label}
+                          </div>
+                          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700, color: kpi.accent, lineHeight: 1.2, marginTop: '0.3rem' }}>
+                            {kpi.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <h3 style={{ fontFamily: 'var(--font-display)', margin: '0 0 1rem', fontSize: '1.25rem' }}>
+                      Visites par jour (14 derniers jours)
+                    </h3>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(14, 1fr)',
+                        gap: '0.45rem',
+                        alignItems: 'end',
+                        height: '180px',
+                        padding: '1rem 0.5rem 0.25rem',
+                        borderBottom: '1px solid var(--border)',
+                      }}
+                    >
+                      {s.dailySeries.map((day) => {
+                        const pct = Math.max(4, Math.round((day.count / maxDay) * 100));
+                        return (
+                          <div key={day.date} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: '0.35rem' }}>
+                            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600 }}>
+                              {day.count > 0 ? day.count : ''}
+                            </span>
+                            <div
+                              title={`${day.date} : ${day.count} visite(s)`}
+                              style={{
+                                width: '100%',
+                                maxWidth: '34px',
+                                height: `${pct}%`,
+                                borderRadius: '6px 6px 2px 2px',
+                                background: day.count > 0
+                                  ? 'linear-gradient(180deg, var(--crimson) 0%, rgba(214,40,57,0.45) 100%)'
+                                  : 'rgba(255,255,255,0.06)',
+                              }}
+                            />
+                            <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                              {day.date.slice(8, 10)}/{day.date.slice(5, 7)}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                    <section className="panel-card">
+                      <h3 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
+                        Sources de trafic (30 jours)
+                      </h3>
+                      {s.topReferrers.length === 0 ? (
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                          Les sources apparaîtront dès les prochaines visites sur colpodiscena.fr.
+                        </p>
+                      ) : (
+                        <table className="data-table">
+                          <thead>
+                            <tr>
+                              <th>Origine</th>
+                              <th>Visites</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {s.topReferrers.map((r) => (
+                              <tr key={r.source}>
+                                <td><strong>{r.source}</strong></td>
+                                <td>{r.count}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </section>
+
+                    <section className="panel-card">
+                      <h3 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
+                        Appareils (30 jours)
+                      </h3>
+                      {totalDevices === 0 ? (
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                          Aucune donnée d’appareil enregistrée pour le moment.
+                        </p>
+                      ) : (
+                        <div style={{ display: 'grid', gap: '1rem' }}>
+                          <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.9rem' }}>
+                              <span>📱 Mobile</span>
+                              <strong>{mobilePct} % ({s.mobileCount})</strong>
+                            </div>
+                            <div style={{ height: '10px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+                              <div style={{ width: `${mobilePct}%`, height: '100%', background: 'var(--crimson)' }} />
+                            </div>
+                          </div>
+                          <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.9rem' }}>
+                              <span>💻 Ordinateur</span>
+                              <strong>{desktopPct} % ({s.desktopCount})</strong>
+                            </div>
+                            <div style={{ height: '10px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+                              <div style={{ width: `${desktopPct}%`, height: '100%', background: 'var(--gold)' }} />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </section>
+                  </div>
+                </>
+              );
+            })()}
 
             {/* TAB 1: WORKSHOPS & STAGES */}
             {tab === 'workshops' && (

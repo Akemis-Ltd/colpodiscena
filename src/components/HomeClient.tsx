@@ -61,6 +61,29 @@ interface HomeClientProps {
   workshops: PublicWorkshop[];
 }
 
+function trackEvent(eventType: 'pageview' | 'booking' | 'pdf' | 'video', label = '') {
+  try {
+    const payload = JSON.stringify({
+      eventType,
+      path: window.location.pathname,
+      label,
+      referrer: document.referrer || '',
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    }
+  } catch {
+    // ignore tracking failures
+  }
+}
+
 function attachLightDismissFallback(dialog: HTMLDialogElement | null) {
   if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
   const handler = (event: MouseEvent) => {
@@ -117,6 +140,7 @@ export default function HomeClient({
   const regDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    trackEvent('pageview');
     const cleanups = [
       attachLightDismissFallback(showDialogRef.current),
       attachLightDismissFallback(videoDialogRef.current),
@@ -149,6 +173,7 @@ export default function HomeClient({
   }
 
   function openVideoModal() {
+    trackEvent('video', 'Teaser Hero');
     setVideoOpen(true);
     videoDialogRef.current?.showModal();
   }
@@ -363,6 +388,7 @@ export default function HomeClient({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-primary btn-sm"
+                        onClick={() => trackEvent('booking', `${d.showTitle} — ${d.eventDateLabel}`)}
                       >
                         Réserver ↗
                       </a>
@@ -438,6 +464,7 @@ export default function HomeClient({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-gold"
+                        onClick={() => trackEvent('pdf', s.title)}
                       >
                         Dossier PDF ↗
                       </a>
