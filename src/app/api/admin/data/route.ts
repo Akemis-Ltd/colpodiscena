@@ -3,6 +3,7 @@ import { asc, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb } from '@/db';
 import {
+  adminUsers,
   inquiries,
   reviews,
   shows,
@@ -12,7 +13,7 @@ import {
   workshopRegistrations,
   workshops,
 } from '@/db/schema';
-import { isAuthenticated } from '@/lib/auth';
+import { hashPassword, isAuthenticated } from '@/lib/auth';
 import { DEFAULT_SITE_SETTINGS } from '@/lib/content';
 
 export async function GET() {
@@ -207,6 +208,10 @@ const actionSchema = z.discriminatedUnion('action', [
     action: z.literal('delete_inquiry'),
     id: z.number().int().positive(),
   }),
+  z.object({
+    action: z.literal('update_admin_password'),
+    newPassword: z.string().min(8, 'Au moins 8 caractères requis.'),
+  }),
 ]);
 
 export async function POST(request: Request) {
@@ -385,6 +390,17 @@ export async function POST(request: Request) {
       case 'delete_inquiry':
         await db.delete(inquiries).where(eq(inquiries.id, d.id));
         break;
+
+      case 'update_admin_password': {
+        const [firstAdmin] = await db.select().from(adminUsers).limit(1);
+        if (firstAdmin) {
+          await db
+            .update(adminUsers)
+            .set({ passwordHash: hashPassword(d.newPassword), updatedAt: new Date() })
+            .where(eq(adminUsers.id, firstAdmin.id));
+        }
+        break;
+      }
     }
 
     return NextResponse.json({ ok: true });

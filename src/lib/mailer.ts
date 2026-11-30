@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 
 export interface NotificationEmail {
+  to?: string;
   subject: string;
   replyTo?: string;
   text: string;
@@ -12,7 +13,7 @@ const DEFAULT_TO = 'colpodiscena.pro@gmail.com';
 export async function sendNotificationEmail(
   mail: NotificationEmail
 ): Promise<{ sent: boolean; provider: 'resend' | 'smtp' | 'none'; error?: string }> {
-  const to = process.env.NOTIFY_EMAIL || DEFAULT_TO;
+  const to = mail.to || process.env.NOTIFY_EMAIL || DEFAULT_TO;
   const from =
     process.env.EMAIL_FROM ||
     (process.env.SMTP_USER ? `Colpo Di Scena <${process.env.SMTP_USER}>` : 'Colpo Di Scena <onboarding@resend.dev>');

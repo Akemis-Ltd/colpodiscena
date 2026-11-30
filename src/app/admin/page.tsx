@@ -179,8 +179,14 @@ const EMPTY_TEAM: Omit<TeamRow, 'id'> = {
 export default function AdminPage() {
   const [data, setData] = useState<AdminPayload | null>(null);
   const [authRequired, setAuthRequired] = useState(false);
+  const [authView, setAuthView] = useState<'login' | 'forgot' | 'reset'>('login');
+  const [resetToken, setResetToken] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [forgotId, setForgotId] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [authInfo, setAuthInfo] = useState('');
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(true);
@@ -209,6 +215,15 @@ export default function AdminPage() {
   }
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('reset');
+    if (token) {
+      setResetToken(token);
+      setAuthView('reset');
+      setAuthRequired(true);
+      setLoading(false);
+      return;
+    }
     loadData();
   }, []);
 
@@ -247,6 +262,49 @@ export default function AdminPage() {
     }
     setPassword('');
     await loadData();
+  }
+
+  async function handleForgotSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    setAuthInfo('');
+    const res = await fetch('/api/admin/forgot-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: forgotId }),
+    });
+    const j = await res.json();
+    if (!res.ok) {
+      setError(j.error || 'Erreur lors de la demande.');
+      return;
+    }
+    setAuthInfo(j.message);
+  }
+
+  async function handleResetSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    setAuthInfo('');
+    if (newPassword !== confirmPassword) {
+      setError('Les deux mots de passe ne correspondent pas.');
+      return;
+    }
+    const res = await fetch('/api/admin/reset-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: resetToken, newPassword }),
+    });
+    const j = await res.json();
+    if (!res.ok) {
+      setError(j.error || 'Lien invalide ou expiré.');
+      return;
+    }
+    window.history.replaceState({}, '', '/admin');
+    setNewPassword('');
+    setConfirmPassword('');
+    setAuthView('login');
+    await loadData();
+    notify('Nouveau mot de passe enregistré !');
   }
 
   async function handleLogout() {
@@ -394,38 +452,133 @@ export default function AdminPage() {
 
         {!loading && authRequired && (
           <div className="panel-card" style={{ maxWidth: '460px' }}>
-            <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>Connexion Administrateur</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-              Connectez-vous pour modifier les spectacles, ateliers, stages, textes, images, inscriptions et avis.
-            </p>
-            <form onSubmit={handleLogin} className="contact-form">
-              <label>
-                Identifiant
-                <input
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
-                  autoComplete="username"
-                  placeholder="Colpodiscena"
-                />
-              </label>
-              <label>
-                Mot de passe
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  autoComplete="current-password"
-                  placeholder="••••••••"
-                />
-              </label>
-              <button type="submit" className="btn btn-primary" style={{ justifySelf: 'start' }}>
-                Se connecter
-              </button>
-              {error && <div className="form-status error">{error}</div>}
-            </form>
+            {authView === 'login' && (
+              <>
+                <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>Connexion Administrateur</h2>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                  Connectez-vous pour modifier les spectacles, ateliers, stages, textes, images, inscriptions et avis.
+                </p>
+                <form onSubmit={handleLogin} className="contact-form">
+                  <label>
+                    Identifiant ou Email
+                    <input
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      required
+                      autoComplete="username"
+                      placeholder="Colpodiscena ou colpodiscena.pro@gmail.com"
+                    />
+                  </label>
+                  <label>
+                    Mot de passe
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      autoComplete="current-password"
+                      placeholder="••••••••"
+                    />
+                  </label>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+                    <button type="submit" className="btn btn-primary">
+                      Se connecter
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError('');
+                        setAuthInfo('');
+                        setAuthView('forgot');
+                      }}
+                      style={{ background: 'none', border: 0, color: 'var(--gold)', fontSize: '0.86rem', textDecoration: 'underline' }}
+                    >
+                      Mot de passe oublié ?
+                    </button>
+                  </div>
+                  {error && <div className="form-status error">{error}</div>}
+                </form>
+              </>
+            )}
+
+            {authView === 'forgot' && (
+              <>
+                <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>Mot de passe oublié</h2>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                  Saisissez votre identifiant ou adresse e-mail : un lien sécurisé (valable 1h) sera envoyé dans votre boîte aux lettres pour créer un nouveau mot de passe.
+                </p>
+                <form onSubmit={handleForgotSubmit} className="contact-form">
+                  <label>
+                    Identifiant ou Email
+                    <input
+                      type="text"
+                      value={forgotId}
+                      onChange={(e) => setForgotId(e.target.value)}
+                      required
+                      placeholder="colpodiscena.pro@gmail.com"
+                    />
+                  </label>
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <button type="submit" className="btn btn-primary">
+                      Envoyer le lien par e-mail
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={() => {
+                        setError('');
+                        setAuthInfo('');
+                        setAuthView('login');
+                      }}
+                    >
+                      Retour
+                    </button>
+                  </div>
+                  {error && <div className="form-status error">{error}</div>}
+                  {authInfo && <div className="form-status success">{authInfo}</div>}
+                </form>
+              </>
+            )}
+
+            {authView === 'reset' && (
+              <>
+                <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>Créer un nouveau mot de passe</h2>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                  Choisissez un nouveau mot de passe (8 caractères minimum).
+                </p>
+                <form onSubmit={handleResetSubmit} className="contact-form">
+                  <label>
+                    Nouveau mot de passe
+                    <input
+                      type="password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      placeholder="8 caractères minimum"
+                    />
+                  </label>
+                  <label>
+                    Confirmer le mot de passe
+                    <input
+                      type="password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      placeholder="Répétez le mot de passe"
+                    />
+                  </label>
+                  <button type="submit" className="btn btn-primary" style={{ justifySelf: 'start' }}>
+                    Enregistrer &amp; me connecter
+                  </button>
+                  {error && <div className="form-status error">{error}</div>}
+                </form>
+              </>
+            )}
           </div>
         )}
 
@@ -1518,6 +1671,45 @@ export default function AdminPage() {
 
                     <button type="submit" className="btn btn-primary" style={{ justifySelf: 'start' }}>
                       Enregistrer tous les textes &amp; images
+                    </button>
+                  </form>
+                </section>
+
+                {/* Change Admin Password */}
+                <section className="panel-card">
+                  <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
+                    Sécurité — Changer mon mot de passe
+                  </h2>
+                  <form
+                    className="contact-form"
+                    style={{ maxWidth: '460px' }}
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const form = e.currentTarget;
+                      const fd = new FormData(form);
+                      const p1 = String(fd.get('p1') || '');
+                      const p2 = String(fd.get('p2') || '');
+                      if (p1 !== p2) {
+                        alert('Les deux mots de passe ne correspondent pas.');
+                        return;
+                      }
+                      const ok = await runAction(
+                        { action: 'update_admin_password', newPassword: p1 },
+                        'Mot de passe administrateur mis à jour !'
+                      );
+                      if (ok) form.reset();
+                    }}
+                  >
+                    <label>
+                      Nouveau mot de passe (8 caractères min.)
+                      <input type="password" name="p1" required minLength={8} autoComplete="new-password" />
+                    </label>
+                    <label>
+                      Confirmer le nouveau mot de passe
+                      <input type="password" name="p2" required minLength={8} autoComplete="new-password" />
+                    </label>
+                    <button type="submit" className="btn btn-gold btn-sm" style={{ justifySelf: 'start' }}>
+                      Mettre à jour mon mot de passe
                     </button>
                   </form>
                 </section>

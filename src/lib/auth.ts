@@ -27,6 +27,26 @@ function verifyToken(token: string | undefined, expectedScope: 'admin' | 'intran
   return crypto.timingSafeEqual(a, b);
 }
 
+export function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+}
+
+export function verifyPasswordHash(password: string, stored: string): boolean {
+  const parts = stored.split(':');
+  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+  const [, salt, hex] = parts;
+  const derived = crypto.scryptSync(password, salt, 64);
+  const expected = Buffer.from(hex, 'hex');
+  if (derived.length !== expected.length) return false;
+  return crypto.timingSafeEqual(derived, expected);
+}
+
+export function hashResetToken(token: string): string {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
+
 export function checkAdminCredentials(username: string, password: string) {
   const expectedUser = (process.env.ADMIN_USERNAME || 'Colpodiscena').trim().toLowerCase();
   const expectedPass = process.env.ADMIN_PASSWORD || 'colpodiscena-admin';
