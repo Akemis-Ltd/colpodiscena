@@ -1,11 +1,18 @@
 import { NextResponse } from 'next/server';
-import { checkPassword, clearSession, setSession } from '@/lib/auth';
+import { checkAdminCredentials, clearSession, setSession } from '@/lib/auth';
 
 export async function POST(request: Request) {
   try {
-    const { password } = await request.json();
-    if (typeof password !== 'string' || !checkPassword('admin', password)) {
-      return NextResponse.json({ error: 'Mot de passe incorrect.' }, { status: 401 });
+    const { username, password } = await request.json();
+    if (
+      typeof username !== 'string' ||
+      typeof password !== 'string' ||
+      !checkAdminCredentials(username, password)
+    ) {
+      return NextResponse.json(
+        { error: 'Identifiant ou mot de passe incorrect.' },
+        { status: 401 }
+      );
     }
     await setSession('admin');
     return NextResponse.json({ ok: true });

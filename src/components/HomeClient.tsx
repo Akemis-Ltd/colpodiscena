@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { type ShowItem, type SiteContentSettings } from '@/lib/content';
 
 export interface PublicTeamMember {
@@ -847,10 +846,7 @@ export default function HomeClient({
       <footer>
         <div className="container footer-inner">
           <div>© 2026 {settings.address}</div>
-          <div className="footer-links">
-            <Link href="/intranet">Espace Intranet</Link>
-            <Link href="/admin">Administration</Link>
-          </div>
+          <div>Coup de Théâtre · Clown, Spectacles &amp; Formations</div>
         </div>
       </footer>
 

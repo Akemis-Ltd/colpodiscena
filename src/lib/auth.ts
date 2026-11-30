@@ -27,6 +27,16 @@ function verifyToken(token: string | undefined, expectedScope: 'admin' | 'intran
   return crypto.timingSafeEqual(a, b);
 }
 
+export function checkAdminCredentials(username: string, password: string) {
+  const expectedUser = (process.env.ADMIN_USERNAME || 'Colpodiscena').trim().toLowerCase();
+  const expectedPass = process.env.ADMIN_PASSWORD || 'colpodiscena-admin';
+  const userMatches = username.trim().toLowerCase() === expectedUser;
+  const a = Buffer.from(password);
+  const b = Buffer.from(expectedPass);
+  if (!userMatches || a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 export function checkPassword(scope: 'admin' | 'intranet', candidate: string) {
   const expected =
     scope === 'admin'

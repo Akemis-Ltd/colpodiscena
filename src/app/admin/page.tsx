@@ -179,6 +179,7 @@ const EMPTY_TEAM: Omit<TeamRow, 'id'> = {
 export default function AdminPage() {
   const [data, setData] = useState<AdminPayload | null>(null);
   const [authRequired, setAuthRequired] = useState(false);
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
@@ -238,10 +239,10 @@ export default function AdminPage() {
     const res = await fetch('/api/admin/auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ username, password }),
     });
     if (!res.ok) {
-      setError('Mot de passe administrateur incorrect.');
+      setError('Identifiant ou mot de passe incorrect.');
       return;
     }
     setPassword('');
@@ -399,12 +400,24 @@ export default function AdminPage() {
             </p>
             <form onSubmit={handleLogin} className="contact-form">
               <label>
+                Identifiant
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  autoComplete="username"
+                  placeholder="Colpodiscena"
+                />
+              </label>
+              <label>
                 Mot de passe
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
+                  autoComplete="current-password"
                   placeholder="••••••••"
                 />
               </label>
