@@ -106,6 +106,40 @@ export async function GET() {
     const pdfClicks = recentEvents.filter((e) => e.eventType === 'pdf').length;
     const videoClicks = recentEvents.filter((e) => e.eventType === 'video').length;
 
+    // Geo locations (grouped by city + country)
+    const locMap = new Map<
+      string,
+      { city: string; country: string; lat: number; lon: number; count: number }
+    >();
+    const countryMap = new Map<string, number>();
+    for (const pv of pageviews) {
+      if (pv.country) {
+        countryMap.set(pv.country, (countryMap.get(pv.country) || 0) + 1);
+      }
+      const lat = Number.parseFloat(pv.latitude);
+      const lon = Number.parseFloat(pv.longitude);
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        const key = `${pv.city || 'Inconnu'}|${pv.country || '??'}`;
+        const prev = locMap.get(key);
+        if (prev) {
+          prev.count += 1;
+        } else {
+          locMap.set(key, {
+            city: pv.city || 'Ville inconnue',
+            country: pv.country || '??',
+            lat,
+            lon,
+            count: 1,
+          });
+        }
+      }
+    }
+    const locations = Array.from(locMap.values()).sort((a, b) => b.count - a.count);
+    const topCountries = Array.from(countryMap.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([country, count]) => ({ country, count }));
+
     const mergedSettings = {
       ...DEFAULT_SITE_SETTINGS,
       ...(allSettings[0]?.value ?? {}),
@@ -132,6 +166,8 @@ export async function GET() {
         videoClicks,
         dailySeries,
         topReferrers,
+        locations,
+        topCountries,
       },
     });
   } catch (err) {

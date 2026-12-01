@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import MediaUploadInput from '@/components/MediaUploadInput';
+import WorldVisitsMap, { type VisitLocation } from '@/components/WorldVisitsMap';
 import type { SiteContentSettings } from '@/lib/content';
 
 interface ShowRow {
@@ -117,6 +118,8 @@ interface SiteStats {
   videoClicks: number;
   dailySeries: { date: string; count: number }[];
   topReferrers: { source: string; count: number }[];
+  locations: VisitLocation[];
+  topCountries: { country: string; count: number }[];
 }
 
 interface AdminPayload {
@@ -753,6 +756,11 @@ export default function AdminPage() {
                       })}
                     </div>
                   </section>
+
+                  <WorldVisitsMap
+                    locations={s.locations ?? []}
+                    topCountries={s.topCountries ?? []}
+                  />
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                     <section className="panel-card">

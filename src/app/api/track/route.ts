@@ -46,6 +46,16 @@ export async function POST(request: Request) {
 
     const device = /mobile|android|iphone|ipad/i.test(ua) ? 'mobile' : 'desktop';
     const referrer = normalizeReferrer(parsed.data.referrer);
+    const country = (request.headers.get('x-vercel-ip-country') || '').trim().toUpperCase();
+    const rawCity = request.headers.get('x-vercel-ip-city') || '';
+    let city = rawCity;
+    try {
+      city = decodeURIComponent(rawCity);
+    } catch {
+      city = rawCity;
+    }
+    const latitude = (request.headers.get('x-vercel-ip-latitude') || '').trim();
+    const longitude = (request.headers.get('x-vercel-ip-longitude') || '').trim();
 
     await getDb().insert(pageEvents).values({
       eventType: parsed.data.eventType,
@@ -53,6 +63,10 @@ export async function POST(request: Request) {
       label: parsed.data.label,
       referrer,
       device,
+      country,
+      city,
+      latitude,
+      longitude,
     });
 
     return NextResponse.json({ ok: true });

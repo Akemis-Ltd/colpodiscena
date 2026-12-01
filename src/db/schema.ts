@@ -160,5 +160,9 @@ export const pageEvents = pgTable('page_events', {
   label: text('label').notNull().default(''),
   referrer: text('referrer').notNull().default('Direct'),
   device: text('device').notNull().default('desktop'), // 'mobile' | 'desktop'
+  country: text('country').notNull().default(''),
+  city: text('city').notNull().default(''),
+  latitude: text('latitude').notNull().default(''),
+  longitude: text('longitude').notNull().default(''),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 });
