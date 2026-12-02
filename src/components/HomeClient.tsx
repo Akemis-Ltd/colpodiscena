@@ -110,7 +110,7 @@ export default function HomeClient({
 }: HomeClientProps) {
   const [navOpen, setNavOpen] = useState(false);
   const [activeCity, setActiveCity] = useState('Tous');
-  const [activeTab, setActiveTab] = useState<'entreprise' | 'soins'>('entreprise');
+  const [activeTab, setActiveTab] = useState<'entreprise' | 'soins' | 'scolaire'>('entreprise');
   const [activeShow, setActiveShow] = useState<ShowItem | null>(null);
   const [videoOpen, setVideoOpen] = useState(false);
   const [selectedWorkshop, setSelectedWorkshop] = useState<PublicWorkshop | null>(null);
@@ -294,7 +294,7 @@ export default function HomeClient({
           <nav className={`nav-links ${navOpen ? 'open' : ''}`} aria-label="Navigation principale">
             <a href="#spectacles" onClick={() => setNavOpen(false)}>Spectacles</a>
             <a href="#ateliers" onClick={() => setNavOpen(false)}>Ateliers &amp; Stages</a>
-            <a href="#interventions" onClick={() => setNavOpen(false)}>Entreprises &amp; Hôpitaux</a>
+            <a href="#interventions" onClick={() => setNavOpen(false)}>Interventions sur-mesure</a>
             <a href="#equipe" onClick={() => setNavOpen(false)}>La Compagnie</a>
             <a
               href="#contact"
@@ -649,10 +649,10 @@ export default function HomeClient({
             <div className="section-head reveal">
               <div>
                 <span className="eyebrow">Hors les murs</span>
-                <h2 className="section-title">Interventions Sur-Mesure</h2>
+                <h2 className="section-title">Interventions sur-mesure</h2>
               </div>
               <p className="section-desc">
-                Le jeu clownesque comme levier de cohésion en entreprise et parenthèse d’humanité en milieu hospitalier et EHPAD.
+                Le jeu théâtral et clownesque au service des entreprises, du milieu de soins, des associations et des établissements scolaires.
               </p>
             </div>
 
@@ -665,7 +665,7 @@ export default function HomeClient({
                   aria-selected={activeTab === 'entreprise'}
                   onClick={() => setActiveTab('entreprise')}
                 >
-                  Intervention en Entreprise
+                  Entreprise
                 </button>
                 <button
                   type="button"
@@ -674,11 +674,20 @@ export default function HomeClient({
                   aria-selected={activeTab === 'soins'}
                   onClick={() => setActiveTab('soins')}
                 >
-                  Intervention en Milieu de Soins
+                  Milieu de Soins
+                </button>
+                <button
+                  type="button"
+                  className={`tab-btn ${activeTab === 'scolaire' ? 'active' : ''}`}
+                  role="tab"
+                  aria-selected={activeTab === 'scolaire'}
+                  onClick={() => setActiveTab('scolaire')}
+                >
+                  Associations &amp; Établissements Scolaires
                 </button>
               </div>
 
-              {activeTab === 'entreprise' ? (
+              {activeTab === 'entreprise' && (
                 <div className="tab-panel" role="tabpanel">
                   <img
                     src={settings.entrepriseImage}
@@ -707,7 +716,9 @@ export default function HomeClient({
                     </a>
                   </div>
                 </div>
-              ) : (
+              )}
+
+              {activeTab === 'soins' && (
                 <div className="tab-panel" role="tabpanel">
                   <img
                     src={settings.soinsImage}
@@ -733,6 +744,37 @@ export default function HomeClient({
                       onClick={() => setContactSubject('Projet Intervention Milieu de Soins')}
                     >
                       Établir un projet d’intervention
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'scolaire' && (
+                <div className="tab-panel" role="tabpanel">
+                  <img
+                    src={settings.scolaireImage}
+                    alt="Atelier théâtre et prise de parole en association et établissement scolaire"
+                    loading="lazy"
+                    width={1000}
+                    height={750}
+                  />
+                  <div>
+                    <span className="eyebrow">Associations · Collèges · Lycées · Enseignement supérieur</span>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', margin: '0 0 0.8rem' }}>
+                      {settings.scolaireTitle}
+                    </h3>
+                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>{settings.scolaireLead}</p>
+                    <ul className="feature-list">
+                      {settings.scolairePoints.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href="#contact"
+                      className="btn btn-primary"
+                      onClick={() => setContactSubject('Intervention Association / Établissement scolaire')}
+                    >
+                      Construire un projet d’atelier
                     </a>
                   </div>
                 </div>
@@ -846,6 +888,9 @@ export default function HomeClient({
                     <option value="Inscription Atelier Clown">Inscription Atelier Clown</option>
                     <option value="Devis Intervention Entreprise">Devis Intervention Entreprise</option>
                     <option value="Projet Intervention Milieu de Soins">Projet Intervention Milieu de Soins</option>
+                    <option value="Intervention Association / Établissement scolaire">
+                      Intervention Association / Établissement scolaire
+                    </option>
                     <option value="Autre demande">Autre demande</option>
                   </select>
                 </label>

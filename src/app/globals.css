@@ -565,18 +565,19 @@ section {
 }
 .tab-bar {
   display: flex;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
   background: var(--bg-elev);
 }
 .tab-btn {
-  flex: 1;
-  padding: 1.25rem 1.5rem;
+  flex: 1 1 220px;
+  padding: 1.15rem 1.25rem;
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
   font-weight: 600;
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 0.96rem;
   transition: all 0.2s ease;
 }
 .tab-btn.active {

@@ -2049,7 +2049,7 @@ export default function AdminPage() {
                       </label>
                     </div>
 
-                    <h3 style={{ color: 'var(--gold)', margin: '1rem 0 0' }}>Entreprises &amp; Hôpitaux</h3>
+                    <h3 style={{ color: 'var(--gold)', margin: '1rem 0 0' }}>Interventions sur-mesure</h3>
                     <div className="form-row">
                       <label>
                         Titre Entreprise
@@ -2093,6 +2093,50 @@ export default function AdminPage() {
                           rows={3}
                           value={settingsDraft.soinsLead}
                           onChange={(e) => setSettingsDraft({ ...settingsDraft, soinsLead: e.target.value })}
+                        />
+                      </label>
+                    </div>
+
+                    <h4 style={{ color: 'var(--gold)', margin: '0.75rem 0 0', fontSize: '0.95rem' }}>
+                      Associations &amp; Établissements Scolaires
+                    </h4>
+                    <div className="form-row">
+                      <label>
+                        Titre Associations &amp; Scolaire
+                        <input
+                          value={settingsDraft.scolaireTitle}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, scolaireTitle: e.target.value })}
+                        />
+                      </label>
+                      <MediaUploadInput
+                        label="Photo Associations & Scolaire"
+                        value={settingsDraft.scolaireImage}
+                        onChange={(url) => setSettingsDraft({ ...settingsDraft, scolaireImage: url })}
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Description Associations &amp; Scolaire
+                        <textarea
+                          rows={4}
+                          value={settingsDraft.scolaireLead}
+                          onChange={(e) => setSettingsDraft({ ...settingsDraft, scolaireLead: e.target.value })}
+                        />
+                      </label>
+                      <label>
+                        Points clés / Ateliers proposés (1 par ligne)
+                        <textarea
+                          rows={4}
+                          value={(settingsDraft.scolairePoints ?? []).join('\n')}
+                          onChange={(e) =>
+                            setSettingsDraft({
+                              ...settingsDraft,
+                              scolairePoints: e.target.value
+                                .split('\n')
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            })
+                          }
                         />
                       </label>
                     </div>

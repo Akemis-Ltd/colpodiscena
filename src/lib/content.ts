@@ -20,6 +20,10 @@ export interface SiteContentSettings {
   soinsLead: string;
   soinsImage: string;
   soinsPoints: string[];
+  scolaireTitle: string;
+  scolaireLead: string;
+  scolaireImage: string;
+  scolairePoints: string[];
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteContentSettings = {
@@ -54,6 +58,16 @@ export const DEFAULT_SITE_SETTINGS: SiteContentSettings = {
     'Offrir des moments de relation privilégiée et alléger les souffrances par le jeu et l’imaginaire.',
     'Créer des repères joyeux partagés entre patients, résidents, familles et soignants.',
     'Protocole d’intervention sur-mesure établi avec la direction et l’équipe de soins.',
+  ],
+  scolaireTitle: 'Éloquence, confiance en soi & préparation aux oraux',
+  scolaireLead:
+    'Nous intervenons auprès des associations, collèges, lycées, universités et structures jeunesse pour accompagner élèves, étudiants et adhérents dans leur aisance à l’oral grâce aux outils du théâtre et du clown.',
+  scolaireImage: '/assets/img/atelier-castelginest.webp',
+  scolairePoints: [
+    'Préparation aux oraux d’examen : gestion du trac, posture, respiration, structuration du propos et présence face au jury (Grand Oral, brevet, concours, soutenances).',
+    'Entretiens d’embauche : valoriser son parcours avec authenticité, gagner en repartie et gérer les questions imprévues.',
+    'Aide à la prise de parole en public : poser sa voix, occuper l’espace, capter l’attention et rendre son discours vivant.',
+    'Travail sur la confiance en soi : apprivoiser le regard des autres, transformer le doute en énergie positive et oser s’exprimer sans crainte du jugement.',
   ],
 };
 
