@@ -134,7 +134,15 @@ interface AdminPayload {
   stats: SiteStats;
 }
 
-type AdminTab = 'stats' | 'workshops' | 'shows' | 'registrations' | 'reviews' | 'inquiries' | 'content';
+type AdminTab =
+  | 'stats'
+  | 'workshops'
+  | 'shows'
+  | 'interventions'
+  | 'registrations'
+  | 'reviews'
+  | 'inquiries'
+  | 'content';
 
 function downloadCsv(filename: string, headers: string[], rows: string[][]) {
   const esc = (v: string) => `"${String(v ?? '').replaceAll('"', '""')}"`;
@@ -649,6 +657,13 @@ export default function AdminPage() {
                 onClick={() => setTab('shows')}
               >
                 🎬 Spectacles &amp; Dates ({data.shows.length})
+              </button>
+              <button
+                type="button"
+                className={`pill ${tab === 'interventions' ? 'active' : ''}`}
+                onClick={() => setTab('interventions')}
+              >
+                🤝 Interventions sur-mesure (3)
               </button>
               <button
                 type="button"
@@ -1645,6 +1660,216 @@ export default function AdminPage() {
               </>
             )}
 
+            {/* TAB: INTERVENTIONS SUR-MESURE */}
+            {tab === 'interventions' && settingsDraft && (
+              <form
+                className="contact-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runAction(
+                    { action: 'save_settings', settings: settingsDraft },
+                    'Interventions sur-mesure mises à jour !'
+                  );
+                }}
+              >
+                <section className="panel-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+                    <div>
+                      <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                        1. Intervention en Entreprise
+                      </h2>
+                      <p style={{ color: 'var(--text-muted)', margin: '0.25rem 0 0', fontSize: '0.88rem' }}>
+                        Team Building · Éloquence · Jeux de rôle
+                      </p>
+                    </div>
+                    <button type="submit" className="btn btn-primary btn-sm">
+                      Enregistrer
+                    </button>
+                  </div>
+                  <div className="contact-form">
+                    <div className="form-row">
+                      <label>
+                        Titre
+                        <input
+                          value={settingsDraft.entrepriseTitle}
+                          onChange={(e) =>
+                            setSettingsDraft({ ...settingsDraft, entrepriseTitle: e.target.value })
+                          }
+                        />
+                      </label>
+                      <MediaUploadInput
+                        label="Photo Entreprise"
+                        value={settingsDraft.entrepriseImage}
+                        onChange={(url) =>
+                          setSettingsDraft({ ...settingsDraft, entrepriseImage: url })
+                        }
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Description
+                        <textarea
+                          rows={4}
+                          value={settingsDraft.entrepriseLead}
+                          onChange={(e) =>
+                            setSettingsDraft({ ...settingsDraft, entrepriseLead: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label>
+                        Points clés / Modules (1 par ligne)
+                        <textarea
+                          rows={4}
+                          value={(settingsDraft.entreprisePoints ?? []).join('\n')}
+                          onChange={(e) =>
+                            setSettingsDraft({
+                              ...settingsDraft,
+                              entreprisePoints: e.target.value
+                                .split('\n')
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </section>
+
+                <section className="panel-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+                    <div>
+                      <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                        2. Intervention en Milieu de Soins
+                      </h2>
+                      <p style={{ color: 'var(--text-muted)', margin: '0.25rem 0 0', fontSize: '0.88rem' }}>
+                        Hôpital · EHPAD · Maison Senior
+                      </p>
+                    </div>
+                    <button type="submit" className="btn btn-primary btn-sm">
+                      Enregistrer
+                    </button>
+                  </div>
+                  <div className="contact-form">
+                    <div className="form-row">
+                      <label>
+                        Titre
+                        <input
+                          value={settingsDraft.soinsTitle}
+                          onChange={(e) =>
+                            setSettingsDraft({ ...settingsDraft, soinsTitle: e.target.value })
+                          }
+                        />
+                      </label>
+                      <MediaUploadInput
+                        label="Photo Milieu de Soins"
+                        value={settingsDraft.soinsImage}
+                        onChange={(url) =>
+                          setSettingsDraft({ ...settingsDraft, soinsImage: url })
+                        }
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Description
+                        <textarea
+                          rows={4}
+                          value={settingsDraft.soinsLead}
+                          onChange={(e) =>
+                            setSettingsDraft({ ...settingsDraft, soinsLead: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label>
+                        Points clés / Engagements (1 par ligne)
+                        <textarea
+                          rows={4}
+                          value={(settingsDraft.soinsPoints ?? []).join('\n')}
+                          onChange={(e) =>
+                            setSettingsDraft({
+                              ...settingsDraft,
+                              soinsPoints: e.target.value
+                                .split('\n')
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </section>
+
+                <section className="panel-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+                    <div>
+                      <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                        3. Associations &amp; Établissements Scolaires
+                      </h2>
+                      <p style={{ color: 'var(--text-muted)', margin: '0.25rem 0 0', fontSize: '0.88rem' }}>
+                        Oraux d’examen · Entretiens d’embauche · Prise de parole en public · Confiance en soi
+                      </p>
+                    </div>
+                    <button type="submit" className="btn btn-primary btn-sm">
+                      Enregistrer
+                    </button>
+                  </div>
+                  <div className="contact-form">
+                    <div className="form-row">
+                      <label>
+                        Titre
+                        <input
+                          value={settingsDraft.scolaireTitle}
+                          onChange={(e) =>
+                            setSettingsDraft({ ...settingsDraft, scolaireTitle: e.target.value })
+                          }
+                        />
+                      </label>
+                      <MediaUploadInput
+                        label="Photo Art Oratoire / Scolaire"
+                        value={settingsDraft.scolaireImage}
+                        onChange={(url) =>
+                          setSettingsDraft({ ...settingsDraft, scolaireImage: url })
+                        }
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label>
+                        Description
+                        <textarea
+                          rows={4}
+                          value={settingsDraft.scolaireLead}
+                          onChange={(e) =>
+                            setSettingsDraft({ ...settingsDraft, scolaireLead: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label>
+                        Ateliers proposés (1 par ligne)
+                        <textarea
+                          rows={5}
+                          value={(settingsDraft.scolairePoints ?? []).join('\n')}
+                          onChange={(e) =>
+                            setSettingsDraft({
+                              ...settingsDraft,
+                              scolairePoints: e.target.value
+                                .split('\n')
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </section>
+
+                <button type="submit" className="btn btn-primary" style={{ justifySelf: 'start' }}>
+                  Enregistrer toutes les interventions sur-mesure
+                </button>
+              </form>
+            )}
+
             {/* TAB 3: SUBSCRIPTIONS / REGISTRATIONS */}
             {tab === 'registrations' && (
               <section className="panel-card">
@@ -2045,98 +2270,6 @@ export default function AdminPage() {
                         <input
                           value={settingsDraft.heroYoutubeId}
                           onChange={(e) => setSettingsDraft({ ...settingsDraft, heroYoutubeId: e.target.value })}
-                        />
-                      </label>
-                    </div>
-
-                    <h3 style={{ color: 'var(--gold)', margin: '1rem 0 0' }}>Interventions sur-mesure</h3>
-                    <div className="form-row">
-                      <label>
-                        Titre Entreprise
-                        <input
-                          value={settingsDraft.entrepriseTitle}
-                          onChange={(e) => setSettingsDraft({ ...settingsDraft, entrepriseTitle: e.target.value })}
-                        />
-                      </label>
-                      <label>
-                        Titre Milieu de Soins
-                        <input
-                          value={settingsDraft.soinsTitle}
-                          onChange={(e) => setSettingsDraft({ ...settingsDraft, soinsTitle: e.target.value })}
-                        />
-                      </label>
-                    </div>
-                    <div className="form-row">
-                      <MediaUploadInput
-                        label="Photo Entreprise"
-                        value={settingsDraft.entrepriseImage}
-                        onChange={(url) => setSettingsDraft({ ...settingsDraft, entrepriseImage: url })}
-                      />
-                      <MediaUploadInput
-                        label="Photo Milieu de Soins"
-                        value={settingsDraft.soinsImage}
-                        onChange={(url) => setSettingsDraft({ ...settingsDraft, soinsImage: url })}
-                      />
-                    </div>
-                    <div className="form-row">
-                      <label>
-                        Description Entreprise
-                        <textarea
-                          rows={3}
-                          value={settingsDraft.entrepriseLead}
-                          onChange={(e) => setSettingsDraft({ ...settingsDraft, entrepriseLead: e.target.value })}
-                        />
-                      </label>
-                      <label>
-                        Description Milieu de Soins
-                        <textarea
-                          rows={3}
-                          value={settingsDraft.soinsLead}
-                          onChange={(e) => setSettingsDraft({ ...settingsDraft, soinsLead: e.target.value })}
-                        />
-                      </label>
-                    </div>
-
-                    <h4 style={{ color: 'var(--gold)', margin: '0.75rem 0 0', fontSize: '0.95rem' }}>
-                      Associations &amp; Établissements Scolaires
-                    </h4>
-                    <div className="form-row">
-                      <label>
-                        Titre Associations &amp; Scolaire
-                        <input
-                          value={settingsDraft.scolaireTitle}
-                          onChange={(e) => setSettingsDraft({ ...settingsDraft, scolaireTitle: e.target.value })}
-                        />
-                      </label>
-                      <MediaUploadInput
-                        label="Photo Associations & Scolaire"
-                        value={settingsDraft.scolaireImage}
-                        onChange={(url) => setSettingsDraft({ ...settingsDraft, scolaireImage: url })}
-                      />
-                    </div>
-                    <div className="form-row">
-                      <label>
-                        Description Associations &amp; Scolaire
-                        <textarea
-                          rows={4}
-                          value={settingsDraft.scolaireLead}
-                          onChange={(e) => setSettingsDraft({ ...settingsDraft, scolaireLead: e.target.value })}
-                        />
-                      </label>
-                      <label>
-                        Points clés / Ateliers proposés (1 par ligne)
-                        <textarea
-                          rows={4}
-                          value={(settingsDraft.scolairePoints ?? []).join('\n')}
-                          onChange={(e) =>
-                            setSettingsDraft({
-                              ...settingsDraft,
-                              scolairePoints: e.target.value
-                                .split('\n')
-                                .map((s) => s.trim())
-                                .filter(Boolean),
-                            })
-                          }
                         />
                       </label>
                     </div>
