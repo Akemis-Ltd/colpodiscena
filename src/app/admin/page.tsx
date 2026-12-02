@@ -376,8 +376,18 @@ export default function AdminPage() {
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
+    const cleanDates = editingWorkshop.dates.map((s) => s.trim()).filter(Boolean);
+    const cleanLinks = editingWorkshop.registrationLinks
+      .map((l) => ({ label: l.label.trim() || 'S’inscrire ↗', url: l.url.trim() }))
+      .filter((l) => Boolean(l.url));
     const ok = await runAction(
-      { action: 'upsert_workshop', ...editingWorkshop, slug },
+      {
+        action: 'upsert_workshop',
+        ...editingWorkshop,
+        slug,
+        dates: cleanDates,
+        registrationLinks: cleanLinks,
+      },
       'Atelier / Stage enregistré !'
     );
     if (ok) setEditingWorkshop(null);
@@ -394,8 +404,18 @@ export default function AdminPage() {
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
+    const cleanCredits = editingShow.credits
+      .map((c) => ({ role: c.role.trim(), name: c.name.trim() }))
+      .filter((c) => c.role && c.name);
+    const cleanGallery = editingShow.gallery.map((s) => s.trim()).filter(Boolean);
     const ok = await runAction(
-      { action: 'upsert_show', ...editingShow, slug },
+      {
+        action: 'upsert_show',
+        ...editingShow,
+        slug,
+        credits: cleanCredits,
+        gallery: cleanGallery,
+      },
       'Spectacle enregistré !'
     );
     if (ok) setEditingShow(null);
@@ -1013,29 +1033,90 @@ export default function AdminPage() {
                           onChange={(e) =>
                             setEditingWorkshop({
                               ...editingWorkshop,
-                              dates: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
+                              dates: e.target.value.split('\n'),
                             })
                           }
                         />
                       </label>
-                      <label>
-                        Liens d’inscription externes optionnels (1 par ligne : Libellé | URL — laisser vide pour inscription sur le site)
-                        <textarea
-                          rows={5}
-                          placeholder="Inscription Hebdomadaire ↗ | https://theatredufard.fr/..."
-                          value={editingWorkshop.registrationLinks.map((l) => `${l.label} | ${l.url}`).join('\n')}
-                          onChange={(e) =>
-                            setEditingWorkshop({
-                              ...editingWorkshop,
-                              registrationLinks: e.target.value
-                                .split('\n')
-                                .map((line) => line.split('|').map((p) => p.trim()))
-                                .filter((parts) => parts.length === 2 && parts[0] && parts[1])
-                                .map(([label, url]) => ({ label, url })),
-                            })
-                          }
-                        />
-                      </label>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                          <span style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                            Liens d’inscription externes (optionnel — laisser vide pour inscription sur le site)
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-gold btn-sm"
+                            onClick={() =>
+                              setEditingWorkshop({
+                                ...editingWorkshop,
+                                registrationLinks: [
+                                  ...editingWorkshop.registrationLinks,
+                                  { label: 'S’inscrire ↗', url: '' },
+                                ],
+                              })
+                            }
+                          >
+                            + Ajouter un lien
+                          </button>
+                        </div>
+                        {editingWorkshop.registrationLinks.length === 0 ? (
+                          <div
+                            style={{
+                              padding: '0.85rem 1rem',
+                              borderRadius: '10px',
+                              border: '1px dashed var(--border)',
+                              color: 'var(--text-muted)',
+                              fontSize: '0.84rem',
+                            }}
+                          >
+                            Aucun lien externe — le bouton « S’inscrire » ouvrira le formulaire du site.
+                          </div>
+                        ) : (
+                          editingWorkshop.registrationLinks.map((lnk, idx) => (
+                            <div
+                              key={idx}
+                              style={{
+                                display: 'grid',
+                                gridTemplateColumns: '1fr 1.3fr auto',
+                                gap: '0.45rem',
+                                alignItems: 'center',
+                              }}
+                            >
+                              <input
+                                type="text"
+                                placeholder="Texte du bouton (ex. S’inscrire ↗)"
+                                value={lnk.label}
+                                onChange={(e) => {
+                                  const next = [...editingWorkshop.registrationLinks];
+                                  next[idx] = { ...next[idx], label: e.target.value };
+                                  setEditingWorkshop({ ...editingWorkshop, registrationLinks: next });
+                                }}
+                              />
+                              <input
+                                type="url"
+                                placeholder="https://..."
+                                value={lnk.url}
+                                onChange={(e) => {
+                                  const next = [...editingWorkshop.registrationLinks];
+                                  next[idx] = { ...next[idx], url: e.target.value };
+                                  setEditingWorkshop({ ...editingWorkshop, registrationLinks: next });
+                                }}
+                              />
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                aria-label="Supprimer ce lien"
+                                onClick={() => {
+                                  const next = editingWorkshop.registrationLinks.filter((_, i) => i !== idx);
+                                  setEditingWorkshop({ ...editingWorkshop, registrationLinks: next });
+                                }}
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          ))
+                        )}
+                      </div>
                     </div>
                     <div style={{ display: 'flex', gap: '0.7rem' }}>
                       <button type="submit" className="btn btn-primary btn-sm">
@@ -1266,23 +1347,68 @@ export default function AdminPage() {
                         />
                       </label>
                       <div className="form-row">
-                        <label>
-                          Crédits (1 par ligne : Rôle : Nom)
-                          <textarea
-                            rows={4}
-                            value={editingShow.credits.map((c) => `${c.role} : ${c.name}`).join('\n')}
-                            onChange={(e) =>
-                              setEditingShow({
-                                ...editingShow,
-                                credits: e.target.value
-                                  .split('\n')
-                                  .map((line) => line.split(':').map((p) => p.trim()))
-                                  .filter((p) => p.length >= 2 && p[0] && p[1])
-                                  .map(([role, ...rest]) => ({ role, name: rest.join(':') })),
-                              })
-                            }
-                          />
-                        </label>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                            <span style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>Crédits du spectacle</span>
+                            <button
+                              type="button"
+                              className="btn btn-gold btn-sm"
+                              onClick={() =>
+                                setEditingShow({
+                                  ...editingShow,
+                                  credits: [...editingShow.credits, { role: '', name: '' }],
+                                })
+                              }
+                            >
+                              + Ajouter un crédit
+                            </button>
+                          </div>
+                          {editingShow.credits.map((c, idx) => (
+                            <div
+                              key={idx}
+                              style={{
+                                display: 'grid',
+                                gridTemplateColumns: '1fr 1fr auto',
+                                gap: '0.45rem',
+                                alignItems: 'center',
+                              }}
+                            >
+                              <input
+                                type="text"
+                                placeholder="Rôle (ex. Mise en scène)"
+                                value={c.role}
+                                onChange={(e) => {
+                                  const next = [...editingShow.credits];
+                                  next[idx] = { ...next[idx], role: e.target.value };
+                                  setEditingShow({ ...editingShow, credits: next });
+                                }}
+                              />
+                              <input
+                                type="text"
+                                placeholder="Nom"
+                                value={c.name}
+                                onChange={(e) => {
+                                  const next = [...editingShow.credits];
+                                  next[idx] = { ...next[idx], name: e.target.value };
+                                  setEditingShow({ ...editingShow, credits: next });
+                                }}
+                              />
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                aria-label="Supprimer ce crédit"
+                                onClick={() =>
+                                  setEditingShow({
+                                    ...editingShow,
+                                    credits: editingShow.credits.filter((_, i) => i !== idx),
+                                  })
+                                }
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          ))}
+                        </div>
                         <label>
                           Photos galerie (1 URL par ligne)
                           <textarea
@@ -1291,7 +1417,7 @@ export default function AdminPage() {
                             onChange={(e) =>
                               setEditingShow({
                                 ...editingShow,
-                                gallery: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
+                                gallery: e.target.value.split('\n'),
                               })
                             }
                           />
@@ -1666,8 +1792,15 @@ export default function AdminPage() {
                 className="contact-form"
                 onSubmit={(e) => {
                   e.preventDefault();
+                  const cleaned = {
+                    ...settingsDraft,
+                    entreprisePoints: (settingsDraft.entreprisePoints ?? []).map((s) => s.trim()).filter(Boolean),
+                    soinsPoints: (settingsDraft.soinsPoints ?? []).map((s) => s.trim()).filter(Boolean),
+                    scolairePoints: (settingsDraft.scolairePoints ?? []).map((s) => s.trim()).filter(Boolean),
+                  };
+                  setSettingsDraft(cleaned);
                   runAction(
-                    { action: 'save_settings', settings: settingsDraft },
+                    { action: 'save_settings', settings: cleaned },
                     'Interventions sur-mesure mises à jour !'
                   );
                 }}
@@ -1724,10 +1857,7 @@ export default function AdminPage() {
                           onChange={(e) =>
                             setSettingsDraft({
                               ...settingsDraft,
-                              entreprisePoints: e.target.value
-                                .split('\n')
-                                .map((s) => s.trim())
-                                .filter(Boolean),
+                              entreprisePoints: e.target.value.split('\n'),
                             })
                           }
                         />
@@ -1788,10 +1918,7 @@ export default function AdminPage() {
                           onChange={(e) =>
                             setSettingsDraft({
                               ...settingsDraft,
-                              soinsPoints: e.target.value
-                                .split('\n')
-                                .map((s) => s.trim())
-                                .filter(Boolean),
+                              soinsPoints: e.target.value.split('\n'),
                             })
                           }
                         />
@@ -1852,10 +1979,7 @@ export default function AdminPage() {
                           onChange={(e) =>
                             setSettingsDraft({
                               ...settingsDraft,
-                              scolairePoints: e.target.value
-                                .split('\n')
-                                .map((s) => s.trim())
-                                .filter(Boolean),
+                              scolairePoints: e.target.value.split('\n'),
                             })
                           }
                         />
