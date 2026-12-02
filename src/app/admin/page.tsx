@@ -1114,6 +1114,64 @@ export default function AdminPage() {
                       <h3 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.5rem' }}>
                         {editingShow.id ? `Modifier : ${editingShow.title}` : 'Nouveau spectacle'}
                       </h3>
+                      {editingShow.slug && (
+                        <div
+                          style={{
+                            padding: '0.85rem 1rem',
+                            borderRadius: '10px',
+                            background: 'rgba(214, 40, 57, 0.08)',
+                            border: '1px solid var(--border-gold)',
+                            fontSize: '0.88rem',
+                          }}
+                        >
+                          <div style={{ color: 'var(--gold)', fontWeight: 700, marginBottom: '0.45rem' }}>
+                            Dates, lieux et billetterie de ce spectacle (affichés sur l’accueil) :
+                          </div>
+                          {data.tourDates.filter((d) => d.showSlug === editingShow.slug).length === 0 ? (
+                            <span style={{ color: 'var(--text-muted)' }}>
+                              Aucune date enregistrée. Utilisez le bloc « Dates de tournée &amp; Réservations » ci-dessous.
+                            </span>
+                          ) : (
+                            <div style={{ display: 'grid', gap: '0.45rem' }}>
+                              {data.tourDates
+                                .filter((d) => d.showSlug === editingShow.slug)
+                                .map((d) => (
+                                  <div
+                                    key={d.id}
+                                    style={{
+                                      display: 'flex',
+                                      justifyContent: 'space-between',
+                                      alignItems: 'center',
+                                      gap: '0.75rem',
+                                      flexWrap: 'wrap',
+                                    }}
+                                  >
+                                    <span>
+                                      <strong>{d.eventDateLabel}</strong> — {d.venue ? `${d.venue} — ` : ''}
+                                      {d.city}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      className="btn btn-gold btn-sm"
+                                      onClick={() => {
+                                        setEditingShow(null);
+                                        setEditingTourDate({ ...d, eventDateIso: d.eventDateIso || '' });
+                                        requestAnimationFrame(() => {
+                                          document.getElementById('tour-date-editor')?.scrollIntoView({
+                                            behavior: 'smooth',
+                                            block: 'center',
+                                          });
+                                        });
+                                      }}
+                                    >
+                                      Modifier date / lieu
+                                    </button>
+                                  </div>
+                                ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                       <div className="form-row">
                         <label>
                           Titre du spectacle
@@ -1485,7 +1543,7 @@ export default function AdminPage() {
                                   });
                                 }}
                               >
-                                Modifier
+                                Modifier date / lieu
                               </button>
                               <button
                                 type="button"
