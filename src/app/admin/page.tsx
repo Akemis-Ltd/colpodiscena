@@ -167,6 +167,19 @@ const EMPTY_WORKSHOP: Omit<WorkshopRow, 'id'> = {
   sortOrder: 0,
 };
 
+const SHOW_STATUSES = ['En création', 'En tournée', 'Terminé'] as const;
+
+function normalizeShowStatus(status: string): (typeof SHOW_STATUSES)[number] {
+  const norm = status
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (norm.includes('creation')) return 'En création';
+  if (norm.includes('termine')) return 'Terminé';
+  return 'En tournée';
+}
+
 const EMPTY_SHOW: Omit<ShowRow, 'id'> = {
   slug: '',
   title: '',
@@ -1182,11 +1195,15 @@ export default function AdminPage() {
                           />
                         </label>
                         <label>
-                          Statut (En tournée / En création)
-                          <input
-                            value={editingShow.status}
+                          Statut du spectacle
+                          <select
+                            value={normalizeShowStatus(editingShow.status)}
                             onChange={(e) => setEditingShow({ ...editingShow, status: e.target.value })}
-                          />
+                          >
+                            <option value="En création">En création</option>
+                            <option value="En tournée">En tournée</option>
+                            <option value="Terminé">Terminé (masqué du site)</option>
+                          </select>
                         </label>
                       </div>
                       <div className="form-row">
@@ -1303,9 +1320,47 @@ export default function AdminPage() {
                               <br />
                               <small style={{ color: 'var(--text-muted)' }}>{s.format}</small>
                             </td>
-                            <td><span className="status-chip">{s.status}</span></td>
+                            <td>
+                              <select
+                                aria-label={`Statut de ${s.title}`}
+                                value={normalizeShowStatus(s.status)}
+                                onChange={(e) => {
+                                  const nextStatus = e.target.value;
+                                  runAction(
+                                    { action: 'upsert_show', ...s, status: nextStatus },
+                                    nextStatus === 'Terminé'
+                                      ? `« ${s.title} » marqué Terminé et retiré du site public.`
+                                      : `Statut de « ${s.title} » mis à jour (${nextStatus}).`
+                                  );
+                                }}
+                                style={{
+                                  padding: '0.35rem 0.65rem',
+                                  borderRadius: '999px',
+                                  border: '1px solid var(--border-gold)',
+                                  background:
+                                    normalizeShowStatus(s.status) === 'Terminé'
+                                      ? 'rgba(255,255,255,0.06)'
+                                      : 'rgba(214, 40, 57, 0.14)',
+                                  color:
+                                    normalizeShowStatus(s.status) === 'Terminé'
+                                      ? 'var(--text-muted)'
+                                      : 'var(--cream)',
+                                  fontSize: '0.82rem',
+                                  fontWeight: 600,
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                <option value="En création">En création</option>
+                                <option value="En tournée">En tournée</option>
+                                <option value="Terminé">Terminé (masqué du site)</option>
+                              </select>
+                            </td>
                             <td style={{ display: 'flex', gap: '0.4rem' }}>
-                              <button type="button" className="btn btn-gold btn-sm" onClick={() => setEditingShow({ ...s })}>
+                              <button
+                                type="button"
+                                className="btn btn-gold btn-sm"
+                                onClick={() => setEditingShow({ ...s, status: normalizeShowStatus(s.status) })}
+                              >
                                 Modifier
                               </button>
                               <button

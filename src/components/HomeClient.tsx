@@ -348,7 +348,8 @@ export default function HomeClient({
                 </a>
               </div>
             </div>
-            <aside className="spotlight-card" aria-label="Prochaines dates et réservations">
+            {upcomingDates.length > 0 && (
+              <aside className="spotlight-card" aria-label="Prochaines dates et réservations">
               <span className="spotlight-badge">
                 {upcomingDates.length > 1 ? 'Prochaines dates · Réservations' : 'Prochaine date'}
               </span>
@@ -422,7 +423,8 @@ export default function HomeClient({
                   Dossier de presse (PDF)
                 </a>
               </div>
-            </aside>
+              </aside>
+            )}
           </div>
         </section>
 

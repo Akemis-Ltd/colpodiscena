@@ -88,23 +88,36 @@ async function loadSiteData(): Promise<{
       ...((dbSettings[0]?.value ?? {}) as Partial<SiteContentSettings>),
     };
 
+    const isShowTerminated = (status: string) =>
+      status
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '') === 'termine';
+
+    const terminatedShowSlugs = new Set(
+      dbShows.filter((s) => isShowTerminated(s.status)).map((s) => s.slug)
+    );
+
     const showList: ShowItem[] =
       dbShows.length > 0
-        ? dbShows.map((s) => ({
-            id: s.slug,
-            title: s.title,
-            status: s.status,
-            format: s.format,
-            audience: s.audience,
-            pitch: s.pitch,
-            note: s.note || undefined,
-            credits: s.credits,
-            heroImage: s.heroImage || '/assets/img/une-ombre-spotlight.webp',
-            gallery: s.gallery,
-            pressPdf: s.pressPdf,
-            teaserYoutubeId: s.teaserYoutubeId || undefined,
-            history: s.history,
-          }))
+        ? dbShows
+            .filter((s) => !isShowTerminated(s.status))
+            .map((s) => ({
+              id: s.slug,
+              title: s.title,
+              status: s.status,
+              format: s.format,
+              audience: s.audience,
+              pitch: s.pitch,
+              note: s.note || undefined,
+              credits: s.credits,
+              heroImage: s.heroImage || '/assets/img/une-ombre-spotlight.webp',
+              gallery: s.gallery,
+              pressPdf: s.pressPdf,
+              teaserYoutubeId: s.teaserYoutubeId || undefined,
+              history: s.history,
+            }))
         : SHOWS;
 
     const teamList: PublicTeamMember[] =
@@ -126,17 +139,22 @@ async function loadSiteData(): Promise<{
       teamList,
       upcomingDates:
         dbDates.length > 0
-          ? dbDates.map((d) => ({
-              id: d.id,
-              showSlug: d.showSlug,
-              showTitle: d.showTitle,
-              eventDateLabel: d.eventDateLabel,
-              city: d.city,
-              venue: d.venue,
-              details: d.details,
-              bookingUrl: d.bookingUrl,
-            }))
-          : INITIAL_TOUR_DATES.map((d, i) => ({ id: i + 1, ...d })),
+          ? dbDates
+              .filter((d) => !terminatedShowSlugs.has(d.showSlug))
+              .map((d) => ({
+                id: d.id,
+                showSlug: d.showSlug,
+                showTitle: d.showTitle,
+                eventDateLabel: d.eventDateLabel,
+                city: d.city,
+                venue: d.venue,
+                details: d.details,
+                bookingUrl: d.bookingUrl,
+              }))
+          : INITIAL_TOUR_DATES.filter((d) => !terminatedShowSlugs.has(d.showSlug)).map((d, i) => ({
+              id: i + 1,
+              ...d,
+            })),
       approvedReviews:
         dbReviews.length > 0
           ? dbReviews.map((r) => ({

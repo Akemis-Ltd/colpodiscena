@@ -188,7 +188,7 @@ const actionSchema = z.discriminatedUnion('action', [
     id: z.number().int().positive().optional(),
     slug: z.string().trim().min(2),
     title: z.string().trim().min(2),
-    status: z.string().trim().default('En tournée'),
+    status: z.enum(['En création', 'En tournée', 'Terminé']).default('En tournée'),
     format: z.string().trim().default(''),
     audience: z.string().trim().default('Tout public'),
     pitch: z.string().trim().default(''),
