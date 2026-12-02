@@ -1292,6 +1292,7 @@ export default function AdminPage() {
 
                   {editingTourDate && (
                     <form
+                      id="tour-date-editor"
                       onSubmit={handleSaveTourDate}
                       className="contact-form"
                       style={{
@@ -1344,7 +1345,7 @@ export default function AdminPage() {
                       </div>
                       <div className="form-row">
                         <label>
-                          Lieu / Salle
+                          Lieu / Salle (affiché sur la première page)
                           <input
                             type="text"
                             value={editingTourDate.venue}
@@ -1355,7 +1356,7 @@ export default function AdminPage() {
                           />
                         </label>
                         <label>
-                          Ville
+                          Ville (affichée sur la première page)
                           <input
                             type="text"
                             required
@@ -1367,6 +1368,18 @@ export default function AdminPage() {
                           />
                         </label>
                       </div>
+                      {(editingTourDate.venue || editingTourDate.city) && (
+                        <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '-0.35rem' }}>
+                          Aperçu sur l’accueil :{' '}
+                          <strong style={{ color: 'var(--gold)' }}>
+                            {editingTourDate.venue &&
+                            editingTourDate.city &&
+                            !editingTourDate.venue.toLowerCase().includes(editingTourDate.city.toLowerCase())
+                              ? `${editingTourDate.venue} — ${editingTourDate.city}`
+                              : editingTourDate.venue || editingTourDate.city}
+                          </strong>
+                        </div>
+                      )}
                       <div className="form-row">
                         <label>
                           Lien de réservation (HelloAsso, etc.)
@@ -1462,7 +1475,15 @@ export default function AdminPage() {
                               <button
                                 type="button"
                                 className="btn btn-gold btn-sm"
-                                onClick={() => setEditingTourDate({ ...d, eventDateIso: d.eventDateIso || '' })}
+                                onClick={() => {
+                                  setEditingTourDate({ ...d, eventDateIso: d.eventDateIso || '' });
+                                  requestAnimationFrame(() => {
+                                    document.getElementById('tour-date-editor')?.scrollIntoView({
+                                      behavior: 'smooth',
+                                      block: 'center',
+                                    });
+                                  });
+                                }}
                               >
                                 Modifier
                               </button>

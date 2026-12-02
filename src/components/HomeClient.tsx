@@ -155,8 +155,8 @@ export default function HomeClient({
     showSlug: 'une-ombre-qui-marche',
     showTitle: 'Une Ombre Qui Marche',
     eventDateLabel: 'Sam. 16 Janvier 2027 · 20h30',
-    city: 'Réservations HelloAsso',
-    venue: 'Association Fœnix',
+    city: 'Bordeaux',
+    venue: 'Théâtre Le Petit Plateau',
     details: 'Spectacle Clown — Solo d’après Macbeth de William Shakespeare. Tout public.',
     bookingUrl: 'https://www.helloasso.com/associations/foenix/evenements/une-ombre-qui-marche-1',
   };
