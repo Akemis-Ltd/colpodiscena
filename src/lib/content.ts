@@ -62,7 +62,7 @@ export const DEFAULT_SITE_SETTINGS: SiteContentSettings = {
   scolaireTitle: 'Éloquence, confiance en soi & préparation aux oraux',
   scolaireLead:
     'Nous intervenons auprès des associations, collèges, lycées, universités et structures jeunesse pour accompagner élèves, étudiants et adhérents dans leur aisance à l’oral grâce aux outils du théâtre et du clown.',
-  scolaireImage: '/assets/img/atelier-castelginest.webp',
+  scolaireImage: '/assets/img/art-oratoire-spotlight.jpg',
   scolairePoints: [
     'Préparation aux oraux d’examen : gestion du trac, posture, respiration, structuration du propos et présence face au jury (Grand Oral, brevet, concours, soutenances).',
     'Entretiens d’embauche : valoriser son parcours avec authenticité, gagner en repartie et gérer les questions imprévues.',
