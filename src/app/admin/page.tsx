@@ -194,6 +194,18 @@ const EMPTY_TEAM: Omit<TeamRow, 'id'> = {
   sortOrder: 0,
 };
 
+const EMPTY_TOUR_DATE: Omit<TourDateRow, 'id'> = {
+  showSlug: 'une-ombre-qui-marche',
+  showTitle: 'Une Ombre Qui Marche',
+  eventDateLabel: '',
+  eventDateIso: '',
+  city: '',
+  venue: '',
+  details: '',
+  bookingUrl: '',
+  isUpcoming: true,
+};
+
 export default function AdminPage() {
   const [data, setData] = useState<AdminPayload | null>(null);
   const [authRequired, setAuthRequired] = useState(false);
@@ -214,6 +226,7 @@ export default function AdminPage() {
   const [editingWorkshop, setEditingWorkshop] = useState<(Omit<WorkshopRow, 'id'> & { id?: number }) | null>(null);
   const [editingShow, setEditingShow] = useState<(Omit<ShowRow, 'id'> & { id?: number }) | null>(null);
   const [editingTeam, setEditingTeam] = useState<(Omit<TeamRow, 'id'> & { id?: number }) | null>(null);
+  const [editingTourDate, setEditingTourDate] = useState<(Omit<TourDateRow, 'id'> & { id?: number }) | null>(null);
   const [settingsDraft, setSettingsDraft] = useState<SiteContentSettings | null>(null);
   const [regFilter, setRegFilter] = useState('Tous');
 
@@ -374,28 +387,27 @@ export default function AdminPage() {
     if (ok) setEditingTeam(null);
   }
 
-  async function handleAddTourDate(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSaveTourDate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-    const showSlug = String(fd.get('showSlug') || 'une-ombre-qui-marche');
-    const matchedShow = data?.shows.find((s) => s.slug === showSlug);
+    if (!editingTourDate) return;
+    const matchedShow = data?.shows.find((s) => s.slug === editingTourDate.showSlug);
     const ok = await runAction(
       {
         action: 'upsert_tour_date',
-        showSlug,
-        showTitle: matchedShow?.title || showSlug,
-        eventDateLabel: String(fd.get('eventDateLabel') || ''),
-        eventDateIso: String(fd.get('eventDateIso') || ''),
-        city: String(fd.get('city') || ''),
-        venue: String(fd.get('venue') || ''),
-        details: String(fd.get('details') || ''),
-        bookingUrl: String(fd.get('bookingUrl') || ''),
-        isUpcoming: true,
+        id: editingTourDate.id,
+        showSlug: editingTourDate.showSlug,
+        showTitle: matchedShow?.title || editingTourDate.showTitle || editingTourDate.showSlug,
+        eventDateLabel: editingTourDate.eventDateLabel,
+        eventDateIso: editingTourDate.eventDateIso || '',
+        city: editingTourDate.city,
+        venue: editingTourDate.venue,
+        details: editingTourDate.details,
+        bookingUrl: editingTourDate.bookingUrl,
+        isUpcoming: editingTourDate.isUpcoming,
       },
-      'Date de tournée ajoutée !'
+      editingTourDate.id ? 'Date de tournée modifiée !' : 'Date de tournée ajoutée !'
     );
-    if (ok) form.reset();
+    if (ok) setEditingTourDate(null);
   }
 
   async function handleAddReview(e: React.FormEvent<HTMLFormElement>) {
@@ -1259,50 +1271,160 @@ export default function AdminPage() {
 
                 {/* Tour Dates */}
                 <section className="panel-card">
-                  <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 0 }}>
-                    Dates de tournée &amp; Réservations ({data.tourDates.length})
-                  </h2>
-                  <form onSubmit={handleAddTourDate} className="contact-form" style={{ marginBottom: '1.5rem' }}>
-                    <div className="form-row">
-                      <label>
-                        Spectacle
-                        <select name="showSlug" defaultValue={data.shows[0]?.slug || 'une-ombre-qui-marche'}>
-                          {data.shows.map((s) => (
-                            <option key={s.slug} value={s.slug}>
-                              {s.title}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <label>
-                        Date affichée
-                        <input type="text" name="eventDateLabel" required placeholder="Ex. Sam. 16 Janvier 2027 · 20h30" />
-                      </label>
-                    </div>
-                    <div className="form-row">
-                      <label>
-                        Ville
-                        <input type="text" name="city" required placeholder="Ex. Bayonne" />
-                      </label>
-                      <label>
-                        Lieu / Salle
-                        <input type="text" name="venue" placeholder="Ex. Association Fœnix" />
-                      </label>
-                    </div>
-                    <div className="form-row">
-                      <label>
-                        Lien de réservation (HelloAsso, etc.)
-                        <input type="url" name="bookingUrl" placeholder="https://www.helloasso.com/..." />
-                      </label>
-                      <label>
-                        Date de tri (optionnel, AAAA-MM-JJ)
-                        <input type="date" name="eventDateIso" />
-                      </label>
-                    </div>
-                    <button type="submit" className="btn btn-primary btn-sm" style={{ justifySelf: 'start' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+                    <h2 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>
+                      Dates de tournée &amp; Réservations ({data.tourDates.length})
+                    </h2>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() =>
+                        setEditingTourDate({
+                          ...EMPTY_TOUR_DATE,
+                          showSlug: data.shows[0]?.slug || 'une-ombre-qui-marche',
+                          showTitle: data.shows[0]?.title || 'Une Ombre Qui Marche',
+                        })
+                      }
+                    >
                       + Ajouter une date
                     </button>
-                  </form>
+                  </div>
+
+                  {editingTourDate && (
+                    <form
+                      onSubmit={handleSaveTourDate}
+                      className="contact-form"
+                      style={{
+                        background: 'rgba(255,255,255,0.03)',
+                        border: '1px solid var(--border-gold)',
+                        borderRadius: '14px',
+                        padding: '1.5rem',
+                        marginBottom: '1.75rem',
+                      }}
+                    >
+                      <h3 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.5rem' }}>
+                        {editingTourDate.id
+                          ? `Modifier la date : ${editingTourDate.eventDateLabel}`
+                          : 'Nouvelle date de tournée'}
+                      </h3>
+                      <div className="form-row">
+                        <label>
+                          Spectacle
+                          <select
+                            value={editingTourDate.showSlug}
+                            onChange={(e) => {
+                              const slug = e.target.value;
+                              const show = data.shows.find((s) => s.slug === slug);
+                              setEditingTourDate({
+                                ...editingTourDate,
+                                showSlug: slug,
+                                showTitle: show?.title || slug,
+                              });
+                            }}
+                          >
+                            {data.shows.map((s) => (
+                              <option key={s.slug} value={s.slug}>
+                                {s.title}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          Date affichée
+                          <input
+                            type="text"
+                            required
+                            value={editingTourDate.eventDateLabel}
+                            onChange={(e) =>
+                              setEditingTourDate({ ...editingTourDate, eventDateLabel: e.target.value })
+                            }
+                            placeholder="Ex. Sam. 16 Janvier 2027 · 20h30"
+                          />
+                        </label>
+                      </div>
+                      <div className="form-row">
+                        <label>
+                          Lieu / Salle
+                          <input
+                            type="text"
+                            value={editingTourDate.venue}
+                            onChange={(e) =>
+                              setEditingTourDate({ ...editingTourDate, venue: e.target.value })
+                            }
+                            placeholder="Ex. Théâtre Le Petit Plateau"
+                          />
+                        </label>
+                        <label>
+                          Ville
+                          <input
+                            type="text"
+                            required
+                            value={editingTourDate.city}
+                            onChange={(e) =>
+                              setEditingTourDate({ ...editingTourDate, city: e.target.value })
+                            }
+                            placeholder="Ex. Bordeaux"
+                          />
+                        </label>
+                      </div>
+                      <div className="form-row">
+                        <label>
+                          Lien de réservation (HelloAsso, etc.)
+                          <input
+                            type="url"
+                            value={editingTourDate.bookingUrl}
+                            onChange={(e) =>
+                              setEditingTourDate({ ...editingTourDate, bookingUrl: e.target.value })
+                            }
+                            placeholder="https://www.helloasso.com/..."
+                          />
+                        </label>
+                        <label>
+                          Date de tri (optionnel, AAAA-MM-JJ)
+                          <input
+                            type="date"
+                            value={editingTourDate.eventDateIso || ''}
+                            onChange={(e) =>
+                              setEditingTourDate({ ...editingTourDate, eventDateIso: e.target.value })
+                            }
+                          />
+                        </label>
+                      </div>
+                      <label>
+                        Précisions (optionnel)
+                        <input
+                          type="text"
+                          value={editingTourDate.details}
+                          onChange={(e) =>
+                            setEditingTourDate({ ...editingTourDate, details: e.target.value })
+                          }
+                          placeholder="Ex. Tout public · Ouverture des portes 30 min avant"
+                        />
+                      </label>
+                      <label className="checkbox-label">
+                        <input
+                          type="checkbox"
+                          checked={editingTourDate.isUpcoming}
+                          onChange={(e) =>
+                            setEditingTourDate({ ...editingTourDate, isUpcoming: e.target.checked })
+                          }
+                        />
+                        <span>Date à venir (affichée sur la première page)</span>
+                      </label>
+                      <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
+                        <button type="submit" className="btn btn-primary btn-sm">
+                          {editingTourDate.id ? 'Enregistrer les modifications' : 'Ajouter la date'}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => setEditingTourDate(null)}
+                        >
+                          Annuler
+                        </button>
+                      </div>
+                    </form>
+                  )}
 
                   <div className="table-wrap">
                     <table className="data-table">
@@ -1321,7 +1443,7 @@ export default function AdminPage() {
                             <td><strong>{d.showTitle}</strong></td>
                             <td>{d.eventDateLabel}</td>
                             <td>
-                              {d.city}{d.venue ? ` — ${d.venue}` : ''}
+                              {d.venue ? `${d.venue} — ` : ''}{d.city}
                               {d.bookingUrl && (
                                 <>
                                   <br />
@@ -1340,6 +1462,13 @@ export default function AdminPage() {
                               <button
                                 type="button"
                                 className="btn btn-gold btn-sm"
+                                onClick={() => setEditingTourDate({ ...d, eventDateIso: d.eventDateIso || '' })}
+                              >
+                                Modifier
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
                                 onClick={() =>
                                   runAction(
                                     {
@@ -1364,7 +1493,11 @@ export default function AdminPage() {
                               <button
                                 type="button"
                                 className="btn btn-ghost btn-sm"
-                                onClick={() => runAction({ action: 'delete_tour_date', id: d.id }, 'Date supprimée.')}
+                                onClick={() => {
+                                  if (confirm(`Supprimer la date « ${d.eventDateLabel} » ?`)) {
+                                    runAction({ action: 'delete_tour_date', id: d.id }, 'Date supprimée.');
+                                  }
+                                }}
                               >
                                 Supprimer
                               </button>

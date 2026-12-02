@@ -357,46 +357,53 @@ export default function HomeClient({
                 Spectacle Clown — Solo d’après <em>Macbeth</em> de William Shakespeare.
               </p>
               <div style={{ display: 'grid', gap: '0.6rem', marginBottom: '1.15rem' }}>
-                {upcomingDates.map((d) => (
-                  <div
-                    key={d.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.75rem',
-                      padding: '0.65rem 0.85rem',
-                      borderRadius: '10px',
-                      background: 'rgba(255,255,255,0.04)',
-                      border: '1px solid var(--border)',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <div>
-                      <div style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.92rem' }}>
-                        {d.eventDateLabel}
-                      </div>
-                      {d.venue && (
-                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                          {d.venue}
+                {upcomingDates.map((d) => {
+                  const venueText = d.venue?.trim() || '';
+                  const cityText = d.city?.trim() || '';
+                  const locationText =
+                    venueText && cityText && !venueText.toLowerCase().includes(cityText.toLowerCase())
+                      ? `${venueText} — ${cityText}`
+                      : venueText || cityText;
+
+                  return (
+                    <div
+                      key={d.id}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.75rem',
+                        padding: '0.65rem 0.85rem',
+                        borderRadius: '10px',
+                        background: 'rgba(255,255,255,0.04)',
+                        border: '1px solid var(--border)',
+                        flexWrap: 'wrap',
+                      }}
+                    >
+                      <div>
+                        <div style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.92rem' }}>
+                          {d.eventDateLabel}
                         </div>
+                        {locationText && (
+                          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.12rem' }}>
+                            {locationText}
+                          </div>
+                        )}
+                      </div>
+                      {d.bookingUrl && (
+                        <a
+                          href={d.bookingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => trackEvent('booking', `${d.showTitle} — ${d.eventDateLabel}`)}
+                        >
+                          Réserver ↗
+                        </a>
                       )}
                     </div>
-                    {d.bookingUrl ? (
-                      <a
-                        href={d.bookingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => trackEvent('booking', `${d.showTitle} — ${d.eventDateLabel}`)}
-                      >
-                        Réserver ↗
-                      </a>
-                    ) : (
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{d.city}</span>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
                 <button
@@ -911,19 +918,28 @@ export default function HomeClient({
                 <div style={{ display: 'grid', gap: '0.55rem' }}>
                   {upcomingDates
                     .filter((d) => d.showSlug === activeShow.id)
-                    .map((d) => (
-                      <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                        <span>
-                          <strong>{d.eventDateLabel}</strong>
-                          {d.venue ? ` — ${d.venue}` : ''}
-                        </span>
-                        {d.bookingUrl && (
-                          <a href={d.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                            Réserver sur HelloAsso ↗
-                          </a>
-                        )}
-                      </div>
-                    ))}
+                    .map((d) => {
+                      const venueText = d.venue?.trim() || '';
+                      const cityText = d.city?.trim() || '';
+                      const locationText =
+                        venueText && cityText && !venueText.toLowerCase().includes(cityText.toLowerCase())
+                          ? `${venueText} — ${cityText}`
+                          : venueText || cityText;
+
+                      return (
+                        <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                          <span>
+                            <strong>{d.eventDateLabel}</strong>
+                            {locationText ? ` — ${locationText}` : ''}
+                          </span>
+                          {d.bookingUrl && (
+                            <a href={d.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                              Réserver sur HelloAsso ↗
+                            </a>
+                          )}
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             )}
