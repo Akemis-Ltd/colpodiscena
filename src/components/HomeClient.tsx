@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { type ShowItem, type SiteContentSettings } from '@/lib/content';
+import { hasWorkshopDetail } from '@/lib/workshop-details';
 
 export interface PublicTeamMember {
   id: number;
@@ -543,28 +545,66 @@ export default function HomeClient({
                 const isStage =
                   w.title.toLowerCase().startsWith('stage') ||
                   w.status.toLowerCase().startsWith('stage');
+                const hasDetail = hasWorkshopDetail(w.slug);
                 return (
                 <article key={w.id} className={`workshop-card reveal${isStage ? ' is-stage' : ''}`}>
                   {w.image && (
-                    <div
-                      style={{
-                        position: 'relative',
-                        margin: '-1.65rem -1.65rem 0.5rem',
-                        aspectRatio: '16 / 9',
-                        overflow: 'hidden',
-                        borderRadius: 'var(--radius) var(--radius) 0 0',
-                        borderBottom: '1px solid var(--border)',
-                        background: '#000',
-                      }}
-                    >
-                      <img
-                        src={w.image}
-                        alt={w.title}
-                        loading="lazy"
-                        width={800}
-                        height={450}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      />
+                    <div className="workshop-media">
+                      {hasDetail ? (
+                        <Link
+                          href={`/ateliers/${w.slug}`}
+                          className="workshop-media-link"
+                          aria-label={`Voir le programme détaillé — ${w.city} : ${w.title}`}
+                        >
+                          <img
+                            src={w.image}
+                            alt={w.title}
+                            loading="lazy"
+                            width={800}
+                            height={450}
+                          />
+                          <span className="workshop-detail-trigger">
+                            <svg
+                              width="15"
+                              height="15"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <line x1="12" y1="16" x2="12" y2="12" />
+                              <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                            <span>Détails</span>
+                            <svg
+                              width="13"
+                              height="13"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <line x1="7" y1="17" x2="17" y2="7" />
+                              <polyline points="7 7 17 7 17 17" />
+                            </svg>
+                          </span>
+                        </Link>
+                      ) : (
+                        <img
+                          src={w.image}
+                          alt={w.title}
+                          loading="lazy"
+                          width={800}
+                          height={450}
+                        />
+                      )}
                       <span className={`kind-pill ${isStage ? 'stage' : 'atelier'}`}>
                         {isStage ? (
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
