@@ -177,7 +177,7 @@ export default function WorkshopDetailClient({
               </div>
               <div className="wd-metric">
                 <span className="wd-metric-label">Horaires</span>
-                <strong>{workshop.schedule}</strong>
+                <strong>{workshop.schedule || detail.durationBadge}</strong>
               </div>
               <div className="wd-metric">
                 <span className="wd-metric-label">Groupe</span>
@@ -357,10 +357,12 @@ export default function WorkshopDetailClient({
                     <span>📍 Lieu</span>
                     <strong>{workshop.venue}</strong>
                   </div>
-                  <div>
-                    <span>🕒 Horaires</span>
-                    <strong>{workshop.schedule}</strong>
-                  </div>
+                  {workshop.schedule && (
+                    <div>
+                      <span>🕒 Horaires</span>
+                      <strong>{workshop.schedule}</strong>
+                    </div>
+                  )}
                   <div>
                     <span>🎭 Niveau</span>
                     <strong>{workshop.level}</strong>

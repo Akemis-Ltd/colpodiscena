@@ -343,9 +343,12 @@ export const INITIAL_WORKSHOPS = [
     title: 'Hebdomadaire (Lundi soir) & 8 Week-ends',
     level: 'Clown Adultes · Partenariat Théâtre du Fard',
     venue: 'Salle Convivencia, Saint-Jory (31)',
-    schedule: 'Lundi soir 19h30–22h30 ou formule 8 week-ends',
-    price: 'Via le Théâtre du Fard',
-    dates: ['Lundi soir 19h30–22h30 (Hebdomadaire)', '8 Week-ends sur la saison 2026–2027'],
+    schedule: 'Lundi soir 19h30–22h30 ou 1 week-end / mois (Sam. 10h–17h30)',
+    price: '480 € / 600 € · Théâtre du Fard',
+    dates: [
+      'Lundi soir 19h30–22h30 (Hebdomadaire · 1ère séance découverte gratuite)',
+      '1 Week-end par mois, sept. à mai (1er week-end découverte)',
+    ],
     registrationLinks: [
       {
         label: 'Inscription Hebdomadaire ↗',
@@ -357,10 +360,10 @@ export const INITIAL_WORKSHOPS = [
       },
     ],
     summary:
-      'Pratique régulière du clown de théâtre pour construire un répertoire de jeu, affiner l’écoute collective et préparer des sorties de scène.',
+      'Chausser le « plus petit masque du monde » en troupe : désapprentissage, fondamentaux, improvisations et création d’un spectacle de clown-théâtre en fin de saison.',
     image: '/assets/img/atelier-saint-jory-spotlight.jpg',
     status: 'Partenaire',
-    maxSpots: 12,
+    maxSpots: 8,
     sortOrder: 4,
   },
   {
